@@ -358,7 +358,7 @@ details p{color:var(--mute);margin:0 0 16px}
         <div class="months" id="months"></div>
         <div class="legend"><span><i style="background:repeating-linear-gradient(135deg,var(--bk) 0 3px,var(--bk2) 3px 6px)"></i>Booked</span><span><i style="background:var(--sun)"></i>Selected nights</span><span><i style="background:var(--olive)"></i>Check-in / check-out</span><span><i style="box-shadow:inset 0 0 0 2px var(--sunk)"></i>Today</span></div>
         <div class="pick"><div><p id="pickt"><b>Choose your check-in date</b></p><span id="picks"></span></div><div class="cta"><a class="btn" id="calwa" href="https://wa.me/351939057999" target="_blank" rel="noopener" hidden>Request on WhatsApp</a><a class="btn ghost" href="https://www.booking.com/hotel/pt/oko.html" target="_blank" rel="noopener">Check on Booking.com</a></div></div>
-        <p class="calnote">Dates are requests, not instant bookings: we reply personally to confirm availability and the rate.</p>
+        <p class="calnote">Dates are requests, not instant bookings: we reply personally to confirm availability and the rate. Prices shown are <b>10% below Booking.com</b> when you book direct.</p>
       </div>
       <div class="rcs" id="rcs"></div>
     </div>
@@ -755,12 +755,12 @@ const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const isB=d=>{const k=ds(d);return (BK[KEYS[room]]||[]).some(r=>k>=r[0]&&k<r[1])};
 const okTo=d=>{if(!a||b||d<=a)return false;for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(isB(x))return false;return true};
 let PR=null;
-const rate=d=>{if(!PR)return null;const k=ds(d),r=KEYS[room];for(const z of PR.seasons||[])if(k>=z.from&&k<z.to&&z.rooms&&z.rooms[r]!=null)return z.rooms[r];const v=(PR.rooms||{})[r];return v&&v.price!=null?v.price:null};
+const DSC=()=>1-(PR&&PR.discount||0);const rate=d=>{if(!PR)return null;const v=((PR.rooms||{})[KEYS[room]]||{}).dates||{},p=v[ds(d)];return p==null?null:Math.round(p*DSC())};
 const minN=()=>PR&&(PR.rooms||{})[KEYS[room]]&&PR.rooms[KEYS[room]].min_nights||1;
 const total=n=>{let s=0;for(let i=0;i<n;i++){const x=new Date(a);x.setDate(x.getDate()+i);const v=rate(x);if(v==null)return null;s+=v}return s+(PR.cleaning_fee||0)};
 const eur=v=>'€'+Math.round(v);
 window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;tabsP();draw()}).catch(()=>{});
-const tabsP=()=>{if(!PR)return;tabs.querySelectorAll('button').forEach((x,i)=>{const v=(PR.rooms||{})[KEYS[i]];if(v&&v.price!=null&&!x.querySelector('.tprice'))x.insertAdjacentHTML('beforeend','<span class="tcap tprice">from '+eur(v.price)+'/night</span>')})};
+const tabsP=()=>{if(!PR)return;tabs.querySelectorAll('button').forEach((x,i)=>{const td=ds(t0),ps=Object.entries(((PR.rooms||{})[KEYS[i]]||{}).dates||{}).filter(e=>e[0]>=td).map(e=>e[1]),mn=ps.length?Math.round(Math.min(...ps)*DSC()):null;if(mn!=null&&!x.querySelector('.tprice'))x.insertAdjacentHTML('beforeend','<span class="tcap tprice">from '+eur(mn)+'/night</span>')})};
 window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};draw()}).catch(()=>{});const t0=new Date();t0.setHours(0,0,0,0);
 const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const tabs=$('caltabs');tabs.innerHTML=RMS.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${r[0]}<span class="tcap">up to ${r[1]}</span></button>`).join('');
