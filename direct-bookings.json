@@ -1,0 +1,6 @@
+{
+  "help": "Add one line per direct booking. room is one of: small-double, patio, loft, family-ensuite, studio. Dates are YYYY-MM-DD; checkout is the day the guest leaves. Saving this file updates the website and the Booking.com / Airbnb feeds within a few minutes.",
+  "bookings": [
+    { "room": "loft", "checkin": "2000-01-01", "checkout": "2000-01-02", "guest": "Example (past date, ignored)" }
+  ]
+}

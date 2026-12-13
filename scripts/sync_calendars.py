@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Hourly calendar sync for the ōku website.
+
+Reads the private iCal links (Booking.com, Airbnb) from the ICAL_FEEDS
+secret, merges them with direct-bookings.json, and writes:
+
+  availability.json            booked nights per room, read by the website calendar
+  cal/<room>-booking.ics       feed to import into Booking.com (direct + Airbnb stays)
+  cal/<room>-airbnb.ics        feed to import into Airbnb (direct + Booking.com stays)
+
+ICAL_FEEDS is JSON like {"loft": {"booking": "https://...", "airbnb": "https://..."}}.
+The links themselves are never written to the repository.
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOMS = {
+    "small-double": "Small Double Room",
+    "patio": "Deluxe Double or Twin with Patio",
+    "loft": "Superior En-Suite Loft",
+    "family-ensuite": "Deluxe Family En-Suite with Forest Views",
+    "studio": "Family 2-Room En-Suite Studio, Loft",
+}
+SOURCES = ("booking", "airbnb")
+CACHE = ROOT / "data" / "feed-cache.json"
+TODAY = dt.date.today()
+
+
+def parse_date(value):
+    m = re.match(r"(\d{4})(\d{2})(\d{2})", value.strip())
+    return dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
+
+
+def parse_ics(text):
+    """Return a list of (start, end) dates, end exclusive (check-out day)."""
+    text = re.sub(r"\r?\n[ \t]", "", text)  # unfold long lines
+    out, cur = [], None
+    for line in text.splitlines():
+        if line == "BEGIN:VEVENT":
+            cur = {}
+        elif line == "END:VEVENT" and cur is not None:
+            s, e = cur.get("DTSTART"), cur.get("DTEND")
+            if s:
+                e = e if e and e > s else s + dt.timedelta(days=1)
+                out.append((s, e))
+            cur = None
+        elif cur is not None and ":" in line:
+            key, val = line.split(":", 1)
+            name = key.split(";", 1)[0].upper()
+            if name in ("DTSTART", "DTEND"):
+                cur[name] = parse_date(val)
+    return out
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "oku-calendar-sync/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def merge(ranges):
+    ranges = sorted((s, e) for s, e in ranges if e > TODAY)
+    out = []
+    for s, e in ranges:
+        if out and s <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+
+def ics(room, events, label):
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oku forest house//calendar sync//EN",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:oku {ROOMS[room]} ({label})"]
+    for s, e in events:
+        lines += ["BEGIN:VEVENT", f"UID:{room}-{s:%Y%m%d}-{e:%Y%m%d}@okuforesthouse.com",
+                  f"DTSTAMP:{s:%Y%m%d}T000000Z", f"DTSTART;VALUE=DATE:{s:%Y%m%d}", f"DTEND;VALUE=DATE:{e:%Y%m%d}",
+                  "SUMMARY:Not available", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines) + "\r\n"
+
+
+def main():
+    feeds = json.loads(os.environ.get("ICAL_FEEDS") or "{}")
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    got = {}  # (room, source) -> ranges
+    failed = 0
+    for room in ROOMS:
+        for src in SOURCES:
+            url = (feeds.get(room) or {}).get(src)
+            key = f"{room}/{src}"
+            if not url:
+                continue
+            try:
+                got[(room, src)] = parse_ics(fetch(url))
+                cache[key] = [[f"{s}", f"{e}"] for s, e in got[(room, src)]]
+            except Exception as exc:  # keep the last good copy if a site is down
+                failed += 1
+                print(f"warning: could not read {key}: {type(exc).__name__}", file=sys.stderr)
+                got[(room, src)] = [(dt.date.fromisoformat(s), dt.date.fromisoformat(e)) for s, e in cache.get(key, [])]
+
+    direct_file = ROOT / "direct-bookings.json"
+    direct = json.loads(direct_file.read_text()).get("bookings", []) if direct_file.exists() else []
+    direct_by_room = {r: [] for r in ROOMS}
+    for b in direct:
+        if b.get("room") in ROOMS:
+            direct_by_room[b["room"]].append((dt.date.fromisoformat(b["checkin"]), dt.date.fromisoformat(b["checkout"])))
+
+    avail = {"updated": "", "rooms": {}}
+    (ROOT / "cal").mkdir(exist_ok=True)
+    for room in ROOMS:
+        bk, ab, dr = got.get((room, "booking"), []), got.get((room, "airbnb"), []), direct_by_room[room]
+        avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr)]
+        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab), "for Booking.com"), newline="")
+        (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk), "for Airbnb"), newline="")
+
+    old_file = ROOT / "availability.json"
+    old = json.loads(old_file.read_text()) if old_file.exists() else {}
+    if old.get("rooms") == avail["rooms"] and old.get("updated"):
+        avail["updated"] = old["updated"]  # nothing changed: avoid an hourly commit
+    else:
+        avail["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old_file.write_text(json.dumps(avail, indent=1) + "\n")
+    CACHE.parent.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
+    print(f"synced {len(got)} feeds, {failed} failed, {len(direct)} direct bookings")
+
+
+if __name__ == "__main__":
+    main()

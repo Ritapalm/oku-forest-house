@@ -1,0 +1,38 @@
+name: Sync calendars
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [direct-bookings.json, scripts/sync_calendars.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-calendars
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read Booking.com and Airbnb calendars
+        env:
+          ICAL_FEEDS: ${{ secrets.ICAL_FEEDS }}
+        run: python scripts/sync_calendars.py
+      - name: Save changes
+        run: |
+          git config user.name "oku calendar sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add availability.json cal data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update availability"
+          git pull --rebase
+          git push
