@@ -368,7 +368,7 @@ details p{color:var(--mute);margin:0 0 16px}
     <div class="wrap">
       <h2>Reservar já</h2>
       <p style="margin-top:14px">Escolha as datas e o número de hóspedes para ver os quartos livres e o preço da sua estadia. Confirmamos cada reserva pessoalmente pelo WhatsApp.</p>
-      <div class="sbar" id="sbar">
+      <div id="sslot"><div class="sbar" id="sbar">
         <button type="button" class="sf" id="sfwhen" aria-expanded="false" aria-controls="popwhen"><b>Quando</b><span id="swhen">Adicionar datas</span></button>
         <i class="sdiv" aria-hidden="true"></i>
         <button type="button" class="sf" id="sfwho" aria-expanded="false" aria-controls="popwho"><b>Quem</b><span id="swho">Adicionar hóspedes</span></button>
@@ -384,6 +384,7 @@ details p{color:var(--mute);margin:0 0 16px}
           <div class="spbar"><span></span><button type="button" class="btn" id="sdone2">Concluído</button></div>
         </div>
       </div>
+      </div>
       <div class="rcs" id="rcs"></div>
       <p class="calnote">As reservas são confirmadas pessoalmente pela Rita no WhatsApp, normalmente em poucas horas.</p>
     </div>
@@ -398,7 +399,7 @@ details p{color:var(--mute);margin:0 0 16px}
         <h2>A vida na casa</h2>
         <p style="margin-top:22px">A ōku foi pensada para o convívio. A cozinha é partilhada, com espaço no frigorífico reservado para si, e está à vontade para cozinhar ou usar a churrasqueira. Há muitos recantos à volta da casa para uma refeição, e os jantares caseiros podem ser partilhados com a anfitriã.</p>
         <p>Os dias podem ser tão calmos quanto quiser: relaxe junto à piscina, percorra os trilhos da floresta a partir da porta, banhe-se nas termas ali ao lado ou vá passar a tarde à praia.</p>
-        <div class="cta"><a class="btn" href="#availability" data-topic="Uma estadia na casa">Ver disponibilidade</a></div>
+        <div class="cta"><a class="btn" href="#availability" data-topic="Uma estadia na casa">Reservar já</a></div>
       </div>
     </div>
   </section>
@@ -468,7 +469,10 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 .ao input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--olive)}
 .ao small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.ao em{font-style:normal;font-weight:700;color:var(--sunk)}
 .addons .tot{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0;border-top:1px solid var(--line)}.addons .tot span{color:var(--mute)}.addons .tot b{color:var(--sunk)}
-.sbar{position:relative;display:flex;align-items:center;max-width:760px;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 22px rgba(40,40,20,.10);padding:8px}
+#sslot{margin-top:26px;max-width:760px}
+.sbar.fix{position:fixed;left:50%;transform:translateX(-50%);width:min(760px,92vw);z-index:9;margin:0;box-shadow:0 8px 28px rgba(40,40,20,.18)}
+.sbar.fix .spop{max-height:calc(100vh - 190px);overflow:auto}
+.sbar{position:relative;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 22px rgba(40,40,20,.10);padding:8px}
 .sf{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:999px;padding:10px 28px;cursor:pointer;font:inherit;color:inherit}
 .sf b{display:block;font-size:14px;color:var(--head)}.sf span{display:block;color:var(--mute);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf.set span{color:var(--ink);font-weight:600}
 .sf:hover,.sf[aria-expanded=true]{background:var(--sage)}
@@ -824,6 +828,12 @@ $('rcs').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){e.stop
 window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;res()}).catch(()=>{});
 window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};cal();res()}).catch(()=>{});
 lab();cal();res()}
+/* keep the Book now bar on screen while scrolling the stays page */
+{const slot=$('sslot'),bar=$('sbar'),nav=document.querySelector('.nav');
+const stick=()=>{if(!slot.offsetParent){bar.classList.remove('fix');slot.style.minHeight='';return}const nh=nav?nav.getBoundingClientRect().bottom:0,top=slot.getBoundingClientRect().top;
+ if(top<nh+10){if(!bar.classList.contains('fix')){slot.style.minHeight=bar.offsetHeight+'px';bar.classList.add('fix')}bar.style.top=(nh+10)+'px'}else if(bar.classList.contains('fix')){bar.classList.remove('fix');bar.style.top='';slot.style.minHeight=''}};
+addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);addEventListener('hashchange',()=>setTimeout(stick,50));stick()}
+
 }
 
 /* gift cards */
