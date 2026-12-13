@@ -5,7 +5,7 @@ Hosted free on GitHub Pages from the `main` branch.
 
 ## Calendar sync
 
-`.github/workflows/sync-calendars.yml` runs every hour (and whenever `direct-bookings.json` changes):
+`.github/workflows/sync-calendars.yml` runs every 10 minutes (and whenever `direct-bookings.json` changes):
 
 1. Reads the Booking.com and Airbnb iCal export links from the repository secret `ICAL_FEEDS`.
    The links are private and never stored in the code.
