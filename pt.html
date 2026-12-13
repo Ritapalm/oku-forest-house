@@ -68,14 +68,14 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 @keyframes xbob{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-2px)}}
 .lg1{animation:xstep .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.lg2{animation:xstep .5s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
 @keyframes xstep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-.srope.s{width:10px}.xtrain .sgn:nth-of-type(2) .sgw,.xtrain .sgn:nth-of-type(2) .lg1,.xtrain .sgn:nth-of-type(2) .lg2{animation-delay:-.17s}.xtrain .sgn:nth-of-type(3) .sgw,.xtrain .sgn:nth-of-type(3) .lg1,.xtrain .sgn:nth-of-type(3) .lg2{animation-delay:-.34s}
+.srope.s{width:10px}.xseg .sgn:nth-of-type(2){animation:xhop .8s cubic-bezier(.3,0,.4,1) infinite}@keyframes xhop{0%,100%{transform:translateY(3px) scale(1.05,.95)}20%{transform:translateY(2px)}50%{transform:translateY(-8px) rotate(-6deg)}80%{transform:translateY(2px)}}.xtrain .sgn:nth-of-type(2) .sgw,.xtrain .sgn:nth-of-type(2) .lg1,.xtrain .sgn:nth-of-type(2) .lg2{animation-delay:-.17s}.xtrain .sgn:nth-of-type(3) .sgw,.xtrain .sgn:nth-of-type(3) .lg1,.xtrain .sgn:nth-of-type(3) .lg2{animation-delay:-.34s}
 .srope{width:26px;height:2px;background:#d9c7a3;flex:none;margin:6px -2px 0}
 .ssl{width:52px;height:30px;flex:none;margin-top:6px}
 .xmsg{display:flex;align-items:center;gap:14px;padding:5px 18px;margin-left:-6px;background:rgba(246,240,228,.1);border:1px dashed rgba(246,240,228,.35);border-radius:999px;font:600 14.5px Karla,sans-serif}
 .xmsg b{color:#f2c94c;font-weight:700}.xmsg a{color:#f6f0e4;font-weight:700;text-decoration:underline;text-underline-offset:3px}.xmsg a:hover{color:#f2c94c}
 .xsx{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;background:rgba(47,74,58,.9);border:0;color:#f6f0e4;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
 @media(max-width:640px){.xmsg{font-size:13px}.xtrain{animation-duration:11s}}
-@media (prefers-reduced-motion:reduce){.xsnow{display:none}.xtrain{animation:none;transform:none;left:8px}.sgw,.lg1,.lg2{animation:none}}
+@media (prefers-reduced-motion:reduce){.xsnow{display:none}.xseg .sgn{animation:none!important}.xtrain{animation:none;transform:none;left:8px}.sgw,.lg1,.lg2{animation:none}}
 </style>
 </head>
 <body>
