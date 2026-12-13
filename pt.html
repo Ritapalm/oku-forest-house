@@ -82,7 +82,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 <header class="nav">
   <a class="logo badge" href="#" aria-label="ōku Forest House, início"><img src="img/logo-cream.png" alt=""><small class="fh"><svg viewBox="0 0 100 10" aria-hidden="true"><text x="50" y="8.1" text-anchor="middle" textLength="92.4" lengthAdjust="spacingAndGlyphs">FOREST HOUSE</text></svg></small></a>
   <nav aria-label="Principal">
-    <a href="#stays" data-v="stays">Estadias</a><a href="#long-stays" data-v="long-stays">Estadias longas</a><a href="#retreats" data-v="retreats">Eventos, retiros e aluguer do espaço</a><a href="#gift-cards" data-v="gift-cards">Vales-presente</a><a href="#the-house" data-v="the-house">A casa e a anfitriã</a><a href="#contact" data-v="">Contacto</a>
+    <a href="#stays" data-v="stays">Estadias curtas</a><a href="#long-stays" data-v="long-stays">Estadias longas</a><a href="#retreats" data-v="retreats">Eventos, retiros e aluguer do espaço</a><a href="#gift-cards" data-v="gift-cards">Vales-presente</a><a href="#the-house" data-v="the-house">A casa e a anfitriã</a><a href="#contact" data-v="">Contacto</a>
   </nav>
   <a class="navrate" href="https://www.booking.com/hotel/pt/oko.html" aria-label="Avaliação 9,5 Excecional no Booking.com e 5 no Google &amp; Airbnb"><b class="yel">9,5</b><span>Booking.com<br>5 <i class="stars" aria-hidden="true">★★★★★</i> Google &amp; Airbnb</span></a>
   <a class="lang" href="index.html" hreflang="en" lang="en" aria-label="View the site in English">EN</a>
@@ -201,7 +201,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
   </section>
 </div>
 
-<!-- ============ GUEST HOUSE STAYS ============ -->
+<!-- ============ SHORT STAYS ============ -->
 <style>
 .green{background:var(--forest);color:var(--onf)}.green p{color:var(--onf2)}
 .green .card{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.55)}
@@ -279,7 +279,7 @@ details p{color:var(--mute);margin:0 0 16px}
         <div style="display:grid;gap:14px;gap:12px;width:100%;max-width:340px"><img class="hostimg" src="img/rita-host.jpg" alt="A Rita, a sua anfitriã, numa encosta soalheira por cima da casa" loading="lazy"><img class="hostimg" src="img/oscar-olivia.jpg" alt="O Oscar e a Olivia, os buldogues franceses da ōku" loading="lazy" style="aspect-ratio:16/9"></div>
         <div class="hosttext">
           <p style="margin-top:0">A Rita vive na ōku e gere a guest house. Também é nómada digital, com uma agenda de trabalho preenchida, por isso a casa tem um ritmo calmo e de trabalho: conviva quando quiser, recolha-se quando precisar.</p><p>Os hóspedes falam muitas vezes da sua cozinha, dos pequenos-almoços no terraço aos jantares caseiros, que pode partilhar com ela quando lhe apetecer companhia.</p><p>O Oscar e a Olivia são os buldogues franceses da casa e a comissão oficial de boas-vindas. O seu cão também é bem-vindo: basta avisar-nos com antecedência.</p>
-          <div class="cta"><a class="btn" href="https://wa.me/351939057999" target="_blank" rel="noopener">Falar com a Rita no WhatsApp</a><a class="btn ghost" href="#availability">Ver disponibilidade</a></div>
+          <div class="cta"><a class="btn" href="https://wa.me/351939057999" target="_blank" rel="noopener">Falar com a Rita no WhatsApp</a><a class="btn ghost" href="#availability">Reservar já</a></div>
         </div>
       </div>
       <div class="hqs"><blockquote class="hq"><p>“A Rita e os seus dois cães são os anfitriões perfeitos.”</p><cite>Vedrana, Países Baixos, no Booking.com</cite></blockquote><blockquote class="hq"><p>“Estava tudo perfeito, a Rita é uma anfitriã e cozinheira incrível. A casa é linda e muito limpa.”</p><cite>Romain, Bélgica, no Booking.com</cite></blockquote><blockquote class="hq"><p>“Os pequenos-almoços preparados pela maravilhosa anfitriã eram absolutamente fantásticos.”</p><cite>Piotr, Polónia, no Booking.com</cite></blockquote><blockquote class="hq"><p>“Quando nos esquecemos de marcar o jantar e chegámos a casa com fome, ainda assim preparou-nos uma refeição enorme e incrível. Sem dúvida o nosso alojamento preferido de toda a viagem!”</p><cite>Simon, Áustria, no Booking.com</cite></blockquote><blockquote class="hq"><p>“A anfitriã é muito calorosa e aberta.”</p><cite>Anurag, Alemanha, no Booking.com</cite></blockquote></div>
@@ -366,17 +366,26 @@ details p{color:var(--mute);margin:0 0 16px}
   </style>
   <section class="band sage" id="availability">
     <div class="wrap">
-      <h2>Quartos e disponibilidade</h2>
-      <p style="margin-top:14px">Escolha um quarto e as datas e envie-nos um pedido pelo WhatsApp: a Rita confirma a disponibilidade pessoalmente.</p>
-      <div class="tabs" id="caltabs" role="group"></div>
-      <div class="calbox">
-        <div class="calnav"><button type="button" id="calprev" aria-label="Mês anterior">‹</button><button type="button" id="calnext" aria-label="Mês seguinte">›</button></div>
-        <div class="months" id="months"></div>
-        <div class="legend"><span><i style="background:repeating-linear-gradient(135deg,var(--bk) 0 3px,var(--bk2) 3px 6px)"></i>Ocupado</span><span><i style="background:var(--sun)"></i>Noites escolhidas</span><span><i style="background:var(--olive)"></i>Check-in / check-out</span><span><i style="box-shadow:inset 0 0 0 2px var(--sunk)"></i>Hoje</span></div>
-        <div class="pick"><div><p id="pickt"><b>Escolha a data de check-in</b></p><span id="picks"></span></div><div class="cta"><a class="btn" id="calwa" href="https://wa.me/351939057999" target="_blank" rel="noopener" hidden>Pedir pelo WhatsApp</a></div></div>
-        <p class="calnote">As datas são pedidos, não reservas imediatas: respondemos pessoalmente a confirmar a disponibilidade e o preço.</p>
+      <h2>Reservar já</h2>
+      <p style="margin-top:14px">Escolha as datas e o número de hóspedes para ver os quartos livres e o preço da sua estadia. Confirmamos cada reserva pessoalmente pelo WhatsApp.</p>
+      <div class="sbar" id="sbar">
+        <button type="button" class="sf" id="sfwhen" aria-expanded="false" aria-controls="popwhen"><b>Quando</b><span id="swhen">Adicionar datas</span></button>
+        <i class="sdiv" aria-hidden="true"></i>
+        <button type="button" class="sf" id="sfwho" aria-expanded="false" aria-controls="popwho"><b>Quem</b><span id="swho">Adicionar hóspedes</span></button>
+        <button type="button" class="sgo" id="sgo" aria-label="Pesquisar"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9"/></svg></button>
+        <div class="spop" id="popwhen" hidden>
+          <div class="calnav"><button type="button" id="calprev" aria-label="‹">‹</button><button type="button" id="calnext" aria-label="›">›</button></div>
+          <div class="months" id="months"></div>
+          <div class="spbar"><button type="button" class="lnk" id="sclear">Limpar datas</button><button type="button" class="btn" id="sdone1">Concluído</button></div>
+        </div>
+        <div class="spop r" id="popwho" hidden>
+          <div class="step"><div><b>Adultos</b><span>13 ou mais anos</span></div><div class="stp"><button type="button" data-k="ad" data-d="-1" aria-label="−">−</button><output id="nad">0</output><button type="button" data-k="ad" data-d="1" aria-label="+">+</button></div></div>
+          <div class="step"><div><b>Crianças</b><span>Dos 2 aos 12 anos</span></div><div class="stp"><button type="button" data-k="ch" data-d="-1" aria-label="−">−</button><output id="nch">0</output><button type="button" data-k="ch" data-d="1" aria-label="+">+</button></div></div>
+          <div class="spbar"><span></span><button type="button" class="btn" id="sdone2">Concluído</button></div>
+        </div>
       </div>
       <div class="rcs" id="rcs"></div>
+      <p class="calnote">As reservas são confirmadas pessoalmente pela Rita no WhatsApp, normalmente em poucas horas.</p>
     </div>
   </section>
   <section class="band">
@@ -459,6 +468,26 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 .ao input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--olive)}
 .ao small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.ao em{font-style:normal;font-weight:700;color:var(--sunk)}
 .addons .tot{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0;border-top:1px solid var(--line)}.addons .tot span{color:var(--mute)}.addons .tot b{color:var(--sunk)}
+.sbar{position:relative;display:flex;align-items:center;max-width:760px;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 22px rgba(40,40,20,.10);padding:8px}
+.sf{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:999px;padding:10px 28px;cursor:pointer;font:inherit;color:inherit}
+.sf b{display:block;font-size:14px;color:var(--head)}.sf span{display:block;color:var(--mute);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf.set span{color:var(--ink);font-weight:600}
+.sf:hover,.sf[aria-expanded=true]{background:var(--sage)}
+.sdiv{flex:none;width:1px;height:36px;background:var(--line)}
+.sgo{flex:none;width:58px;height:58px;margin-left:8px;border:0;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;cursor:pointer}.sgo:hover{filter:brightness(1.1)}
+.spop{position:absolute;top:calc(100% + 12px);left:0;z-index:30;width:min(760px,94vw);background:#fff;border-radius:28px;box-shadow:0 14px 44px rgba(0,0,0,.18);padding:22px 24px}
+.spop.r{left:auto;right:0;width:min(380px,94vw)}
+.spop .months{margin-top:6px}
+.spbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.spbar .btn{min-height:44px;padding:0 22px}
+.lnk{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.step{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.step b{display:block;color:var(--head)}.step span{color:var(--mute);font-size:14px}
+.stp{display:flex;align-items:center;gap:14px}.stp button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}.stp output{min-width:18px;text-align:center;font-weight:700}
+.rca .rp{margin:0;font-size:15px;color:var(--mute);text-align:right}.rca .rp b{font-size:22px;color:var(--head)}.rca .rn{font-size:13px;color:var(--mute)}
+.rca .rx{margin:0;font-size:15px;color:var(--mute)}
+.rca{flex-direction:column;align-items:flex-end;gap:6px}
+.rnone{background:#fff;border-radius:18px;padding:22px 24px;margin:0}
+.rct .cap{font-style:normal;font-weight:700;color:var(--olive);font-size:14px}
+.plos{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--sun);color:#2f241a;font-size:12.5px;vertical-align:middle;font-weight:700}
+@media(max-width:640px){.sbar{border-radius:24px;padding:6px}.sf{padding:8px 14px}.sf span{font-size:15px}.sgo{width:48px;height:48px}.spop{left:-4px;padding:18px 14px}.rca{align-items:flex-start}.rca .rp{text-align:left}}
 .rcs{display:grid;gap:12px;margin-top:26px}
 .rc{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
 .rc img{width:120px;height:88px;object-fit:cover;border-radius:10px}
@@ -749,36 +778,52 @@ $('hrooms').addEventListener('click',e=>{const b=e.target.closest('.phn button')
 {
 const BK_URL='https://www.booking.com/hotel/pt/oko.html';
 const RMS=[['Quarto Duplo Pequeno',2,'1 cama de casal, acolhedor para dois, casa de banho partilhada','room-3'],['Quarto Duplo ou Twin Deluxe com Pátio',2,'cama de casal extragrande ou 2 camas individuais, casa de banho partilhada','room-1'],['Loft Superior com Casa de Banho Privativa',5,'cama de casal grande, 2 individuais e sofá-cama, casa de banho privativa','room-loft'],['Quarto Familiar Deluxe com Vista para a Floresta',4,'cama de casal extragrande e 2 individuais, casa de banho privativa','door-stays'],['Estúdio Familiar com 2 Divisões, Loft',7,'espaço para famílias, casa de banho privativa','room-family']];
-$('rcs').innerHTML=RMS.map(([nm,c,d,img])=>`<div class="rc"><img src="img/${img}.jpg" alt="${nm} na ōku Forest House, Monchique" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">Até ${c} pessoas</em></div><div class="rca"><a class="btn ghost" href="https://wa.me/351939057999?text=${encodeURIComponent('Olá ōku! Gostaria de saber mais sobre o '+nm+'.')}" target="_blank" rel="noopener">Perguntar no WhatsApp</a></div></div>`).join('');
-
-/* availability calendar: request dates on WhatsApp */
-{const MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],NT=n=>n+(n===1?' noite':' noites'),MSG=(r,a,b,n)=>`Olá ōku! Gostaria de pedir o quarto ${r}, de ${a} a ${b} (${n}). Está disponível?`;
-let room=0,off=0,a=null,b=null;
-const KEYS=['small-double','patio','loft','family-ensuite','studio'];let BK={};
+/* book now: Airbnb-style search (When / Who), priced from prices.json, availability from availability.json */
+{const MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],T={"addd": "Adicionar datas", "addg": "Adicionar hóspedes", "guest": "hóspede", "guests": "hóspedes", "night": "noite", "nights": "noites", "frm": "desde", "pn": "/noite", "choose": "Escolher datas", "upto": "Até {c} hóspedes", "na": "Indisponível nestas datas", "minst": "Estadia mínima de {m} noites", "total": "total", "onreq": "Preço sob pedido", "book": "Reservar já", "wk": "tarifa semanal", "ls": "tarifa de estadia longa", "tooMany": "Para até {c} hóspedes", "msg": "Olá ōku! Gostaria de reservar o quarto {r} de {a} a {b} ({n}, {g}){t}. Está disponível?", "none":"Não há quartos livres para estas datas e hóspedes. Experimente outras datas ou fale connosco no WhatsApp.","full": "Esgotado"};
+const KEYS=['small-double','patio','loft','family-ensuite','studio'];let BK={},PR=null,a=null,b=null,off=0,ad=0,ch=0;
+const t0=new Date();t0.setHours(0,0,0,0);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const isB=d=>{const k=ds(d);return (BK[KEYS[room]]||[]).some(r=>k>=r[0]&&k<r[1])};
-const okTo=d=>{if(!a||b||d<=a)return false;for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(isB(x))return false;return true};
-let PR=null;
-const DSC=()=>1-(PR&&PR.discount||0);const rate=d=>{if(!PR)return null;const v=((PR.rooms||{})[KEYS[room]]||{}).dates||{},p=v[ds(d)];return p==null?null:Math.round(p*DSC())};
-const RP=()=>(PR&&PR.rooms||{})[KEYS[room]]||{};const minN=()=>{const r=RP();return a&&r.min_stay&&r.min_stay[ds(a)]||r.min_nights||1};const losF=n=>{let f=1;for(const l of RP().long_stay||[])if(n>=l.nights&&l.factor<f)f=l.factor;return f};
-const total=n=>{let s=0;for(let i=0;i<n;i++){const x=new Date(a);x.setDate(x.getDate()+i);const v=(RP().dates||{})[ds(x)];if(v==null)return null;s+=v}return Math.round(s*losF(n)*DSC())+(PR.cleaning_fee||0)};
-const eur=v=>'€'+Math.round(v);
-window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;tabsP();draw()}).catch(()=>{});
-const tabsP=()=>{if(!PR)return;tabs.querySelectorAll('button').forEach((x,i)=>{const td=ds(t0),ps=Object.entries(((PR.rooms||{})[KEYS[i]]||{}).dates||{}).filter(e=>e[0]>=td).map(e=>e[1]),mn=ps.length?Math.round(Math.min(...ps)*DSC()):null;if(mn!=null&&!x.querySelector('.tprice'))x.insertAdjacentHTML('beforeend','<span class="tcap tprice">desde '+eur(mn)+'/noite</span>')})};
-window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};draw()}).catch(()=>{});const t0=new Date();t0.setHours(0,0,0,0);
-const fmt=d=>d.toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'});
-const tabs=$('caltabs');tabs.innerHTML=RMS.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${r[0]}<span class="tcap">até ${r[1]}</span></button>`).join('');
-tabs.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;room=+x.dataset.i;a=b=null;tabs.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));draw()});
+const fmt=(d,y)=>d.toLocaleDateString('pt-PT',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+const eur=v=>'€'+Math.round(v);const pl=(n,o,m)=>n+' '+(n===1?o:m);
+const bookedN=(i,d)=>{const k=ds(d);return (BK[KEYS[i]]||[]).some(r=>k>=r[0]&&k<r[1])};
+const allFull=d=>KEYS.every((_,i)=>bookedN(i,d));
+const RP=i=>(PR&&PR.rooms||{})[KEYS[i]]||{};const DSC=()=>1-(PR&&PR.discount||0);
+const minN=i=>{const r=RP(i);return a&&r.min_stay&&r.min_stay[ds(a)]||r.min_nights||1};
+const losF=(i,n)=>{let f=1;for(const l of RP(i).long_stay||[])if(n>=l.nights&&l.factor<f)f=l.factor;return f};
+const nights=()=>a&&b?Math.round((b-a)/864e5):0;
+const total=(i,n)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=(RP(i).dates||{})[ds(x)];if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*DSC())+(PR.cleaning_fee||0)};
+const free=(i,n)=>{for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);if(bookedN(i,x))return false}return true};
+const fromP=i=>{const td=ds(t0),ps=Object.entries(RP(i).dates||{}).filter(e=>e[0]>=td).map(e=>e[1]);return ps.length?Math.round(Math.min(...ps)*DSC()):null};
+const pops={when:[$('sfwhen'),$('popwhen')],who:[$('sfwho'),$('popwho')]};
+const open=w=>{for(const k in pops){const on=k===w&&pops[k][1].hidden;pops[k][1].hidden=!on;pops[k][0].setAttribute('aria-expanded',on)}if(w==='when')cal()};
+const closeAll=()=>{for(const k in pops){pops[k][1].hidden=true;pops[k][0].setAttribute('aria-expanded',false)}};
+$('sfwhen').addEventListener('click',()=>open('when'));$('sfwho').addEventListener('click',()=>open('who'));
+$('sgo').addEventListener('click',()=>{if(!a||!b){open('when');return}if(!(ad+ch)){open('who');return}closeAll();res();$('rcs').scrollIntoView&&$('rcs').scrollIntoView({behavior:'smooth',block:'start'})});
+['sdone1','sdone2'].forEach(id=>$(id).addEventListener('click',()=>{closeAll();res()}));
+$('sclear').addEventListener('click',()=>{a=b=null;cal();lab();res()});
+document.addEventListener('click',e=>{if(!e.target.closest('#sbar'))closeAll()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('popwho').addEventListener('click',e=>{const x=e.target.closest('.stp button');if(!x)return;const d=+x.dataset.d;if(x.dataset.k==='ad')ad=Math.max(0,Math.min(16,ad+d));else ch=Math.max(0,Math.min(10,ch+d));$('nad').textContent=ad;$('nch').textContent=ch;lab();res()});
+const lab=()=>{$('swhen').textContent=a?fmt(a)+(b?' – '+fmt(b):' – …'):T.addd;$('swho').textContent=ad+ch?pl(ad+ch,T.guest,T.guests):T.addg;$('sfwhen').classList.toggle('set',!!a);$('sfwho').classList.toggle('set',!!(ad+ch))};
 const month=(y,m)=>{const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(f.getDay()+6)%7;let h=`<div class="month"><h3>${MO[m]} ${y}</h3><div class="grid">${DW.map(d=>`<span class="dow">${d}</span>`).join('')}`;for(let i=0;i<lead;i++)h+='<span></span>';
- for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ts=dt.getTime();let k='day';const bk=dt>=t0&&isB(dt),ok=okTo(dt);if(dt<t0)k+=' past';else if(bk&&!ok)k+=' b';if(ts===t0.getTime())k+=' today';if(a&&ts===a.getTime()||b&&ts===b.getTime())k+=' end';else if(a&&b&&dt>a&&dt<b)k+=' range';const pr=dt>=t0&&!bk?rate(dt):null;h+=`<button type="button" class="${k}" data-t="${ts}"${dt<t0||bk&&!ok?' disabled':''}>${d}${pr!=null?'<small>€'+pr+'</small>':''}</button>`}
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ts=dt.getTime();let k='day',dis=dt<t0;const full=!dis&&allFull(dt);if(dis)k+=' past';else if(full&&!(a&&!b&&dt>a))k+=' b',dis=true;if(ts===t0.getTime())k+=' today';if(a&&ts===a.getTime()||b&&ts===b.getTime())k+=' end';else if(a&&b&&dt>a&&dt<b)k+=' range';h+=`<button type="button" class="${k}" data-t="${ts}"${dis?' disabled':''}${full?' title="'+T.full+'"':''}>${d}</button>`}
  return h+'</div></div>'};
-const draw=()=>{const y=t0.getFullYear(),m=t0.getMonth()+off;$('months').innerHTML=month(new Date(y,m,1).getFullYear(),new Date(y,m,1).getMonth())+month(new Date(y,m+1,1).getFullYear(),new Date(y,m+1,1).getMonth());
- $('calprev').disabled=off<=0;$('calnext').disabled=off>=16;
- const w=$('calwa');if(a&&b){const n=Math.round((b-a)/864e5);$('pickt').innerHTML='<b>'+RMS[room][0]+'</b>';$('picks').textContent=fmt(a)+' a '+fmt(b)+' · '+NT(n);const tt=n<minN()?null:total(n);if(n>=minN())$('pickt').innerHTML='<b>'+RMS[room][0]+'</b><span class="ptot">'+(tt!=null?eur(tt)+' total'+(losF(n)<1?'<small class="plos">'+(losF(n)<0.8?'tarifa de estadia longa':'tarifa semanal')+'</small>':''):'Preço sob pedido')+'</span>';if(n<minN()){$('picks').textContent+=' · Estadia mínima: '+minN()+' noites';w.hidden=true}else{w.hidden=false;w.href='https://wa.me/351939057999?text='+encodeURIComponent(MSG(RMS[room][0],fmt(a),fmt(b),NT(n)+(tt!=null?', '+eur(tt):'')))}}
- else{$('pickt').innerHTML='<b>'+(a?'Agora escolha a data de check-out':'Escolha a data de check-in')+'</b>';$('picks').textContent=a?fmt(a):RMS[room][0];w.hidden=true}};
-$('months').addEventListener('click',e=>{const x=e.target.closest('.day');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(okTo(d))b=d;else if(!isB(d)){a=d;b=null}draw()});
-$('calprev').addEventListener('click',()=>{if(off>0){off--;draw()}});$('calnext').addEventListener('click',()=>{if(off<16){off++;draw()}});
-draw()}
+const cal=()=>{const y=t0.getFullYear(),m=t0.getMonth()+off;$('months').innerHTML=month(new Date(y,m,1).getFullYear(),new Date(y,m,1).getMonth())+month(new Date(y,m+1,1).getFullYear(),new Date(y,m+1,1).getMonth());$('calprev').disabled=off<=0;$('calnext').disabled=off>=16};
+$('months').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('.day');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(a&&!b&&d>a)b=d;else{a=d;b=null}cal();lab();res()});
+$('calprev').addEventListener('click',e=>{e.stopPropagation();if(off>0){off--;cal()}});$('calnext').addEventListener('click',e=>{e.stopPropagation();if(off<16){off++;cal()}});
+const res=()=>{const n=nights(),g=ad+ch;let rows=[];
+ RMS.forEach(([nm,c,d,img],i)=>{let side,price;
+  if(!n){price=fromP(i);side=(price!=null?`<p class="rp"><b>${T.frm} ${eur(price)}</b>${T.pn}</p>`:'')+`<button type="button" class="btn ghost" data-pick="1">${T.choose}</button>`}
+  else{if(g>c||!free(i,n)||n<minN(i))return;
+   const tt=PR?total(i,n):null,f=losF(i,n),tag=f<1?`<small class="plos">${f<0.8?T.ls:T.wk}</small>`:'';price=tt;
+   const msg=T.msg.replace('{r}',nm).replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n,T.night,T.nights)).replace('{g}',g?pl(g,T.guest,T.guests):'').replace(' , ',' ').replace(', )',')').replace('{t}',tt!=null?', '+eur(tt):'');
+   side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}</span><a class="btn" href="https://wa.me/351939057999?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${T.book}</a>`}
+  rows.push([price==null?1e9:price,c,`<div class="rc"><img src="img/${img}.jpg" alt="${nm}" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">${T.upto.replace('{c}',c)}</em></div><div class="rca">${side}</div></div>`])});
+ rows.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+ $('rcs').innerHTML=rows.length?rows.map(r=>r[2]).join(''):`<p class="rnone">${T.none}</p>`};
+$('rcs').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){e.stopPropagation();$('sbar').scrollIntoView&&$('sbar').scrollIntoView({block:'center'});open('when')}});
+window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;res()}).catch(()=>{});
+window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};cal();res()}).catch(()=>{});
+lab();cal();res()}
 }
 
 /* gift cards */
@@ -813,7 +858,7 @@ $g('gcard').addEventListener('click',openL);$g('gcard').addEventListener('keydow
 const heads={
  'the-house':['<h1>A casa e a sua anfitriã</h1><p>Uma guest house estilo boutique numa colina arborizada da Serra de Monchique, gerida pela Rita com uma ajudinha do Oscar e da Olivia.</p>','Uma estadia na casa','garden-deck'],
  '':['<h1>ōku Forest House<span>Casa de hóspedes boutique em Monchique, Algarve</span></h1><p>Uma casa na floresta, na Serra de Monchique, com vista mar e serra, piscina e espaço para abrandar. Como gostaria de ficar?</p>','','hero-entry'],
- 'stays':['<h1>Estadias em Monchique</h1><p>Guest house estilo boutique na floresta: o seu quarto acolhedor, pequeno-almoço no terraço com vista panorâmica, uma piscina debaixo dos sobreiros e um pôr do sol magnífico.</p><p><a class="btn" href="#availability">Ver disponibilidade</a></p>','Uma estadia na casa','hero-stays-3'],
+ 'stays':['<h1>Estadias curtas em Monchique</h1><p>Guest house estilo boutique na floresta: o seu quarto acolhedor, pequeno-almoço no terraço com vista panorâmica, uma piscina debaixo dos sobreiros e um pôr do sol magnífico.</p><p><a class="btn" href="#availability">Reservar já</a></p>','Uma estadia na casa','hero-stays-3'],
  'long-stays':['<div class="hlwrap"><h1>Estadias longas na serra algarvia</h1><p class="hl">Conviva quando quiser, recolha-se quando precisar.</p></div><p>Para nómadas digitais e viajantes sem pressa que querem ficar de 2 a 9 semanas, trabalhar bem e viver mais perto da natureza.</p>','Uma estadia longa','work-desk'],
  'gift-cards':['<h1>Vales-presente que se tornam memórias</h1><p>Ofereça a alguém uns dias tranquilos na serra de Monchique: passeios na floresta, a piscina debaixo dos sobreiros e pores do sol sobre o mar.</p>','','hero-gift-couple2'],
  'retreats':['<h1>Eventos, retiros e aluguer do espaço na serra algarvia</h1><p>Participe num retiro, workshop ou encontro ao pôr do sol, ou alugue o espaço em privado para o seu grupo.</p>','Aluguer do espaço para o meu grupo','hero-retreats']
