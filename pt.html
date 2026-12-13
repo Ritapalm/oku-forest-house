@@ -288,6 +288,24 @@ details p{color:var(--mute);margin:0 0 16px}
 </div>
 
 <div class="view" data-view="stays" hidden>
+  <div class="sbartop"><div id="sslot"><div class="sbar" id="sbar">
+        <button type="button" class="sf" id="sfwhen" aria-expanded="false" aria-controls="popwhen"><b>Quando</b><span id="swhen">Adicionar datas</span></button>
+        <i class="sdiv" aria-hidden="true"></i>
+        <button type="button" class="sf" id="sfwho" aria-expanded="false" aria-controls="popwho"><b>Quem</b><span id="swho">Adicionar hóspedes</span></button>
+        <button type="button" class="sgo" id="sgo" aria-label="Pesquisar"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9"/></svg></button>
+        <div class="spop" id="popwhen" hidden>
+          <div class="calnav"><button type="button" id="calprev" aria-label="‹">‹</button><button type="button" id="calnext" aria-label="›">›</button></div>
+          <div class="months" id="months"></div>
+          <div class="spbar"><button type="button" class="lnk" id="sclear">Limpar datas</button><button type="button" class="btn" id="sdone1">Concluído</button></div>
+        </div>
+        <div class="spop r" id="popwho" hidden>
+          <div class="step"><div><b>Adultos</b><span>13 ou mais anos</span></div><div class="stp"><button type="button" data-k="ad" data-d="-1" aria-label="−">−</button><output id="nad">0</output><button type="button" data-k="ad" data-d="1" aria-label="+">+</button></div></div>
+          <div class="step"><div><b>Crianças</b><span>Dos 4 aos 12 anos</span></div><div class="stp"><button type="button" data-k="ch" data-d="-1" aria-label="−">−</button><output id="nch">0</output><button type="button" data-k="ch" data-d="1" aria-label="+">+</button></div></div>
+          <div class="step"><div><b>Bebés</b><span>Menos de 4 anos, grátis</span></div><div class="stp"><button type="button" data-k="in" data-d="-1" aria-label="−">−</button><output id="nin">0</output><button type="button" data-k="in" data-d="1" aria-label="+">+</button></div></div>
+          <div class="spbar"><span></span><button type="button" class="btn" id="sdone2">Concluído</button></div>
+        </div>
+      </div>
+      </div></div>
   <section class="band">
     <div class="wrap">
       <h2>Uma das estadias mais bem avaliadas na serra de Monchique</h2>
@@ -368,24 +386,6 @@ details p{color:var(--mute);margin:0 0 16px}
     <div class="wrap">
       <h2>Reservar já</h2>
       <p style="margin-top:14px">Escolha as datas e o número de hóspedes para ver os quartos livres e o preço da sua estadia. Confirmamos cada reserva pessoalmente pelo WhatsApp.</p>
-      <div id="sslot"><div class="sbar" id="sbar">
-        <button type="button" class="sf" id="sfwhen" aria-expanded="false" aria-controls="popwhen"><b>Quando</b><span id="swhen">Adicionar datas</span></button>
-        <i class="sdiv" aria-hidden="true"></i>
-        <button type="button" class="sf" id="sfwho" aria-expanded="false" aria-controls="popwho"><b>Quem</b><span id="swho">Adicionar hóspedes</span></button>
-        <button type="button" class="sgo" id="sgo" aria-label="Pesquisar"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9"/></svg></button>
-        <div class="spop" id="popwhen" hidden>
-          <div class="calnav"><button type="button" id="calprev" aria-label="‹">‹</button><button type="button" id="calnext" aria-label="›">›</button></div>
-          <div class="months" id="months"></div>
-          <div class="spbar"><button type="button" class="lnk" id="sclear">Limpar datas</button><button type="button" class="btn" id="sdone1">Concluído</button></div>
-        </div>
-        <div class="spop r" id="popwho" hidden>
-          <div class="step"><div><b>Adultos</b><span>13 ou mais anos</span></div><div class="stp"><button type="button" data-k="ad" data-d="-1" aria-label="−">−</button><output id="nad">0</output><button type="button" data-k="ad" data-d="1" aria-label="+">+</button></div></div>
-          <div class="step"><div><b>Crianças</b><span>Dos 4 aos 12 anos</span></div><div class="stp"><button type="button" data-k="ch" data-d="-1" aria-label="−">−</button><output id="nch">0</output><button type="button" data-k="ch" data-d="1" aria-label="+">+</button></div></div>
-          <div class="step"><div><b>Bebés</b><span>Menos de 4 anos, grátis</span></div><div class="stp"><button type="button" data-k="in" data-d="-1" aria-label="−">−</button><output id="nin">0</output><button type="button" data-k="in" data-d="1" aria-label="+">+</button></div></div>
-          <div class="spbar"><span></span><button type="button" class="btn" id="sdone2">Concluído</button></div>
-        </div>
-      </div>
-      </div>
       <div class="rcs" id="rcs"></div>
       <dialog id="cart" aria-labelledby="carth"><form method="dialog" class="cartx"><button aria-label="×">×</button></form>
         <h3 id="carth">A sua estadia</h3><div id="cartsum" class="cartsum"></div>
@@ -477,7 +477,7 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 .ao input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--olive)}
 .ao small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.ao em{font-style:normal;font-weight:700;color:var(--sunk)}
 .addons .tot{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0;border-top:1px solid var(--line)}.addons .tot span{color:var(--mute)}.addons .tot b{color:var(--sunk)}
-#sslot{margin-top:26px;max-width:760px}
+.sbartop{padding:28px max(5vw,16px) 0;background:var(--bg)}#sslot{margin:0 auto;max-width:760px}
 .sbar.fix{position:fixed;left:50%;transform:translateX(-50%);width:min(760px,92vw);z-index:9;margin:0;box-shadow:0 8px 28px rgba(40,40,20,.18)}
 .sbar.fix .spop{max-height:calc(100vh - 190px);overflow:auto}
 #cart{border:0;padding:26px 26px 22px;width:min(560px,94vw);max-height:92vh;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(40,25,10,.35)}#cart::backdrop{background:rgba(30,25,15,.45)}
@@ -818,8 +818,9 @@ const pops={when:[$('sfwhen'),$('popwhen')],who:[$('sfwho'),$('popwho')]};
 const open=w=>{for(const k in pops){const on=k===w&&pops[k][1].hidden;pops[k][1].hidden=!on;pops[k][0].setAttribute('aria-expanded',on)}if(w==='when')cal()};
 const closeAll=()=>{for(const k in pops){pops[k][1].hidden=true;pops[k][0].setAttribute('aria-expanded',false)}};
 $('sfwhen').addEventListener('click',()=>open('when'));$('sfwho').addEventListener('click',()=>open('who'));
-$('sgo').addEventListener('click',()=>{if(!a||!b){open('when');return}if(!(ad+ch)){open('who');return}closeAll();res();$('rcs').scrollIntoView&&$('rcs').scrollIntoView({behavior:'smooth',block:'start'})});
-['sdone1','sdone2'].forEach(id=>$(id).addEventListener('click',()=>{closeAll();res()}));
+$('sgo').addEventListener('click',()=>{if(!a||!b){open('when');return}if(!(ad+ch)){open('who');return}closeAll();res();$('availability').scrollIntoView&&$('availability').scrollIntoView({behavior:'smooth',block:'start'})});
+const toRes=()=>{if(a&&b&&ad+ch)$('availability').scrollIntoView&&$('availability').scrollIntoView({behavior:'smooth',block:'start'})};
+['sdone1','sdone2'].forEach(id=>$(id).addEventListener('click',()=>{closeAll();res();toRes()}));
 $('sclear').addEventListener('click',()=>{a=b=null;cal();lab();res()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sbar'))closeAll()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('popwho').addEventListener('click',e=>{const x=e.target.closest('.stp button');if(!x)return;const d=+x.dataset.d;if(x.dataset.k==='ad')ad=Math.max(0,Math.min(16,ad+d));else if(x.dataset.k==='ch')ch=Math.max(0,Math.min(10,ch+d));else inf=Math.max(0,Math.min(3,inf+d));$('nad').textContent=ad;$('nch').textContent=ch;$('nin').textContent=inf;lab();res()});
