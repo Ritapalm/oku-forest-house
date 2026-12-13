@@ -319,6 +319,9 @@ details p{color:var(--mute);margin:0 0 16px}
   .day.out{background:linear-gradient(135deg,var(--bk) 50%,var(--free) 50%)}
   .day.past{background:transparent;color:var(--mute);opacity:.45;cursor:default;box-shadow:none}
   .day.few::after{content:"";position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sunk)}
+  .day small{display:block;font-size:10.5px;font-weight:500;line-height:1;margin-top:2px;opacity:.75}
+  .day.end small,.day.range small{opacity:.9}
+  .ptot{display:block;font:700 26px/1.2 Karla,sans-serif;margin-top:4px}
   .day.today{box-shadow:inset 0 0 0 2px var(--sunk)}
   .day.range{background:var(--sun);color:#2f241a}
   .day.end{background:var(--olive);color:#fff}
@@ -766,11 +769,11 @@ const fmt=d=>d.toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'num
 const tabs=$('caltabs');tabs.innerHTML=RMS.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${r[0]}<span class="tcap">até ${r[1]}</span></button>`).join('');
 tabs.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;room=+x.dataset.i;a=b=null;tabs.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));draw()});
 const month=(y,m)=>{const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(f.getDay()+6)%7;let h=`<div class="month"><h3>${MO[m]} ${y}</h3><div class="grid">${DW.map(d=>`<span class="dow">${d}</span>`).join('')}`;for(let i=0;i<lead;i++)h+='<span></span>';
- for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ts=dt.getTime();let k='day';const bk=dt>=t0&&isB(dt),ok=okTo(dt);if(dt<t0)k+=' past';else if(bk&&!ok)k+=' b';if(ts===t0.getTime())k+=' today';if(a&&ts===a.getTime()||b&&ts===b.getTime())k+=' end';else if(a&&b&&dt>a&&dt<b)k+=' range';h+=`<button type="button" class="${k}" data-t="${ts}"${dt<t0||bk&&!ok?' disabled':''}>${d}</button>`}
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ts=dt.getTime();let k='day';const bk=dt>=t0&&isB(dt),ok=okTo(dt);if(dt<t0)k+=' past';else if(bk&&!ok)k+=' b';if(ts===t0.getTime())k+=' today';if(a&&ts===a.getTime()||b&&ts===b.getTime())k+=' end';else if(a&&b&&dt>a&&dt<b)k+=' range';const pr=dt>=t0&&!bk?rate(dt):null;h+=`<button type="button" class="${k}" data-t="${ts}"${dt<t0||bk&&!ok?' disabled':''}>${d}${pr!=null?'<small>€'+pr+'</small>':''}</button>`}
  return h+'</div></div>'};
 const draw=()=>{const y=t0.getFullYear(),m=t0.getMonth()+off;$('months').innerHTML=month(new Date(y,m,1).getFullYear(),new Date(y,m,1).getMonth())+month(new Date(y,m+1,1).getFullYear(),new Date(y,m+1,1).getMonth());
  $('calprev').disabled=off<=0;$('calnext').disabled=off>=16;
- const w=$('calwa');if(a&&b){const n=Math.round((b-a)/864e5);$('pickt').innerHTML='<b>'+RMS[room][0]+'</b>';$('picks').textContent=fmt(a)+' a '+fmt(b)+' · '+NT(n);const tt=n<minN()?null:total(n);if(n<minN()){$('picks').textContent+=' · Estadia mínima: '+minN()+' noites';w.hidden=true}else{if(tt!=null)$('picks').textContent+=' · Total '+eur(tt);w.hidden=false;w.href='https://wa.me/351939057999?text='+encodeURIComponent(MSG(RMS[room][0],fmt(a),fmt(b),NT(n)+(tt!=null?', '+eur(tt):'')))}}
+ const w=$('calwa');if(a&&b){const n=Math.round((b-a)/864e5);$('pickt').innerHTML='<b>'+RMS[room][0]+'</b>';$('picks').textContent=fmt(a)+' a '+fmt(b)+' · '+NT(n);const tt=n<minN()?null:total(n);if(n>=minN())$('pickt').innerHTML='<b>'+RMS[room][0]+'</b><span class="ptot">'+(tt!=null?eur(tt)+' total':'Preço sob pedido')+'</span>';if(n<minN()){$('picks').textContent+=' · Estadia mínima: '+minN()+' noites';w.hidden=true}else{w.hidden=false;w.href='https://wa.me/351939057999?text='+encodeURIComponent(MSG(RMS[room][0],fmt(a),fmt(b),NT(n)+(tt!=null?', '+eur(tt):'')))}}
  else{$('pickt').innerHTML='<b>'+(a?'Agora escolha a data de check-out':'Escolha a data de check-in')+'</b>';$('picks').textContent=a?fmt(a):RMS[room][0];w.hidden=true}};
 $('months').addEventListener('click',e=>{const x=e.target.closest('.day');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(okTo(d))b=d;else if(!isB(d)){a=d;b=null}draw()});
 $('calprev').addEventListener('click',()=>{if(off>0){off--;draw()}});$('calnext').addEventListener('click',()=>{if(off<16){off++;draw()}});
