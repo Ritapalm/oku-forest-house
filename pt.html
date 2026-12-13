@@ -856,7 +856,7 @@ $('cartadd').addEventListener('click',e=>{const x=e.target.closest('[data-a]');i
 $('rcs').addEventListener('click',e=>{const x=e.target.closest('[data-book]');if(!x)return;ci=+x.dataset.book;cq={};cartDraw();const d=$('cart');d.showModal?d.showModal():d.setAttribute('open','')});
 $('rcs').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){e.stopPropagation();$('sbar').scrollIntoView&&$('sbar').scrollIntoView({block:'center'});open('when')}});
 window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;res()}).catch(()=>{});
-window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};cal();res()}).catch(()=>{});
+window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('https://ritapalm.github.io/oku-forest-house/availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})).then(j=>{BK=j.rooms||{};cal();res()}).catch(()=>{});
 lab();cal();res()}
 /* keep the Book now bar on screen while scrolling the stays page */
 {const slot=$('sslot'),bar=$('sbar'),nav=document.querySelector('.nav');
