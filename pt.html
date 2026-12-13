@@ -387,6 +387,13 @@ details p{color:var(--mute);margin:0 0 16px}
       </div>
       </div>
       <div class="rcs" id="rcs"></div>
+      <dialog id="cart" aria-labelledby="carth"><form method="dialog" class="cartx"><button aria-label="×">×</button></form>
+        <h3 id="carth">A sua estadia</h3><div id="cartsum" class="cartsum"></div>
+        <h4>Adicionar extras</h4><div id="cartadd" class="cartadd"></div>
+        <div class="carttot"><span>Total</span><b id="carttot"></b></div>
+        <a class="btn" id="cartgo" target="_blank" rel="noopener" href="#">Enviar pedido de reserva</a>
+        <p class="cartnote">A Rita confirma cada reserva pessoalmente no WhatsApp. Os extras são pagos juntamente com a estadia.</p>
+      </dialog>
       <p class="calnote">As reservas são confirmadas pessoalmente pela Rita no WhatsApp, normalmente em poucas horas.</p>
     </div>
   </section>
@@ -473,6 +480,12 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 #sslot{margin-top:26px;max-width:760px}
 .sbar.fix{position:fixed;left:50%;transform:translateX(-50%);width:min(760px,92vw);z-index:9;margin:0;box-shadow:0 8px 28px rgba(40,40,20,.18)}
 .sbar.fix .spop{max-height:calc(100vh - 190px);overflow:auto}
+#cart{border:0;padding:26px 26px 22px;width:min(560px,94vw);max-height:92vh;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(40,25,10,.35)}#cart::backdrop{background:rgba(30,25,15,.45)}
+#cart h3{margin:0 0 12px}#cart h4{margin:20px 0 4px;color:var(--head)}#cart form.cartx{all:unset;position:absolute;right:14px;top:12px;display:block}#cart .cartx button{all:unset;cursor:pointer;font-size:28px;line-height:1;padding:4px 8px;color:var(--mute)}
+.cartsum{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:10px}.cartsum img{width:84px;height:64px;object-fit:cover;border-radius:10px}.cartsum b{display:block;color:var(--head)}.cartsum span{display:block;font-size:14px;color:var(--mute)}
+.adr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.adr b{display:block;color:var(--head);font-size:16px}.adr span{font-size:14px;color:var(--mute)}.adc{display:flex;align-items:center;gap:10px;flex:none}.adc em{font-style:normal;font-weight:700}
+.tog{position:relative;display:inline-block;width:46px;height:26px}.tog input{opacity:0;width:0;height:0}.tog span{position:absolute;inset:0;border-radius:99px;background:var(--line);cursor:pointer;transition:.2s}.tog span:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tog input:checked+span{background:var(--olive)}.tog input:checked+span:before{transform:translateX(20px)}
+.carttot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;font-size:18px}.carttot b{font-size:26px;color:var(--head)}#cartgo{width:100%;justify-content:center;text-align:center}.cartnote{font-size:13.5px;color:var(--mute);margin:12px 0 0}
 .sbar{position:relative;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 22px rgba(40,40,20,.10);padding:8px}
 .sf{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:999px;padding:10px 28px;cursor:pointer;font:inherit;color:inherit}
 .sf b{display:block;font-size:14px;color:var(--head)}.sf span{display:block;color:var(--mute);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf.set span{color:var(--ink);font-weight:600}
@@ -816,16 +829,30 @@ const month=(y,m)=>{const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(
 const cal=()=>{const y=t0.getFullYear(),m=t0.getMonth()+off;$('months').innerHTML=month(new Date(y,m,1).getFullYear(),new Date(y,m,1).getMonth())+month(new Date(y,m+1,1).getFullYear(),new Date(y,m+1,1).getMonth());$('calprev').disabled=off<=0;$('calnext').disabled=off>=16};
 $('months').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('.day');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(a&&!b&&d>a)b=d;else{a=d;b=null}cal();lab();res()});
 $('calprev').addEventListener('click',e=>{e.stopPropagation();if(off>0){off--;cal()}});$('calnext').addEventListener('click',e=>{e.stopPropagation();if(off<16){off++;cal()}});
-const res=()=>{const n=nights(),g=ad+ch;let rows=[];
+const res=()=>{const n=nights(),g=ad+ch;let rows=[],msg='';
  RMS.forEach(([nm,c,d,img],i)=>{let side,price;
   if(!n){price=fromP(i);side=(price!=null?`<p class="rp"><b>${T.frm} ${eur(price)}</b>${T.pn}</p>`:'')+`<button type="button" class="btn ghost" data-pick="1">${T.choose}</button>`}
   else{if(g>c||!free(i,n)||n<minN(i))return;
    const tt=PR?total(i,n):null,f=losF(i,n),tag=f<1?`<small class="plos">${f<0.8?T.ls:T.wk}</small>`:'';price=tt;
-   const msg=T.msg.replace('{r}',nm).replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n,T.night,T.nights)).replace('{g}',g?pl(g,T.guest,T.guests)+(inf?' + '+pl(inf,T.inf1,T.infs):''):'').replace(' , ',' ').replace(', )',')').replace('{t}',tt!=null?', '+eur(tt):'');
-   side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}</span><a class="btn" href="https://wa.me/351939057999?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${T.book}</a>`}
-  rows.push([price==null?1e9:price,c,`<div class="rc"><img src="img/${img}.jpg" alt="${nm}" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">${T.upto.replace('{c}',c)}</em></div><div class="rca">${side}</div></div>`])});
+   msg=T.msg.replace('{r}',nm).replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n,T.night,T.nights)).replace('{g}',g?pl(g,T.guest,T.guests)+(inf?' + '+pl(inf,T.inf1,T.infs):''):'').replace(' , ',' ').replace(', )',')').replace('{t}',tt!=null?', '+eur(tt):'');
+   side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}</span><button type="button" class="btn" data-book="${i}">${T.book}</button>`}
+  BOOK[i]={nm,tt:n?price:null,msg:n?msg:''};rows.push([price==null?1e9:price,c,`<div class="rc"><img src="img/${img}.jpg" alt="${nm}" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">${T.upto.replace('{c}',c)}</em></div><div class="rca">${side}</div></div>`])});
  rows.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
  $('rcs').innerHTML=rows.length?rows.map(r=>r[2]).join(''):`<p class="rnone">${T.none}</p>`};
+/* cart: extras added to the stay before sending the booking request */
+const BOOK={},ADD=[["bf", "Pequeno-almoço continental", "Adorado pelos nossos hóspedes. €10 por pessoa por dia", 10, "ppd"], ["dn", "Jantar", "Caseiro, sob pedido. Enviamos-lhe o menu", null, "tog"], ["la", "Lavandaria", "€5 por máquina", 5, "qty"], ["wr", "Garrafa de vinho tinto", "€10, à sua espera no quarto à chegada", 10, "qty"], ["wo", "Garrafa de vinho rosé", "€10, à sua espera no quarto à chegada", 10, "qty"], ["ww", "Garrafa de vinho branco", "€10, à sua espera no quarto à chegada", 10, "qty"], ["wa", "Garrafa grande de água", "€5, à sua espera no quarto à chegada", 5, "qty"], ["wp", "Pack de boas-vindas", "Vinho, snacks, fruta e água no quarto. €20", 20, "qty"]],CT={"stay": "Estadia", "msgx": "\nExtras: {x}\nTotal: {t}", "dinner_tag": "menu sob pedido"};let cq={},ci=null;
+const cartDraw=()=>{const B=BOOK[ci],n=nights(),pp=Math.max(1,ad+ch);let sum=B.tt||0,xs=[];
+ $('cartadd').innerHTML=ADD.map(([k,nm,d,p,u])=>{const q=cq[k]||0;let line='';
+  if(u==='ppd'){const v=q?p*pp*n:0;sum+=v;if(q)xs.push(nm+' ('+pl(pp,T.guest,T.guests)+' × '+pl(n,T.night,T.nights)+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`+(q?`<em>${eur(v)}</em>`:'')}
+  else if(u==='tog'){if(q)xs.push(nm+' ('+CT.dinner_tag+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`}
+  else{const v=q*p;sum+=v;if(q)xs.push(q+' × '+nm);line=`<div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>`}
+  return `<div class="adr"><div><b>${nm}</b><span>${d}</span></div><div class="adc">${line}</div></div>`}).join('');
+ $('cartsum').innerHTML=`<img src="${(document.querySelectorAll('#rcs [data-book="'+ci+'"]')[0]||{closest:()=>null}).closest('.rc')?.querySelector('img')?.getAttribute('src')||''}" alt=""><div><b>${B.nm}</b><span>${fmt(a,1)} – ${fmt(b,1)} · ${pl(n,T.night,T.nights)} · ${pl(ad+ch,T.guest,T.guests)}${inf?' + '+pl(inf,T.inf1,T.infs):''}</span><span>${CT.stay}: ${B.tt!=null?eur(B.tt):T.onreq}</span></div>`;
+ $('carttot').textContent=B.tt!=null?eur(sum):T.onreq;
+ const m=B.msg.replace(/\. ?[^.]*\?$/,'.')+(xs.length?CT.msgx.replace('{x}',xs.join(', ')).replace('{t}',B.tt!=null?eur(sum):T.onreq):CT.msgx.replace('\nExtras: {x}','').replace('{t}',B.tt!=null?eur(sum):T.onreq));
+ $('cartgo').href='https://wa.me/351939057999?text='+encodeURIComponent(m)};
+$('cartadd').addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(!x)return;const k=x.dataset.a;if(x.type==='checkbox')cq[k]=x.checked?1:0;else if(x.dataset.d)cq[k]=Math.max(0,Math.min(20,(cq[k]||0)+ +x.dataset.d));else return;cartDraw()});
+$('rcs').addEventListener('click',e=>{const x=e.target.closest('[data-book]');if(!x)return;ci=+x.dataset.book;cq={};cartDraw();const d=$('cart');d.showModal?d.showModal():d.setAttribute('open','')});
 $('rcs').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){e.stopPropagation();$('sbar').scrollIntoView&&$('sbar').scrollIntoView({block:'center'});open('when')}});
 window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;res()}).catch(()=>{});
 window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};cal();res()}).catch(()=>{});
