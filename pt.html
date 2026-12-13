@@ -380,7 +380,8 @@ details p{color:var(--mute);margin:0 0 16px}
         </div>
         <div class="spop r" id="popwho" hidden>
           <div class="step"><div><b>Adultos</b><span>13 ou mais anos</span></div><div class="stp"><button type="button" data-k="ad" data-d="-1" aria-label="−">−</button><output id="nad">0</output><button type="button" data-k="ad" data-d="1" aria-label="+">+</button></div></div>
-          <div class="step"><div><b>Crianças</b><span>Dos 2 aos 12 anos</span></div><div class="stp"><button type="button" data-k="ch" data-d="-1" aria-label="−">−</button><output id="nch">0</output><button type="button" data-k="ch" data-d="1" aria-label="+">+</button></div></div>
+          <div class="step"><div><b>Crianças</b><span>Dos 4 aos 12 anos</span></div><div class="stp"><button type="button" data-k="ch" data-d="-1" aria-label="−">−</button><output id="nch">0</output><button type="button" data-k="ch" data-d="1" aria-label="+">+</button></div></div>
+          <div class="step"><div><b>Bebés</b><span>Menos de 4 anos, grátis</span></div><div class="stp"><button type="button" data-k="in" data-d="-1" aria-label="−">−</button><output id="nin">0</output><button type="button" data-k="in" data-d="1" aria-label="+">+</button></div></div>
           <div class="spbar"><span></span><button type="button" class="btn" id="sdone2">Concluído</button></div>
         </div>
       </div>
@@ -783,8 +784,9 @@ $('hrooms').addEventListener('click',e=>{const b=e.target.closest('.phn button')
 const BK_URL='https://www.booking.com/hotel/pt/oko.html';
 const RMS=[['Quarto Duplo Pequeno',2,'1 cama de casal, acolhedor para dois, casa de banho partilhada','room-3'],['Quarto Duplo ou Twin Deluxe com Pátio',2,'cama de casal extragrande ou 2 camas individuais, casa de banho partilhada','room-1'],['Loft Superior com Casa de Banho Privativa',5,'cama de casal grande, 2 individuais e sofá-cama, casa de banho privativa','room-loft'],['Quarto Familiar Deluxe com Vista para a Floresta',4,'cama de casal extragrande e 2 individuais, casa de banho privativa','door-stays'],['Estúdio Familiar com 2 Divisões, Loft',7,'espaço para famílias, casa de banho privativa','room-family']];
 /* book now: Airbnb-style search (When / Who), priced from prices.json, availability from availability.json */
-{const MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],T={"addd": "Adicionar datas", "addg": "Adicionar hóspedes", "guest": "hóspede", "guests": "hóspedes", "night": "noite", "nights": "noites", "frm": "desde", "pn": "/noite", "choose": "Escolher datas", "upto": "Até {c} hóspedes", "na": "Indisponível nestas datas", "minst": "Estadia mínima de {m} noites", "total": "total", "onreq": "Preço sob pedido", "book": "Reservar já", "wk": "tarifa semanal", "ls": "tarifa de estadia longa", "tooMany": "Para até {c} hóspedes", "msg": "Olá ōku! Gostaria de reservar o quarto {r} de {a} a {b} ({n}, {g}){t}. Está disponível?", "none":"Não há quartos livres para estas datas e hóspedes. Experimente outras datas ou fale connosco no WhatsApp.","full": "Esgotado"};
-const KEYS=['small-double','patio','loft','family-ensuite','studio'];let BK={},PR=null,a=null,b=null,off=0,ad=0,ch=0;
+{const MO=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],T={"addd": "Adicionar datas", "addg": "Adicionar hóspedes", "guest": "hóspede", "guests": "hóspedes", "night": "noite", "nights": "noites", "frm": "desde", "pn": "/noite", "choose": "Escolher datas", "upto": "Até {c} hóspedes", "na": "Indisponível nestas datas", "minst": "Estadia mínima de {m} noites", "total": "total", "onreq": "Preço sob pedido", "book": "Reservar já", "wk": "tarifa semanal", "ls": "tarifa de estadia longa", "tooMany": "Para até {c} hóspedes", "msg": "Olá ōku! Gostaria de reservar o quarto {r} de {a} a {b} ({n}, {g}){t}. Está disponível?", "none":"Não há quartos livres para estas datas e hóspedes. Experimente outras datas ou fale connosco no WhatsApp.","inf1":"bebé","infs":"bebés","full": "Esgotado"};
+const KEYS=['small-double','patio','loft','family-ensuite','studio'];let BK={},PR=null,a=null,b=null,off=0,ad=0,ch=0,inf=0;
+const occF=i=>{const g=ad+ch;if(!g)return 1;const d=g-(RP(i).base_guests||2);return d>0?1.2+0.1*d:d<0?0.95+0.05*d:1};
 const t0=new Date();t0.setHours(0,0,0,0);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fmt=(d,y)=>d.toLocaleDateString('pt-PT',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
@@ -795,7 +797,7 @@ const RP=i=>(PR&&PR.rooms||{})[KEYS[i]]||{};const DSC=()=>1-(PR&&PR.discount||0)
 const minN=i=>{const r=RP(i);return a&&r.min_stay&&r.min_stay[ds(a)]||r.min_nights||1};
 const losF=(i,n)=>{let f=1;for(const l of RP(i).long_stay||[])if(n>=l.nights&&l.factor<f)f=l.factor;return f};
 const nights=()=>a&&b?Math.round((b-a)/864e5):0;
-const total=(i,n)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=(RP(i).dates||{})[ds(x)];if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*DSC())+(PR.cleaning_fee||0)};
+const total=(i,n)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=(RP(i).dates||{})[ds(x)];if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*DSC()*occF(i))+(PR.cleaning_fee||0)};
 const free=(i,n)=>{for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);if(bookedN(i,x))return false}return true};
 const fromP=i=>{const td=ds(t0),ps=Object.entries(RP(i).dates||{}).filter(e=>e[0]>=td).map(e=>e[1]);return ps.length?Math.round(Math.min(...ps)*DSC()):null};
 const pops={when:[$('sfwhen'),$('popwhen')],who:[$('sfwho'),$('popwho')]};
@@ -806,8 +808,8 @@ $('sgo').addEventListener('click',()=>{if(!a||!b){open('when');return}if(!(ad+ch
 ['sdone1','sdone2'].forEach(id=>$(id).addEventListener('click',()=>{closeAll();res()}));
 $('sclear').addEventListener('click',()=>{a=b=null;cal();lab();res()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sbar'))closeAll()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('popwho').addEventListener('click',e=>{const x=e.target.closest('.stp button');if(!x)return;const d=+x.dataset.d;if(x.dataset.k==='ad')ad=Math.max(0,Math.min(16,ad+d));else ch=Math.max(0,Math.min(10,ch+d));$('nad').textContent=ad;$('nch').textContent=ch;lab();res()});
-const lab=()=>{$('swhen').textContent=a?fmt(a)+(b?' – '+fmt(b):' – …'):T.addd;$('swho').textContent=ad+ch?pl(ad+ch,T.guest,T.guests):T.addg;$('sfwhen').classList.toggle('set',!!a);$('sfwho').classList.toggle('set',!!(ad+ch))};
+$('popwho').addEventListener('click',e=>{const x=e.target.closest('.stp button');if(!x)return;const d=+x.dataset.d;if(x.dataset.k==='ad')ad=Math.max(0,Math.min(16,ad+d));else if(x.dataset.k==='ch')ch=Math.max(0,Math.min(10,ch+d));else inf=Math.max(0,Math.min(3,inf+d));$('nad').textContent=ad;$('nch').textContent=ch;$('nin').textContent=inf;lab();res()});
+const lab=()=>{$('swhen').textContent=a?fmt(a)+(b?' – '+fmt(b):' – …'):T.addd;$('swho').textContent=ad+ch?pl(ad+ch,T.guest,T.guests)+(inf?', '+pl(inf,T.inf1,T.infs):''):T.addg;$('sfwhen').classList.toggle('set',!!a);$('sfwho').classList.toggle('set',!!(ad+ch))};
 const month=(y,m)=>{const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(f.getDay()+6)%7;let h=`<div class="month"><h3>${MO[m]} ${y}</h3><div class="grid">${DW.map(d=>`<span class="dow">${d}</span>`).join('')}`;for(let i=0;i<lead;i++)h+='<span></span>';
  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ts=dt.getTime();let k='day',dis=dt<t0;const full=!dis&&allFull(dt);if(dis)k+=' past';else if(full&&!(a&&!b&&dt>a))k+=' b',dis=true;if(ts===t0.getTime())k+=' today';if(a&&ts===a.getTime()||b&&ts===b.getTime())k+=' end';else if(a&&b&&dt>a&&dt<b)k+=' range';h+=`<button type="button" class="${k}" data-t="${ts}"${dis?' disabled':''}${full?' title="'+T.full+'"':''}>${d}</button>`}
  return h+'</div></div>'};
@@ -819,7 +821,7 @@ const res=()=>{const n=nights(),g=ad+ch;let rows=[];
   if(!n){price=fromP(i);side=(price!=null?`<p class="rp"><b>${T.frm} ${eur(price)}</b>${T.pn}</p>`:'')+`<button type="button" class="btn ghost" data-pick="1">${T.choose}</button>`}
   else{if(g>c||!free(i,n)||n<minN(i))return;
    const tt=PR?total(i,n):null,f=losF(i,n),tag=f<1?`<small class="plos">${f<0.8?T.ls:T.wk}</small>`:'';price=tt;
-   const msg=T.msg.replace('{r}',nm).replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n,T.night,T.nights)).replace('{g}',g?pl(g,T.guest,T.guests):'').replace(' , ',' ').replace(', )',')').replace('{t}',tt!=null?', '+eur(tt):'');
+   const msg=T.msg.replace('{r}',nm).replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n,T.night,T.nights)).replace('{g}',g?pl(g,T.guest,T.guests)+(inf?' + '+pl(inf,T.inf1,T.infs):''):'').replace(' , ',' ').replace(', )',')').replace('{t}',tt!=null?', '+eur(tt):'');
    side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}</span><a class="btn" href="https://wa.me/351939057999?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${T.book}</a>`}
   rows.push([price==null?1e9:price,c,`<div class="rc"><img src="img/${img}.jpg" alt="${nm}" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">${T.upto.replace('{c}',c)}</em></div><div class="rca">${side}</div></div>`])});
  rows.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
