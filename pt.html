@@ -754,6 +754,13 @@ const KEYS=['small-double','patio','loft','family-ensuite','studio'];let BK={};
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isB=d=>{const k=ds(d);return (BK[KEYS[room]]||[]).some(r=>k>=r[0]&&k<r[1])};
 const okTo=d=>{if(!a||b||d<=a)return false;for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(isB(x))return false;return true};
+let PR=null;
+const rate=d=>{if(!PR)return null;const k=ds(d),r=KEYS[room];for(const z of PR.seasons||[])if(k>=z.from&&k<z.to&&z.rooms&&z.rooms[r]!=null)return z.rooms[r];const v=(PR.rooms||{})[r];return v&&v.price!=null?v.price:null};
+const minN=()=>PR&&(PR.rooms||{})[KEYS[room]]&&PR.rooms[KEYS[room]].min_nights||1;
+const total=n=>{let s=0;for(let i=0;i<n;i++){const x=new Date(a);x.setDate(x.getDate()+i);const v=rate(x);if(v==null)return null;s+=v}return s+(PR.cleaning_fee||0)};
+const eur=v=>'€'+Math.round(v);
+window.fetch&&fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PR=j;tabsP();draw()}).catch(()=>{});
+const tabsP=()=>{if(!PR)return;tabs.querySelectorAll('button').forEach((x,i)=>{const v=(PR.rooms||{})[KEYS[i]];if(v&&v.price!=null&&!x.querySelector('.tprice'))x.insertAdjacentHTML('beforeend','<span class="tcap tprice">desde '+eur(v.price)+'/noite</span>')})};
 window.fetch&&fetch('availability.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{BK=j.rooms||{};draw()}).catch(()=>{});const t0=new Date();t0.setHours(0,0,0,0);
 const fmt=d=>d.toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'});
 const tabs=$('caltabs');tabs.innerHTML=RMS.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${r[0]}<span class="tcap">até ${r[1]}</span></button>`).join('');
@@ -763,7 +770,7 @@ const month=(y,m)=>{const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(
  return h+'</div></div>'};
 const draw=()=>{const y=t0.getFullYear(),m=t0.getMonth()+off;$('months').innerHTML=month(new Date(y,m,1).getFullYear(),new Date(y,m,1).getMonth())+month(new Date(y,m+1,1).getFullYear(),new Date(y,m+1,1).getMonth());
  $('calprev').disabled=off<=0;$('calnext').disabled=off>=16;
- const w=$('calwa');if(a&&b){const n=Math.round((b-a)/864e5);$('pickt').innerHTML='<b>'+RMS[room][0]+'</b>';$('picks').textContent=fmt(a)+' a '+fmt(b)+' · '+NT(n);w.hidden=false;w.href='https://wa.me/351939057999?text='+encodeURIComponent(MSG(RMS[room][0],fmt(a),fmt(b),NT(n)))}
+ const w=$('calwa');if(a&&b){const n=Math.round((b-a)/864e5);$('pickt').innerHTML='<b>'+RMS[room][0]+'</b>';$('picks').textContent=fmt(a)+' a '+fmt(b)+' · '+NT(n);const tt=n<minN()?null:total(n);if(n<minN()){$('picks').textContent+=' · Estadia mínima: '+minN()+' noites';w.hidden=true}else{if(tt!=null)$('picks').textContent+=' · Total '+eur(tt);w.hidden=false;w.href='https://wa.me/351939057999?text='+encodeURIComponent(MSG(RMS[room][0],fmt(a),fmt(b),NT(n)+(tt!=null?', '+eur(tt):'')))}}
  else{$('pickt').innerHTML='<b>'+(a?'Agora escolha a data de check-out':'Escolha a data de check-in')+'</b>';$('picks').textContent=a?fmt(a):RMS[room][0];w.hidden=true}};
 $('months').addEventListener('click',e=>{const x=e.target.closest('.day');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(okTo(d))b=d;else if(!isB(d)){a=d;b=null}draw()});
 $('calprev').addEventListener('click',()=>{if(off>0){off--;draw()}});$('calnext').addEventListener('click',()=>{if(off<16){off++;draw()}});

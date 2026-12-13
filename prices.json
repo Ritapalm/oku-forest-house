@@ -1,0 +1,13 @@
+{
+  "help": "Prices in euros per night. Fill in price and min_nights for each room. seasons override the room price between from (first night) and to (day after the last night). Leave price as null to hide prices for that room.",
+  "currency": "EUR",
+  "cleaning_fee": 0,
+  "rooms": {
+    "small-double":   { "price": null, "min_nights": 1 },
+    "patio":          { "price": null, "min_nights": 1 },
+    "loft":           { "price": null, "min_nights": 1 },
+    "family-ensuite": { "price": null, "min_nights": 1 },
+    "studio":         { "price": null, "min_nights": 1 }
+  },
+  "seasons": []
+}
