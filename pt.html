@@ -65,6 +65,22 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 @keyframes xember{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-55vh)}}
 #xmas.fire .xsvg,#xmas.fire .xsn{display:none}#xmas.fire .xin{z-index:3;align-self:start;margin-top:9vh}#xmas.fire h2{text-shadow:0 2px 18px rgba(0,0,0,.7)}
 #xmas.fire .xsc{padding-top:0;height:clamp(140px,20vw,200px)}
+.xstrip{position:relative;overflow:hidden;height:46px;background:linear-gradient(90deg,#2f4a3a,#3b5a46 50%,#2f4a3a);color:#f6f0e4;border-bottom:1px solid rgba(0,0,0,.1)}
+.xstrip[hidden]{display:none}.xstrip:before{content:"❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄";position:absolute;inset:0;font-size:9px;letter-spacing:38px;opacity:.18;white-space:nowrap;line-height:46px}
+.xtrain{position:absolute;top:0;left:0;height:46px;display:flex;align-items:center;gap:0;white-space:nowrap;animation:xtrain 34s linear infinite;will-change:transform}
+.xstrip:hover .xtrain,.xtrain:focus-within{animation-play-state:paused}
+@keyframes xtrain{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.sgn{width:38px;height:38px;flex:none}.sgw{animation:xbob .5s ease-in-out infinite alternate;transform-origin:30px 56px}
+@keyframes xbob{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-2px)}}
+.lg1{animation:xstep .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.lg2{animation:xstep .5s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
+@keyframes xstep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.srope{width:26px;height:2px;background:#d9c7a3;flex:none;margin:6px -2px 0}
+.ssl{width:52px;height:30px;flex:none;margin-top:6px}
+.xmsg{display:flex;align-items:center;gap:14px;padding:5px 18px;margin-left:-6px;background:rgba(246,240,228,.1);border:1px dashed rgba(246,240,228,.35);border-radius:999px;font:600 14.5px Karla,sans-serif}
+.xmsg b{color:#f2c94c;font-weight:700}.xmsg a{color:#f6f0e4;font-weight:700;text-decoration:underline;text-underline-offset:3px}.xmsg a:hover{color:#f2c94c}
+.xsx{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;background:rgba(47,74,58,.9);border:0;color:#f6f0e4;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
+@media(max-width:640px){.xmsg{font-size:13px}.xtrain{animation-duration:26s}}
+@media (prefers-reduced-motion:reduce){.xtrain{animation:none;transform:none;left:8px}.sgw,.lg1,.lg2{animation:none}}
 #xmas{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2f4a3a 0%,#1d2f26 70%);overflow:hidden;transition:opacity .8s}
 #xmas.out{opacity:0;pointer-events:none}#xmas[hidden]{display:none}
 #xmas .xsn{position:absolute;inset:0;pointer-events:none}#xmas .xsn i{position:absolute;top:-24px;color:#fff;opacity:.85;font-style:normal;animation:xfall linear infinite}
@@ -124,6 +140,8 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
   <a class="lang" href="index.html" hreflang="en" lang="en" aria-label="View the site in English">EN</a>
   <a class="wa" href="https://wa.me/351939057999" aria-label="Fale com a anfitriã no WhatsApp" title="Fale com a anfitriã no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 4.5C9.7 4.5 4.6 9.5 4.6 15.8c0 2.2.6 4.3 1.8 6.1L4.5 27.5l5.8-1.8c1.7 1 3.7 1.5 5.7 1.5 6.3 0 11.4-5.1 11.4-11.4S22.3 4.5 16 4.5zm0 20.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.4 1 1.1-3.3-.2-.4c-1-1.6-1.5-3.3-1.5-5.1 0-5.2 4.3-9.4 9.5-9.4s9.4 4.2 9.4 9.4-4.2 9.4-9.4 9.4z"/><path fill="#fff" d="M12.4 10.4c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.8 5.9 5.1 2.9 1.1 3.5.9 4.2.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1.1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6l-1.1-2.8z"/></svg></a>
 </header>
+<div class="xstrip" id="xstrip" hidden><div class="xtrain"><svg class="sgn" viewBox="0 0 60 60" aria-hidden="true"><g class="sgw"><rect x="22" y="44" width="6" height="12" rx="3" fill="#5a3d26" class="lg1"/><rect x="31" y="44" width="6" height="12" rx="3" fill="#5a3d26" class="lg2"/><path d="M18 48 Q17 28 30 27 Q43 28 41 48Z" fill="#6b7550"/><circle cx="27" cy="27" r="5" fill="#f1b9a0"/><path d="M19 26 Q26 22 34 26 Q31 12 16 4 Q20 16 19 26Z" fill="#c0392b"/><circle cx="16" cy="4" r="2.6" fill="#fff"/><path d="M20 28 Q27 44 35 28 Q34 40 27 45 Q20 40 20 28Z" fill="#f4f1ea"/><path d="M40 36 L58 40" stroke="#6b7550" stroke-width="4" stroke-linecap="round"/></g></svg><i class="srope"></i><svg class="ssl" viewBox="0 0 70 40" aria-hidden="true"><path d="M2 30 H62 Q70 30 68 22" fill="none" stroke="#8a5a32" stroke-width="3" stroke-linecap="round"/><path d="M8 30 V24 M52 30 V24" stroke="#8a5a32" stroke-width="3"/><rect x="4" y="12" width="56" height="13" rx="4" fill="#c0392b"/><rect x="14" y="2" width="14" height="11" rx="2" fill="#f2c94c"/><path d="M21 2 V13 M14 7 H28" stroke="#c0392b" stroke-width="2"/><rect x="32" y="5" width="12" height="8" rx="2" fill="#6b7550"/><path d="M38 5 V13" stroke="#f2c94c" stroke-width="2"/></svg><span class="xmsg"><b>🎄 A ōku Forest House deseja-lhe um Feliz Natal e um fabuloso 2027</b><span>·</span><a href="#gift-cards">À procura de uma prenda bonita? Veja os nossos vales-oferta 🎁</a></span></div><button class="xsx" aria-label="Fechar">×</button></div>
+<script>(()=>{const s=document.getElementById('xstrip');if(new Date()>=new Date(2027,0,7))return;try{if(sessionStorage.getItem('okuStrip'))return}catch(e){}s.hidden=false;s.querySelector('.xsx').addEventListener('click',()=>{s.hidden=true;try{sessionStorage.setItem('okuStrip','1')}catch(e){}})})()</script>
 
 <style>
 .hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;display:grid;min-height:clamp(380px,56svh,600px)}
