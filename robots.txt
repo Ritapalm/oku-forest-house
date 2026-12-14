@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /cal/
 Disallow: /data/
+
+Sitemap: https://okuforesthouse.com/sitemap.xml
