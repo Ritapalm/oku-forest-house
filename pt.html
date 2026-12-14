@@ -877,7 +877,7 @@ const cartDraw=()=>{const B=BOOK[ci],n=nights(),pp=Math.max(1,ad+ch);let sum=B.t
  const P=$('cartpay');if(B.tt==null){P.hidden=true}else{P.hidden=false;const amt=Math.round(sum),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const id='OKU'+Date.now().toString(36).toUpperCase().slice(-6);
   const ds=[B.nm,iso(a)+' > '+iso(b),ad+'a'+ch+'c'+inf+'i'].concat(Object.keys(cq).filter(k=>cq[k]).map(k=>k+cq[k])).join(' | ');
-  $('cartpayv').textContent='· '+eur(amt);P.dataset.id=id;P.dataset.msg=m+'\nRef. da reserva: '+id;
+  $('cartpayv').textContent='\u00a0· '+eur(amt);P.dataset.id=id;P.dataset.msg=m+'\nRef. da reserva: '+id;
   P.href='https://gateway.ifthenpay.com/?token=RXAY-479695&accounts=12351|529;MBWAY|JGM-744885&id='+id+'&amount='+amt.toFixed(2)+'&description='+encodeURIComponent(ds)+'&lang=PT&success_url='+encodeURIComponent('https://okuforesthouse.com/pt.html?paid='+id)+'&return_url='+encodeURIComponent('https://okuforesthouse.com/pt.html#availability')}};
 $('cartmsg').addEventListener('input',()=>cartDraw());
 $('cartpay').addEventListener('click',()=>{try{localStorage.setItem('okuPay',JSON.stringify({id:$('cartpay').dataset.id,msg:$('cartpay').dataset.msg}))}catch(e){}});
