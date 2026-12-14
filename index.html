@@ -823,7 +823,7 @@ const occF=i=>{const g=ad+ch;if(!g)return 1;const d=g-(RP(i).base_guests||2);ret
 const t0=new Date();t0.setHours(0,0,0,0);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fmt=(d,y)=>d.toLocaleDateString('en-GB',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
-const eur=v=>'€'+Math.round(v);const pl=(n,o,m)=>n+' '+(n===1?o:m);
+const eur=v=>'€'+Math.round(v);const eur2=v=>{const r=Math.round(v*100)/100;return '€'+(r%1?r.toFixed(2).replace('.','.'):r)};const pl=(n,o,m)=>n+' '+(n===1?o:m);
 const bookedN=(i,d)=>{const k=ds(d);return (BK[KEYS[i]]||[]).some(r=>k>=r[0]&&k<r[1])};
 const allFull=d=>KEYS.every((_,i)=>bookedN(i,d));
 const RP=i=>(PR&&PR.rooms||{})[KEYS[i]]||{};const DSC=()=>1-(PR&&PR.discount||0);
@@ -861,23 +861,23 @@ const res=()=>{const n=nights(),g=ad+ch;let rows=[],msg='';
  rows.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
  $('rcs').innerHTML=rows.length?rows.map(r=>r[2]).join(''):`<p class="rnone">${T.none}</p>`};
 /* cart: extras added to the stay before sending the booking request */
-const BOOK={},ADD=[["bf", "Continental breakfast", "Loved by our guests. €10 per breakfast, choose how many", 10, "qty"], ["dn", "Dinner", "Home-cooked, on request. We will send you the menu", null, "tog"], ["la", "Laundry", "€5 per load", 5, "qty"], ["pt", "Bringing a dog", "€8 per dog per night. Dogs only", 8, "ppn"], ["h1", "Waiting in your room on arrival", "", null, "hdr"], ["wp", "Welcome package", "Wine, snacks, fruit and water. €20", 20, "qty"], ["wr", "Bottle of red wine", "€10 per bottle", 10, "qty"], ["wo", "Bottle of rosé wine", "€10 per bottle", 10, "qty"], ["ww", "Bottle of white wine", "€10 per bottle", 10, "qty"], ["wa", "Large bottle of water", "€5 per bottle", 5, "qty"]],CT={"stay": "Stay", "msgx": "\nExtras: {x}\nTotal: {t}", "dinner_tag": "menu on request", "nodog": "Dogs are welcome in all our rooms except the Small Double Room.", "dog": "dog", "dogs": "dogs"};let cq={},ci=null;
-const cartDraw=()=>{const B=BOOK[ci],n=nights(),pp=Math.max(1,ad+ch);let sum=B.tt||0,xs=[];
+const BOOK={},ADD=[["bf", "Continental breakfast", "Loved by our guests. €10 per breakfast, choose how many", 10, "qty"], ["dn", "Dinner", "Home-cooked, on request. We will send you the menu", null, "tog"], ["la", "Laundry", "€5 per load", 5, "qty"], ["pt", "Bringing a dog", "€8 per dog per night. Dogs only", 8, "ppn"], ["h1", "Waiting in your room on arrival", "", null, "hdr"], ["wp", "Welcome package", "Wine, snacks, fruit and water. €20", 20, "qty"], ["wr", "Bottle of red wine", "€10 per bottle", 10, "qty"], ["wo", "Bottle of rosé wine", "€10 per bottle", 10, "qty"], ["ww", "Bottle of white wine", "€10 per bottle", 10, "qty"], ["wa", "Large bottle of water", "€3.50 per bottle", 3.5, "qty"]],CT={"stay": "Stay", "msgx": "\nExtras: {x}\nTotal: {t}", "dinner_tag": "menu on request", "nodog": "Dogs are welcome in all our rooms except the Small Double Room.", "dog": "dog", "dogs": "dogs"};let cq={},ci=null;
+const cartDraw=()=>{const B=BOOK[ci],n=nights(),pp=Math.max(1,ad+ch);let sum=B.tt!=null?Math.round(B.tt):0,xs=[];
  $('cartadd').innerHTML=ADD.map(([k,nm,d,p,u])=>{if(u==='hdr')return `<h5 class="adh">${nm}</h5>`;if(u==='ppn'&&KEYS[ci]==='small-double')return `<p class="adnote">🐾 ${CT.nodog}</p>`;const q=cq[k]||0;let line='';
-  if(u==='ppn'){const v=q*p*n;sum+=v;if(q)xs.push(nm+' ('+pl(q,CT.dog,CT.dogs)+' × '+pl(n,T.night,T.nights)+')');return `<div class="adr"><div><b>${nm}</b><span>${d}</span></div><div class="adc"><div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>${q?`<em>${eur(v)}</em>`:''}</div></div>`}
-  if(u==='ppd'){const v=q?p*pp*n:0;sum+=v;if(q)xs.push(nm+' ('+pl(pp,T.guest,T.guests)+' × '+pl(n,T.night,T.nights)+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`+(q?`<em>${eur(v)}</em>`:'')}
+  if(u==='ppn'){const v=q*p*n;sum+=v;if(q)xs.push(nm+' ('+pl(q,CT.dog,CT.dogs)+' × '+pl(n,T.night,T.nights)+')');return `<div class="adr"><div><b>${nm}</b><span>${d}</span></div><div class="adc"><div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>${q?`<em>${eur2(v)}</em>`:''}</div></div>`}
+  if(u==='ppd'){const v=q?p*pp*n:0;sum+=v;if(q)xs.push(nm+' ('+pl(pp,T.guest,T.guests)+' × '+pl(n,T.night,T.nights)+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`+(q?`<em>${eur2(v)}</em>`:'')}
   else if(u==='tog'){if(q)xs.push(nm+' ('+CT.dinner_tag+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`}
-  else{const v=q*p;sum+=v;if(q)xs.push(q+' × '+nm);line=`<div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>`+(q?`<em>${eur(v)}</em>`:'')}
+  else{const v=q*p;sum+=v;if(q)xs.push(q+' × '+nm);line=`<div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>`+(q?`<em>${eur2(v)}</em>`:'')}
   return `<div class="adr"><div><b>${nm}</b><span>${d}</span></div><div class="adc">${line}</div></div>`}).join('');
  $('cartsum').innerHTML=`<img src="${(document.querySelectorAll('#rcs [data-book="'+ci+'"]')[0]||{closest:()=>null}).closest('.rc')?.querySelector('img')?.getAttribute('src')||''}" alt=""><div><b>${B.nm}</b><span>${fmt(a,1)} – ${fmt(b,1)} · ${pl(n,T.night,T.nights)} · ${pl(ad+ch,T.guest,T.guests)}${inf?' + '+pl(inf,T.inf1,T.infs):''}</span><span>${CT.stay}: ${B.tt!=null?eur(B.tt):T.onreq}</span></div>`;
- $('carttot').textContent=B.tt!=null?eur(sum):T.onreq;
- let m=B.msg.replace(/\. ?[^.]*\?$/,'.')+(xs.length?CT.msgx.replace('{x}',xs.join(', ')).replace('{t}',B.tt!=null?eur(sum):T.onreq):CT.msgx.replace('\nExtras: {x}','').replace('{t}',B.tt!=null?eur(sum):T.onreq));
+ $('carttot').textContent=B.tt!=null?eur2(sum):T.onreq;
+ let m=B.msg.replace(/\. ?[^.]*\?$/,'.')+(xs.length?CT.msgx.replace('{x}',xs.join(', ')).replace('{t}',B.tt!=null?eur2(sum):T.onreq):CT.msgx.replace('\nExtras: {x}','').replace('{t}',B.tt!=null?eur2(sum):T.onreq));
  const rq=($('cartmsg').value||'').trim();if(rq)m+='\nSpecial requests: '+rq;
  $('cartgo').href='https://wa.me/351939057999?text='+encodeURIComponent(m);
- const P=$('cartpay');if(B.tt==null){P.hidden=true}else{P.hidden=false;const amt=Math.round(sum),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const P=$('cartpay');if(B.tt==null){P.hidden=true}else{P.hidden=false;const amt=Math.round(sum*100)/100,iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const id='OKU'+Date.now().toString(36).toUpperCase().slice(-6);
   const ds=[B.nm,iso(a)+' > '+iso(b),ad+'a'+ch+'c'+inf+'i'].concat(Object.keys(cq).filter(k=>cq[k]).map(k=>k+cq[k])).join(' | ');
-  $('cartpayv').textContent='\u00a0· '+eur(amt);P.dataset.id=id;P.dataset.msg=m+'\nBooking ref: '+id;
+  $('cartpayv').textContent='\u00a0· '+eur2(amt);P.dataset.id=id;P.dataset.msg=m+'\nBooking ref: '+id;
   P.href='https://gateway.ifthenpay.com/?token=RXAY-479695&accounts=12351|529;MBWAY|JGM-744885&id='+id+'&amount='+amt.toFixed(2)+'&description='+encodeURIComponent(ds)+'&lang=EN&success_url='+encodeURIComponent('https://okuforesthouse.com/?paid='+id)+'&return_url='+encodeURIComponent('https://okuforesthouse.com/#availability')}};
 $('cartmsg').addEventListener('input',()=>cartDraw());
 $('cartpay').addEventListener('click',()=>{try{localStorage.setItem('okuPay',JSON.stringify({id:$('cartpay').dataset.id,msg:$('cartpay').dataset.msg}))}catch(e){}});
