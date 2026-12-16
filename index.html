@@ -1077,14 +1077,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>
 /* Temporary gift-card pop-up — until 31 Dec 2026 */
-.oku-giftpop[hidden]{display:none!important}.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(680px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
+.oku-giftpop[hidden]{display:none!important}.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(560px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
 .oku-giftpop img{width:100%;height:100%;object-fit:cover;display:block}
-.oku-giftpop .gp-copy{padding:26px 28px}
-.oku-giftpop h2{font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.1;margin:0 0 10px}
+.oku-giftpop .gp-copy{padding:22px 24px}
+.oku-giftpop h2{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;margin:0 0 10px}
 .oku-giftpop p{font-size:17px;line-height:1.5;margin:0 0 18px}
 .oku-giftpop .gp-cta{display:inline-flex;min-height:50px;align-items:center;padding:12px 24px;border-radius:999px;background:#5b6b3f;color:#fff;font-weight:700;text-decoration:none}
 .oku-giftpop .gp-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(246,240,228,.95);font-size:22px;cursor:pointer}
-@media(max-width:640px){.oku-giftpop{top:76px;grid-template-columns:1fr}.oku-giftpop img{height:170px}.oku-giftpop .gp-copy{padding:20px}.oku-giftpop h2{font-size:27px}}
+@media(max-width:640px){.oku-giftpop{top:76px;width:calc(100vw - 56px);grid-template-columns:1fr}.oku-giftpop img{height:120px}.oku-giftpop .gp-copy{padding:16px 18px}.oku-giftpop h2{font-size:22px}.oku-giftpop p{font-size:15px;margin-bottom:12px}.oku-giftpop .gp-cta{min-height:44px;padding:10px 20px}}
 </style>
 <div class="oku-giftpop" id="okuGiftPop" role="dialog" aria-label="Gift cards" hidden>
   <img src="img/hero-gift-couple2.jpg" alt="">
