@@ -158,7 +158,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 @media(max-width:700px){.rating{position:relative;right:auto;bottom:auto;align-self:end;justify-self:start;margin:20px 16px 22px}}
 </style>
 <section class="hero" id="hero">
-  <img id="heroimg" src="img/hero-entry.jpg" srcset="img/hero-entry-800.jpg 800w, img/hero-entry.jpg 1200w" sizes="(max-width:640px) 100vw, 1200px" alt="" fetchpriority="high"><div class="shade"></div>
+  <img id="heroimg" src="img/hero-entry.jpg" alt="" fetchpriority="high"><div class="shade"></div>
   <div class="copy" id="herocopy"></div>
   <p class="hand" aria-hidden="true">Serra de Monchique</p>
   <a class="rating" href="#availability"><b class="yel">9,5</b>Excecional no Booking.com<br><span>5 <i class="stars" aria-label="5 estrelas">★★★★★</i> no Google &amp; Airbnb</span></a>
@@ -1053,6 +1053,15 @@ document.querySelectorAll('.ckset').forEach(a=>a.onclick=()=>{b.hidden=false});}
   .hero p{font-size:16px;margin-top:14px}
   .shade{background:linear-gradient(180deg,rgba(43,31,22,.55),rgba(43,31,22,.25) 55%,rgba(43,31,22,.45))}
   .hero.poster .hand{top:auto;bottom:12px;left:50%;font-size:24px}
+
+  .nav{box-sizing:border-box;width:100%;overflow:visible}
+  .badge{width:56px;height:56px;min-width:56px;flex:none}
+  .navrate{flex:none}
+  .navrate span{display:none}
+  .lang{flex:none}
+  .oku-burger{width:44px;height:44px;flex:none;margin-left:0}
+  .hero.short,.hero.short[data-v=retreats],.hero.short[data-v=long-stays],.hero.short[data-v=the-house]{min-height:230px!important}
+  .hero.poster .hand{display:none!important}
   /* hide duplicate Book now buttons on mobile — sticky bar covers it */
   .hero .btn,.dbk,.cta a.btn[href="#availability"]{display:none!important}
 }
