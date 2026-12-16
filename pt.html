@@ -1054,7 +1054,7 @@ document.querySelectorAll('.ckset').forEach(a=>a.onclick=()=>{b.hidden=false});}
   .shade{background:linear-gradient(180deg,rgba(43,31,22,.55),rgba(43,31,22,.25) 55%,rgba(43,31,22,.45))}
   .hero.poster .hand{top:auto;bottom:12px;left:50%;font-size:24px}
   /* hide duplicate Book now buttons on mobile — sticky bar covers it */
-  .hero .btn,.dbk{display:none!important}
+  .hero .btn,.dbk,.cta a.btn[href="#availability"]{display:none!important}
 }
 </style>
 <script>
@@ -1068,7 +1068,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>
 /* Temporary gift-card pop-up — until 31 Dec 2026 */
-.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(680px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
+.oku-giftpop[hidden]{display:none!important}.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(680px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
 .oku-giftpop img{width:100%;height:100%;object-fit:cover;display:block}
 .oku-giftpop .gp-copy{padding:26px 28px}
 .oku-giftpop h2{font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.1;margin:0 0 10px}
@@ -1083,9 +1083,9 @@ document.addEventListener('DOMContentLoaded',function(){
   <button class="gp-x" type="button" aria-label="Close">×</button>
 </div>
 <script>
-(function(){if(new Date()>=new Date(2027,0,1))return;try{if(sessionStorage.getItem('okuGiftPop'))return}catch(e){}
+(function(){if(new Date()>=new Date(2027,0,1))return;try{if(sessionStorage.getItem('okuGiftPop2'))return}catch(e){}
 var p=document.getElementById('okuGiftPop');setTimeout(function(){p.hidden=false},600);
-function close(){p.hidden=true;try{sessionStorage.setItem('okuGiftPop','1')}catch(e){}}
+function close(){p.hidden=true;try{sessionStorage.setItem('okuGiftPop2','1')}catch(e){}}
 p.querySelector('.gp-x').addEventListener('click',close);p.querySelector('.gp-cta').addEventListener('click',close);})();
 </script>
 </body>
