@@ -1053,6 +1053,8 @@ document.querySelectorAll('.ckset').forEach(a=>a.onclick=()=>{b.hidden=false});}
   .hero p{font-size:16px;margin-top:14px}
   .shade{background:linear-gradient(180deg,rgba(43,31,22,.55),rgba(43,31,22,.25) 55%,rgba(43,31,22,.45))}
   .hero.poster .hand{top:auto;bottom:12px;left:50%;font-size:24px}
+  /* hide duplicate Book now buttons on mobile — sticky bar covers it */
+  .hero .btn,.dbk{display:none!important}
 }
 </style>
 <script>
@@ -1062,6 +1064,29 @@ document.addEventListener('DOMContentLoaded',function(){
   b.addEventListener('click',function(){var o=n.classList.toggle('oku-open');b.setAttribute('aria-expanded',o);b.textContent=o?'×':'☰';});
   n.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('oku-open');b.textContent='☰';b.setAttribute('aria-expanded','false');});});
 });
+</script>
+
+<style>
+/* Temporary gift-card pop-up — until 31 Dec 2026 */
+.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(680px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
+.oku-giftpop img{width:100%;height:100%;object-fit:cover;display:block}
+.oku-giftpop .gp-copy{padding:26px 28px}
+.oku-giftpop h2{font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.1;margin:0 0 10px}
+.oku-giftpop p{font-size:17px;line-height:1.5;margin:0 0 18px}
+.oku-giftpop .gp-cta{display:inline-flex;min-height:50px;align-items:center;padding:12px 24px;border-radius:999px;background:#5b6b3f;color:#fff;font-weight:700;text-decoration:none}
+.oku-giftpop .gp-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(246,240,228,.95);font-size:22px;cursor:pointer}
+@media(max-width:640px){.oku-giftpop{top:76px;grid-template-columns:1fr}.oku-giftpop img{height:170px}.oku-giftpop .gp-copy{padding:20px}.oku-giftpop h2{font-size:27px}}
+</style>
+<div class="oku-giftpop" id="okuGiftPop" role="dialog" aria-label="Cartões-presente" hidden>
+  <img src="img/hero-gift-couple2.jpg" alt="">
+  <div class="gp-copy"><h2>Cartões-presente que se tornam memórias</h2><p>Ofereça um presente de sol e paz na floresta.</p><a class="gp-cta" href="#gift-cards">Cartões-presente</a></div>
+  <button class="gp-x" type="button" aria-label="Close">×</button>
+</div>
+<script>
+(function(){if(new Date()>=new Date(2027,0,1))return;try{if(sessionStorage.getItem('okuGiftPop'))return}catch(e){}
+var p=document.getElementById('okuGiftPop');setTimeout(function(){p.hidden=false},600);
+function close(){p.hidden=true;try{sessionStorage.setItem('okuGiftPop','1')}catch(e){}}
+p.querySelector('.gp-x').addEventListener('click',close);p.querySelector('.gp-cta').addEventListener('click',close);})();
 </script>
 </body>
 </html>
