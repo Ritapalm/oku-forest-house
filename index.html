@@ -578,11 +578,11 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
           <div class="gtype" id="gtype" role="group" aria-label="Voucher type"><button type="button" data-t="amount" aria-pressed="true">Gift card</button><button type="button" data-t="pack" aria-pressed="false">Packaged voucher</button></div>
           <div id="g-pack" hidden><b style="display:block;margin-bottom:8px">Package</b>
             <div class="packs" id="packs">
-              <button type="button" data-p="2-night weekend" aria-pressed="true"><b>2-night weekend</b><span>Friday to Sunday</span></button>
-              <button type="button" data-p="3-night weekdays" aria-pressed="false"><b>3-night weekdays</b><span>Sunday to Thursday</span></button>
-              <button type="button" data-p="Week stay" aria-pressed="false"><b>Week stay</b><span>7 nights</span></button>
+              <button type="button" data-p="2-night weekend" data-price="215" aria-pressed="true"><b>2-night weekend</b><span>Friday to Sunday · €215</span></button>
+              <button type="button" data-p="3-night weekdays" data-price="250" aria-pressed="false"><b>3-night weekdays</b><span>Sunday to Thursday · €250</span></button>
+              <button type="button" data-p="Week stay" data-price="495" aria-pressed="false"><b>Week stay</b><span>7 nights · €495</span></button>
             </div>
-            <div class="tot"><span>Price for 2 people</span><b id="g-price">Rate coming soon</b></div>
+            <div class="tot"><span>Price for 2 people</span><b id="g-price">€215</b></div>
           </div>
           <div id="g-amtwrap"><b style="display:block;margin-bottom:8px">Amount</b>
             <div class="amts" id="amts"><button type="button" data-a="50">€50</button><button type="button" data-a="100" aria-pressed="true">€100</button><button type="button" data-a="150">€150</button><button type="button" data-a="250">€250</button><button type="button" data-a="">Other</button></div>
@@ -916,7 +916,7 @@ addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick)
 {let amt='100',type='amount',pack='2-night weekend';const $g=id=>document.getElementById(id);
 const am=$g('amts'),upd=()=>{
  if(type==='amount'){const a=amt===''?$g('g-amt').value.trim():amt;$g('g-show').textContent=a?'€'+a:'€ —';$g('g-sub').textContent='off your total stay'}
- else{$g('g-show').textContent=pack;$g('g-sub').textContent='for 2 people'}
+ else{$g('g-show').textContent=pack;$g('g-price').textContent='€'+document.querySelector('#packs [data-p="'+pack+'"]').dataset.price;$g('g-sub').textContent='for 2 people'}
  $g('g-addons').hidden=false;$g('g-ao-total').textContent='€'+[...document.querySelectorAll('#g-addons input:checked')].reduce((t,x)=>t+ x.dataset.p*(x.dataset.q||1),0);
  $g('gcard').dataset.c=type==='amount'?'sage':({'2-night weekend':'clay','3-night weekdays':'sun','Week stay':'olive'})[pack];
  $g('g-to').textContent='A gift for you'};
