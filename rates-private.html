@@ -32,9 +32,9 @@ function editMin(k){let v=prompt('Minimum nights for arrival '+k+' (blank/1 = no
 document.getElementById('dl').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(PR,null,1)],{type:'application/json'}));a.download='prices.json';a.click()};
 async function ghSave(path,obj,msg){let tok=localStorage.getItem('okuGhToken');if(!tok){tok=prompt('Paste your GitHub token (saved only in this browser)');if(!tok)return;localStorage.setItem('okuGhToken',tok)}
 let api='https://api.github.com/repos/Ritapalm/oku-forest-house/contents/'+path;
-let cur=await fetch(api,{headers:{Authorization:'Bearer '+tok}}).then(r=>r.json());
+let cur=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}}).then(r=>r.json());if(!cur.sha)throw new Error(JSON.stringify(cur));
 let body={message:msg,content:btoa(unescape(encodeURIComponent(JSON.stringify(obj,null,1)))),sha:cur.sha};
 let r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
-if(!r.ok){localStorage.removeItem('okuGhToken');throw new Error(await r.text())} }
+if(!r.ok){throw new Error(await r.text())} }
 document.getElementById('save').onclick=async()=>{try{await ghSave('prices.json',PR,'Update prices from rates calendar');alert('Saved ✅ Prices live in ~1 minute. Sync to Booking/Airbnb follows.')}catch(e){alert('Save failed: '+e.message.slice(0,200))}};
 </script></body></html>
