@@ -50,13 +50,15 @@ def parse_ics(text):
             s, e = cur.get("DTSTART"), cur.get("DTEND")
             if s:
                 e = e if e and e > s else s + dt.timedelta(days=1)
-                out.append((s, e))
+                out.append((s, e, cur.get("SUMMARY","")))
             cur = None
         elif cur is not None and ":" in line:
             key, val = line.split(":", 1)
             name = key.split(";", 1)[0].upper()
             if name in ("DTSTART", "DTEND"):
                 cur[name] = parse_date(val)
+            if name == "SUMMARY":
+                cur[name] = val
     return out
 
 
@@ -67,13 +69,13 @@ def fetch(url):
 
 
 def merge(ranges):
-    ranges = sorted((s, e) for s, e in ranges if e > TODAY)
+    ranges = sorted((r[0], r[1]) for r in ranges if r[1] > TODAY)
     out = []
     for s, e in ranges:
         if out and s <= out[-1][1]:
             out[-1] = (out[-1][0], max(out[-1][1], e))
         else:
-            out.append((s, e))
+            out.append((s, e, cur.get("SUMMARY","")))
     return out
 
 
@@ -101,11 +103,11 @@ def main():
                 continue
             try:
                 got[(room, src)] = parse_ics(fetch(url))
-                cache[key] = [[f"{s}", f"{e}"] for s, e in got[(room, src)]]
+                cache[key] = [[f"{r[0]}", f"{r[1]}", r[2] if len(r)>2 else ""] for r in got[(room, src)]]
             except Exception as exc:  # keep the last good copy if a site is down
                 failed += 1
                 print(f"warning: could not read {key}: {type(exc).__name__}", file=sys.stderr)
-                got[(room, src)] = [(dt.date.fromisoformat(s), dt.date.fromisoformat(e)) for s, e in cache.get(key, [])]
+                got[(room, src)] = [(dt.date.fromisoformat(c[0]), dt.date.fromisoformat(c[1]), c[2] if len(c)>2 else "") for c in cache.get(key, [])]
 
     direct_file = ROOT / "direct-bookings.json"
     direct = json.loads(direct_file.read_text()).get("bookings", []) if direct_file.exists() else []
@@ -114,7 +116,7 @@ def main():
         if b.get("room") in ROOMS:
             direct_by_room[b["room"]].append((dt.date.fromisoformat(b["checkin"]), dt.date.fromisoformat(b["checkout"])))
 
-    avail = {"updated": "", "rooms": {}}
+    avail = {"updated": "", "rooms": {}, "status": {}}
     (ROOT / "cal").mkdir(exist_ok=True)
     for room in ROOMS:
         bk, ab, dr = got.get((room, "booking"), []), got.get((room, "airbnb"), []), direct_by_room[room]
@@ -124,6 +126,19 @@ def main():
         odr = direct_by_room[other] if other else []
         linked = obk + oab + odr
         avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr + linked)]
+        st = {}
+        for r in bk + ab + linked:
+            summ = (r[2] if len(r) > 2 else "").lower()
+            kind = "blocked" if any(w in summ for w in ("closed","block","not available","unavailable","closure")) else "booked"
+            d = r[0]
+            while d < r[1]:
+                if st.get(f"{d}") != "booked": st[f"{d}"] = kind
+                d += dt.timedelta(days=1)
+        for s0, e0 in dr:
+            d = s0
+            while d < e0:
+                st[f"{d}"] = "booked"; d += dt.timedelta(days=1)
+        avail["status"][room] = st
         (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab + linked), "for Booking.com"), newline="")
         (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk + linked), "for Airbnb"), newline="")
 
