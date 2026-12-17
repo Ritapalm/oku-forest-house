@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ōku rates calendar (private)</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#f6f0e4;color:#2f241a}main{max-width:1100px;margin:0 auto;padding:20px}h1{font-family:Georgia,serif}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{padding:12px 16px;border-radius:999px;border:1px solid #6b7550;background:#fff;cursor:pointer;font-weight:700}.tabs button[aria-pressed=true]{background:#6b7550;color:#fff}.month{background:#fff;border:1px solid #d6c7ad;border-radius:18px;padding:16px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{font-weight:700;text-align:center;color:#6a5a47}.day{border:1px solid #eee;border-radius:10px;padding:8px;min-height:58px}.day b{display:block}.price{font-size:18px;font-weight:800}.direct{color:#6b7550;font-size:13px}.booked{background:#f3d9d7;text-decoration:line-through}.empty{border:0}.min{font-size:11px;color:#a33}@media(max-width:640px){.day{padding:5px;min-height:50px}.price{font-size:14px}}</style></head>
+<body><main><h1>ōku rates calendar</h1><p id="note">Loading live prices…</p><div class="tabs" id="tabs"></div><div id="cal"></div></main>
+<script>
+const ROOMS=[['small-double','Small Double Room'],['patio','Deluxe Double or Twin with Patio'],['loft','Superior En-Suite Loft'],['family-ensuite','Deluxe Family En-Suite'],['studio','Family 2-Room En-Suite Studio']];
+let PR,AV,cur=ROOMS[0][0];
+const ds=d=>d.toISOString().slice(0,10);
+Promise.all([fetch('prices.json',{cache:'no-store'}).then(r=>r.json()),fetch('availability.json',{cache:'no-store'}).then(r=>r.json())]).then(([p,a])=>{PR=p;AV=a;document.getElementById('note').textContent='Live from prices.json + availability.json · Booking.com rate, direct price = -'+Math.round((PR.discount||0)*100)+'% · pink = booked · availability updated '+(AV.updated||'');draw()});
+function draw(){
+ document.getElementById('tabs').innerHTML=ROOMS.map(r=>`<button aria-pressed="${r[0]===cur}" onclick="cur='${r[0]}';draw()">${r[1]}</button>`).join('');
+ const room=PR.rooms[cur],dates=Object.keys(room.dates).sort();if(!dates.length)return;
+ let start=new Date(dates[0]+'T12:00'),end=new Date(dates[dates.length-1]+'T12:00'),html='';
+ for(let m=new Date(start.getFullYear(),start.getMonth(),1);m<=end;m.setMonth(m.getMonth()+1)){
+  html+=`<section class="month"><h2>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}`;
+  let lead=(new Date(m.getFullYear(),m.getMonth(),1).getDay()+6)%7;html+='<div class="day empty"></div>'.repeat(lead);
+  let days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  for(let d=1;d<=days;d++){let dt=new Date(m.getFullYear(),m.getMonth(),d,12),k=ds(dt),v=room.dates[k],booked=(AV.rooms[cur]||[]).some(r=>k>=r[0]&&k<r[1]),min=room.min_stay&&room.min_stay[k];
+   html+=`<div class="day ${booked?'booked':''}"><b>${d}</b>${v?`<span class="price">€${v}</span><br><span class="direct">direct €${Math.round(v*(1-(PR.discount||0)))}</span>`:'—'}${min?`<br><span class="min">min ${min}n</span>`:''}</div>`}
+  html+='</div></section>';
+ }
+ document.getElementById('cal').innerHTML=html;
+}
+</script></body></html>
