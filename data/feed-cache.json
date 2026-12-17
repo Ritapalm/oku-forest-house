@@ -18,6 +18,11 @@
  ],
  "family-ensuite/booking": [
   [
+   "2026-12-20",
+   "2026-12-21",
+   "CLOSED - Not available"
+  ],
+  [
    "2027-03-29",
    "2027-03-31",
    "CLOSED - Not available"
@@ -77,7 +82,7 @@
  ],
  "patio/booking": [
   [
-   "2026-12-20",
+   "2026-12-17",
    "2026-12-21",
    "CLOSED - Not available"
   ],
