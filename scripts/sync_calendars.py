@@ -28,6 +28,8 @@ ROOMS = {
     "studio": "Family 2-Room En-Suite Studio, Loft",
 }
 SOURCES = ("booking", "airbnb")
+# Special rule: studio and loft en-suite block each other
+LINKED = {"studio": "loft", "loft": "studio"}
 CACHE = ROOT / "data" / "feed-cache.json"
 TODAY = dt.date.today()
 
@@ -116,9 +118,14 @@ def main():
     (ROOT / "cal").mkdir(exist_ok=True)
     for room in ROOMS:
         bk, ab, dr = got.get((room, "booking"), []), got.get((room, "airbnb"), []), direct_by_room[room]
-        avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr)]
-        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab), "for Booking.com"), newline="")
-        (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk), "for Airbnb"), newline="")
+        other = LINKED.get(room)
+        obk = got.get((other, "booking"), []) if other else []
+        oab = got.get((other, "airbnb"), []) if other else []
+        odr = direct_by_room[other] if other else []
+        linked = obk + oab + odr
+        avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr + linked)]
+        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab + linked), "for Booking.com"), newline="")
+        (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk + linked), "for Airbnb"), newline="")
 
     old_file = ROOT / "availability.json"
     old = json.loads(old_file.read_text()) if old_file.exists() else {}
