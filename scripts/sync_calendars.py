@@ -134,6 +134,13 @@ def main():
             while d < r[1]:
                 if st.get(f"{d}") != "booked": st[f"{d}"] = kind
                 d += dt.timedelta(days=1)
+        booked_file = ROOT / "booked-dates.json"
+        booked = json.loads(booked_file.read_text()).get("bookings", []) if booked_file.exists() else []
+        for b in booked:
+            if b.get("room") == room or LINKED.get(room) == b.get("room"):
+                d = dt.date.fromisoformat(b["checkin"])
+                while d < dt.date.fromisoformat(b["checkout"]):
+                    st[f"{d}"] = "booked"; d += dt.timedelta(days=1)
         for s0, e0 in dr:
             d = s0
             while d < e0:
