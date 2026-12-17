@@ -1,0 +1,200 @@
+{
+ "help": "Booking.com reservations checked 2026-12-17, for red colour in rates calendar",
+ "bookings": [
+  {
+   "room": "small-double",
+   "checkin": "2026-12-17",
+   "checkout": "2026-12-21"
+  },
+  {
+   "room": "patio",
+   "checkin": "2026-12-20",
+   "checkout": "2026-12-21"
+  },
+  {
+   "room": "studio",
+   "checkin": "2026-12-31",
+   "checkout": "2027-01-02"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-06"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-01-06",
+   "checkout": "2027-01-08"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-01-06",
+   "checkout": "2027-01-09"
+  },
+  {
+   "room": "loft",
+   "checkin": "2027-01-08",
+   "checkout": "2027-01-10"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-01-09",
+   "checkout": "2027-01-10"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-02-13",
+   "checkout": "2027-02-28"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-02-26",
+   "checkout": "2027-03-01"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-03-15",
+   "checkout": "2027-03-17"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-03-21",
+   "checkout": "2027-03-23"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-03-24",
+   "checkout": "2027-03-26"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-03-24",
+   "checkout": "2027-03-31"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-04-04",
+   "checkout": "2027-04-27"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-04-06",
+   "checkout": "2027-04-08"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-04-08",
+   "checkout": "2027-05-09"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-04-08",
+   "checkout": "2027-04-11"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-04-12",
+   "checkout": "2027-04-16"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-04-17",
+   "checkout": "2027-04-18"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-04-24",
+   "checkout": "2027-04-25"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-05-01",
+   "checkout": "2027-05-08"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-05-01",
+   "checkout": "2027-05-08"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-05-14",
+   "checkout": "2027-05-17"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-05-16",
+   "checkout": "2027-05-17"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-05-20",
+   "checkout": "2027-05-22"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-05-22",
+   "checkout": "2027-05-23"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-05-25",
+   "checkout": "2027-05-30"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-05-26",
+   "checkout": "2027-05-27"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-05-27",
+   "checkout": "2027-05-31"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-06-03",
+   "checkout": "2027-06-05"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-06-08",
+   "checkout": "2027-06-12"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-06-08",
+   "checkout": "2027-06-13"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-06-16",
+   "checkout": "2027-06-21"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-06-16",
+   "checkout": "2027-06-21"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-06-18",
+   "checkout": "2027-06-20"
+  },
+  {
+   "room": "studio",
+   "checkin": "2027-06-18",
+   "checkout": "2027-06-21"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-07-06",
+   "checkout": "2027-07-07"
+  },
+  {
+   "room": "family-ensuite",
+   "checkin": "2027-07-08",
+   "checkout": "2027-07-10"
+  }
+ ]
+}
