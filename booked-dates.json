@@ -81,14 +81,16 @@
    "checkin": "2027-03-15",
    "checkout": "2027-03-17",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "1 extra-large double bed"
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-03-21",
    "checkout": "2027-03-23",
    "adults": 4,
-   "children": 0
+   "children": 0,
+   "bed": "4 single beds"
   },
   {
    "room": "family-ensuite",
@@ -96,21 +98,24 @@
    "checkout": "2027-03-31",
    "adults": 2,
    "children": 2,
-   "ages": "13, 15"
+   "ages": "13, 15",
+   "bed": "Arrives 16:00–17:00"
   },
   {
    "room": "patio",
    "checkin": "2027-03-24",
    "checkout": "2027-03-26",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "Arrives 13:00–14:00"
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-04-04",
    "checkout": "2027-04-27",
    "adults": 1,
-   "children": 0
+   "children": 0,
+   "bed": "2 singles + 1 extra-large double"
   },
   {
    "room": "small-double",
@@ -167,14 +172,16 @@
    "checkin": "2027-05-01",
    "checkout": "2027-05-08",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "1 extra-large double bed"
   },
   {
    "room": "patio",
    "checkin": "2027-05-14",
    "checkout": "2027-05-17",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "2 single beds"
   },
   {
    "room": "small-double",
@@ -188,7 +195,8 @@
    "checkin": "2027-05-20",
    "checkout": "2027-05-22",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "1 extra-large double bed"
   },
   {
    "room": "family-ensuite",
@@ -203,7 +211,8 @@
    "checkin": "2027-05-25",
    "checkout": "2027-05-30",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "2 singles + 1 extra-large double · arrives 19:00–20:00"
   },
   {
    "room": "small-double",
@@ -217,21 +226,24 @@
    "checkin": "2027-05-27",
    "checkout": "2027-05-31",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "1 extra-large double bed"
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-06-03",
    "checkout": "2027-06-05",
    "adults": 3,
-   "children": 0
+   "children": 0,
+   "bed": "2 singles + 1 extra-large double"
   },
   {
    "room": "patio",
    "checkin": "2027-06-08",
    "checkout": "2027-06-12",
    "adults": 2,
-   "children": 0
+   "children": 0,
+   "bed": "2 single beds"
   },
   {
    "room": "small-double",
@@ -268,7 +280,8 @@
    "checkin": "2027-06-18",
    "checkout": "2027-06-21",
    "adults": 5,
-   "children": 0
+   "children": 0,
+   "bed": "4 singles + 1 double + sofa bed"
   },
   {
    "room": "family-ensuite",
