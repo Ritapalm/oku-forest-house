@@ -1,5 +1,5 @@
 {
- "help": "Booking.com reservations checked 2026-12-17, for red colour in rates calendar",
+ "help": "Booking.com reservations (no guest names), read from the extranet 19 Dec 2026 for arrivals up to 30 Jun 2027: colour, guest numbers and bed requests in the rates calendar.",
  "bookings": [
   {
    "room": "small-double",
@@ -9,182 +9,266 @@
   {
    "room": "patio",
    "checkin": "2026-12-20",
-   "checkout": "2026-12-21"
+   "checkout": "2026-12-21",
+   "adults": 2,
+   "children": 0,
+   "bed": "2 single beds"
   },
   {
    "room": "studio",
    "checkin": "2026-12-31",
-   "checkout": "2027-01-02"
+   "checkout": "2027-01-02",
+   "adults": 7,
+   "children": 0,
+   "bed": "4 singles + 1 double + sofa bed"
   },
   {
    "room": "small-double",
    "checkin": "2027-01-05",
-   "checkout": "2027-01-06"
-  },
-  {
-   "room": "small-double",
-   "checkin": "2027-01-06",
-   "checkout": "2027-01-08"
+   "checkout": "2027-01-06",
+   "adults": 2,
+   "children": 0,
+   "bed": "Arrives 18:00–19:00"
   },
   {
    "room": "patio",
    "checkin": "2027-01-06",
-   "checkout": "2027-01-09"
+   "checkout": "2027-01-09",
+   "adults": 1,
+   "children": 0,
+   "bed": "1 extra-large double bed"
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-01-06",
+   "checkout": "2027-01-08",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "loft",
    "checkin": "2027-01-08",
-   "checkout": "2027-01-10"
+   "checkout": "2027-01-10",
+   "adults": 5,
+   "children": 0,
+   "bed": "Arrives 20:00–21:00"
   },
   {
    "room": "small-double",
    "checkin": "2027-01-09",
-   "checkout": "2027-01-10"
+   "checkout": "2027-01-10",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "small-double",
    "checkin": "2027-02-13",
-   "checkout": "2027-02-28"
+   "checkout": "2027-02-28",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-02-26",
-   "checkout": "2027-03-01"
+   "checkout": "2027-03-01",
+   "adults": 2,
+   "children": 2,
+   "ages": "11, 16",
+   "bed": "4 single beds"
   },
   {
    "room": "patio",
    "checkin": "2027-03-15",
-   "checkout": "2027-03-17"
+   "checkout": "2027-03-17",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-03-21",
-   "checkout": "2027-03-23"
-  },
-  {
-   "room": "patio",
-   "checkin": "2027-03-24",
-   "checkout": "2027-03-26"
+   "checkout": "2027-03-23",
+   "adults": 4,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-03-24",
-   "checkout": "2027-03-31"
+   "checkout": "2027-03-31",
+   "adults": 2,
+   "children": 2,
+   "ages": "13, 15"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-03-24",
+   "checkout": "2027-03-26",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-04-04",
-   "checkout": "2027-04-27"
+   "checkout": "2027-04-27",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "small-double",
    "checkin": "2027-04-06",
-   "checkout": "2027-04-08"
-  },
-  {
-   "room": "small-double",
-   "checkin": "2027-04-08",
-   "checkout": "2027-05-09"
+   "checkout": "2027-04-08",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-04-08",
-   "checkout": "2027-04-11"
+   "checkout": "2027-04-11",
+   "adults": 1,
+   "children": 0
+  },
+  {
+   "room": "small-double",
+   "checkin": "2027-04-08",
+   "checkout": "2027-05-09",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-04-12",
-   "checkout": "2027-04-16"
+   "checkout": "2027-04-16",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-04-17",
-   "checkout": "2027-04-18"
+   "checkout": "2027-04-18",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-04-24",
-   "checkout": "2027-04-25"
-  },
-  {
-   "room": "patio",
-   "checkin": "2027-05-01",
-   "checkout": "2027-05-08"
+   "checkout": "2027-04-25",
+   "adults": 1,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-05-01",
-   "checkout": "2027-05-08"
+   "checkout": "2027-05-08",
+   "adults": 1,
+   "children": 1,
+   "ages": "16"
+  },
+  {
+   "room": "patio",
+   "checkin": "2027-05-01",
+   "checkout": "2027-05-08",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-05-14",
-   "checkout": "2027-05-17"
+   "checkout": "2027-05-17",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "small-double",
    "checkin": "2027-05-16",
-   "checkout": "2027-05-17"
+   "checkout": "2027-05-17",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-05-20",
-   "checkout": "2027-05-22"
+   "checkout": "2027-05-22",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-05-22",
-   "checkout": "2027-05-23"
+   "checkout": "2027-05-23",
+   "adults": 2,
+   "children": 2,
+   "ages": "11, 13"
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-05-25",
-   "checkout": "2027-05-30"
+   "checkout": "2027-05-30",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "small-double",
    "checkin": "2027-05-26",
-   "checkout": "2027-05-27"
+   "checkout": "2027-05-27",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-05-27",
-   "checkout": "2027-05-31"
+   "checkout": "2027-05-31",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-06-03",
-   "checkout": "2027-06-05"
+   "checkout": "2027-06-05",
+   "adults": 3,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-06-08",
-   "checkout": "2027-06-12"
+   "checkout": "2027-06-12",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "small-double",
    "checkin": "2027-06-08",
-   "checkout": "2027-06-13"
+   "checkout": "2027-06-13",
+   "adults": 2,
+   "children": 0
   },
   {
    "room": "patio",
    "checkin": "2027-06-16",
-   "checkout": "2027-06-21"
+   "checkout": "2027-06-21",
+   "adults": 3,
+   "children": 0,
+   "note": "Booked together with small-double (guests for both rooms)"
   },
   {
    "room": "small-double",
    "checkin": "2027-06-16",
-   "checkout": "2027-06-21"
+   "checkout": "2027-06-21",
+   "adults": 3,
+   "children": 0,
+   "note": "Booked together with patio (guests for both rooms)"
   },
   {
    "room": "family-ensuite",
    "checkin": "2027-06-18",
-   "checkout": "2027-06-20"
+   "checkout": "2027-06-20",
+   "adults": 4,
+   "children": 0
   },
   {
    "room": "studio",
    "checkin": "2027-06-18",
-   "checkout": "2027-06-21"
+   "checkout": "2027-06-21",
+   "adults": 5,
+   "children": 0
   },
   {
    "room": "family-ensuite",

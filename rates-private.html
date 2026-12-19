@@ -27,7 +27,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 .day .up{color:#b3261e}.day .dn{color:#2e5b34}
 .day.booked{background:var(--booked);border-color:#b94a4a;color:#fff}.day.booked.s-booking{background:#1e5fbf;border-color:#123f80}.day.booked.s-airbnb{background:#f08a24;border-color:#b5600f}.day.booked.s-website{background:#d64545;border-color:#9e2a2a}.day.booked.s-linked{background:#7b5ea7;border-color:#553d7a}.day.booked .w,.day.booked .b,.day.booked .m{color:#fff}.day.booked .w,.day.booked .b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
 .day.blocked{background:repeating-linear-gradient(135deg,#bdbdbd 0 6px,#d6d6d6 6px 12px);border-color:#8f8f8f}
-.day.past{opacity:.45}
+.day.past{opacity:.45}.day .g{font-weight:800;color:#fff}.day .bed{font-size:10px;background:#fff3;border-radius:5px;padding:1px 4px;margin-top:2px;color:#fff;line-height:1.25}
 .day.sel{outline:3px solid #1565c0;outline-offset:-1px;box-shadow:inset 0 0 0 999px #1565c022}
 .day.chg::after{content:"";position:absolute;bottom:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#e9b949;border:1px solid #8a6d00}
 .hols{display:flex;flex-wrap:wrap;gap:2px;margin:2px 0}
@@ -75,7 +75,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 const REPO='Ritapalm/oku-forest-house';
 const ROOMS=[['small-double','Small Double'],['patio','Deluxe Double/Twin with Patio'],['loft','Superior En-Suite Loft'],['family-ensuite','Deluxe Family En-Suite'],['studio','Family 2-Room Studio']];
 const HOL={"2026-12-01":[["PT","Restoration of Independence Day"]],"2026-12-08":[["PT","Immaculate Conception"]],"2026-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2026-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2026-12-28":[["UK","Boxing Day (observed)"]],"2027-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2027-02-09":[["PT","Carnival (most businesses close)"]],"2027-03-26":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2027-03-28":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2027-03-29":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2027-04-25":[["PT","Freedom Day"]],"2027-04-27":[["NL","King's Day"]],"2027-05-01":[["PT","Labor Day"],["DE","Labor Day"],["FR","Labor Day"]],"2027-05-03":[["UK","May Day"]],"2027-05-06":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2027-05-08":[["FR","Victory Day"]],"2027-05-16":[["NL","Pentecost"]],"2027-05-17":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2027-05-27":[["PT","Corpus Christi"]],"2027-05-31":[["UK","Spring Bank Holiday"]],"2027-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2027-07-14":[["FR","National Day"]],"2027-08-15":[["PT","Assumption Day"],["FR","Assumption Day"]],"2027-08-30":[["UK","Late Summer Bank Holiday"]],"2027-10-03":[["DE","German Unity Day"]],"2027-10-05":[["PT","Republic Day"]],"2027-11-01":[["PT","All Saints' Day"],["FR","All Saints' Day"]],"2027-11-11":[["FR","Armistice Day"]],"2027-12-01":[["PT","Restoration of Independence Day"]],"2027-12-08":[["PT","Immaculate Conception"]],"2027-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2027-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2027-12-27":[["UK","Christmas Day (observed)"]],"2027-12-28":[["UK","Boxing Day (observed)"]],"2028-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2028-01-03":[["UK","New Year's Day (observed)"]],"2028-02-29":[["PT","Carnival (most businesses close)"]],"2028-04-14":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2028-04-16":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2028-04-17":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2028-04-25":[["PT","Freedom Day"]],"2028-04-27":[["NL","King's Day"]],"2028-05-01":[["PT","Labor Day"],["UK","May Day"],["DE","Labor Day"],["FR","Labor Day"]],"2028-05-08":[["FR","Victory Day"]],"2028-05-25":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2028-05-29":[["UK","Spring Bank Holiday"]],"2028-06-04":[["NL","Pentecost"]],"2028-06-05":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2028-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2028-06-15":[["PT","Corpus Christi"]]};
-let PR,AV,BL,DB={bookings:[]},cur=ROOMS[0][0],sel=new Set(),drag=null,anchor=null,dirty=new Set();
+let PR,AV,BL,BK={bookings:[]},DB={bookings:[]},cur=ROOMS[0][0],sel=new Set(),drag=null,anchor=null,dirty=new Set();
 const $=id=>document.getElementById(id);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addD=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return ds(d)};
@@ -89,7 +89,7 @@ async function unlock(){const tok=localStorage.getItem('okuGhToken');
 $('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v)return;localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
 $('lockt').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockgo').click()});
 unlock();
-function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json')]).then(([p,a,b,dbk])=>{if(dbk)DB=dbk;
+function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json'),get('booked-dates.json')]).then(([p,a,b,dbk,bkd])=>{if(dbk)DB=dbk;if(bkd)BK=bkd;
  PR=p;AV=a||{rooms:{},status:{}};BL=(b&&b.blocks)||[];
  for(const [k] of ROOMS){const r=PR.rooms[k];r.site=r.site||{};r.min_stay=r.min_stay||{};}
  $('note').textContent='Website prices and minimum stays here are the master for okuforesthouse.com. Booking.com rates are shown for comparison (read '+(PR.booking_read||'')+') and are never changed from here. Bookings last synced '+(AV.updated?new Date(AV.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—')+'.';
@@ -97,6 +97,7 @@ function start(){Promise.all([get('prices.json'),get('availability.json'),get('b
 function myBooking(room,k){return (DB.bookings||[]).find(b=>(b.room===room||LNK[room]===b.room)&&k>=b.checkin&&k<b.checkout)}
 const LNK={loft:'studio',studio:'loft'};
 let cancelled=0;
+function guestInfo(room,k){const b=(BK.bookings||[]).concat(DB.bookings||[]).find(b=>b.room===room&&k>=b.checkin&&k<b.checkout);if(!b||b.adults==null)return null;return b}
 function myBlocked(room,k){return BL.some(b=>b.room===room&&k>=b.from&&k<b.to)}
 function state(room,k){
  const st=(AV.status&&AV.status[room]||{})[k],src=(AV.source&&AV.source[room]||{})[k];
@@ -117,13 +118,13 @@ function draw(){
   for(let d=1;d<=nd;d++){
    const k=ds(new Date(m.getFullYear(),m.getMonth(),d,12)),[stt,src]=state(cur,k),b=R.dates[k],w=R.site[k]!=null?R.site[k]:(b!=null?Math.round(b*(1-(PR.discount||0))):null);
    const mn=R.min_stay[k]||R.min_nights||1,bm=(R.booking_min_stay||{})[k]||R.min_nights||1,hol=HOL[k]||[];
-   const diff=(b&&w!=null)?Math.round((w/b-1)*100):null;
-   const tip=[k,stt==='booked'?'Booked'+(src?' via '+SRC[src]:''):stt==='blocked'?'Blocked'+(src?' ('+SRC[src]+')':''):'Available',...hol.map(h=>h[0]+': '+h[1]),w!=null?'Website €'+w:'',b!=null?'Booking.com €'+b:'','Min stay '+mn+(bm!==mn?' (Booking '+bm+')':'')].filter(Boolean).join('\n');
+   const gi=stt==='booked'?guestInfo(cur,k):null;const diff=(b&&w!=null)?Math.round((w/b-1)*100):null;
+   const tip=[k,stt==='booked'?'Booked'+(src?' via '+SRC[src]:''):stt==='blocked'?'Blocked'+(src?' ('+SRC[src]+')':''):'Available',...hol.map(h=>h[0]+': '+h[1]),w!=null?'Website €'+w:'',gi?'Guests: '+gi.adults+' adults'+(gi.children?', '+gi.children+' children'+(gi.ages?' ('+gi.ages+')':''):''):'',gi&&gi.bed?'Bed request: '+gi.bed:'',b!=null?'Booking.com €'+b:'','Min stay '+mn+(bm!==mn?' (Booking '+bm+')':'')].filter(Boolean).join('\n');
    html+=`<div class="day ${stt} ${stt==='booked'?'s-'+(src||'booking'):''} ${k<today?'past':''} ${sel.has(k)?'sel':''} ${dirty.has(cur+'|'+k)?'chg':''}" data-k="${k}" title="${esc(tip)}">`+
     `<span class="n">${d}</span>${stt!=='free'&&src?`<span class="src">${SRC[src]||''}</span>`:''}`+
     (hol.length?`<div class="hols">${[...new Set(hol.map(h=>h[0]))].map(c=>`<i class="hol ${c}">${c}</i>`).join('')}</div>`:'<div class="hols"></div>')+
     (w!=null?`<div class="w">W €${w}${diff!=null&&w!==Math.round(b*(1-(PR.discount||0)))?`<span class="d ${diff>-10?'up':'dn'}">${diff>0?'+':''}${diff}%</span>`:''}</div>`:'<div class="w">—</div>')+
-    `<div class="b">B ${b!=null?'€'+b:'—'}</div><div class="m">min ${mn}${bm!==mn?` <span style="font-weight:400">(B ${bm})</span>`:''}</div></div>`;
+    `<div class="b">B ${b!=null?'€'+b:'—'}</div>`+(stt==='booked'&&gi?`<div class="g">${gi.adults} adult${gi.adults>1?'s':''}${gi.children?' + '+gi.children+' child'+(gi.children>1?'ren':'')+(gi.ages?' ('+esc(gi.ages)+')':''):''}</div>${gi.bed?`<div class="bed">${esc(gi.bed)}</div>`:''}`:`<div class="m">min ${mn}${bm!==mn?` <span style="font-weight:400">(B ${bm})</span>`:''}</div>`)+`</div>`;
   }
   html+='</div></section>';
  }
