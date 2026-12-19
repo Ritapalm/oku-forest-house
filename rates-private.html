@@ -42,8 +42,8 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 #tokbox input{width:min(420px,100%);padding:8px;border:1px solid #bbb;border-radius:8px}
 .help{font-size:13px;color:#6a5a47;margin:4px 0}
 @media(max-width:700px){.day{min-height:84px;padding:4px;font-size:10px}.day .w{font-size:12px;white-space:nowrap}.day .d{display:none}.day .n{font-size:12px}.day .src{display:none}.hol{font-size:8px;padding:0 3px}.month{padding:8px}.grid{gap:3px}}
-</style></head>
-<body><main>
+#lock{display:none;max-width:420px;margin:15vh auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:center}#lock input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px;margin:8px 0}body.locked #lock{display:block}body.locked main,body.locked .bar{display:none!important}</style></head>
+<body class="locked"><div id="lock"><h1>ōku</h1><p>This page is private. Enter your key to open it.</p><input id="lockt" type="password" autocomplete="off" aria-label="Key"> <button class="btn main" id="lockgo">Open</button><p id="lockmsg" class="help"></p></div><main>
 <h1>ōku master rates calendar</h1>
 <p class="sub" id="note">Loading…</p>
 <div class="tabs" id="tabs"></div>
@@ -80,11 +80,17 @@ const today=ds(new Date());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||3500)}
 const get=f=>fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json')]).then(([p,a,b])=>{
+async function unlock(){const tok=localStorage.getItem('okuGhToken');
+ if(tok){try{const r=await fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}});const j=r.ok?await r.json():{};if(j.permissions&&j.permissions.push){document.body.classList.remove('locked');start();return}}catch(e){}localStorage.removeItem('okuGhToken')}
+ document.body.classList.add('locked');}
+$('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v)return;localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
+$('lockt').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockgo').click()});
+unlock();
+function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json')]).then(([p,a,b])=>{
  PR=p;AV=a||{rooms:{},status:{}};BL=(b&&b.blocks)||[];
  for(const [k] of ROOMS){const r=PR.rooms[k];r.site=r.site||{};r.min_stay=r.min_stay||{};}
  $('note').textContent='Website prices and minimum stays here are the master for okuforesthouse.com. Booking.com rates are shown for comparison (read '+(PR.booking_read||'')+') and are never changed from here. Bookings last synced '+(AV.updated?new Date(AV.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—')+'.';
- draw()});
+ draw()})}
 function myBlocked(room,k){return BL.some(b=>b.room===room&&k>=b.from&&k<b.to)}
 function state(room,k){
  const st=(AV.status&&AV.status[room]||{})[k],src=(AV.source&&AV.source[room]||{})[k];
