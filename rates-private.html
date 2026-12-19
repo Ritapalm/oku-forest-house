@@ -1,41 +1,165 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>ōku rates calendar (private)</title>
-<style>body{margin:0;font-family:Arial,sans-serif;background:#f6f0e4;color:#2f241a}main{max-width:1100px;margin:0 auto;padding:20px}h1{font-family:Georgia,serif}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{padding:12px 16px;border-radius:999px;border:1px solid #6b7550;background:#fff;cursor:pointer;font-weight:700}.tabs button[aria-pressed=true]{background:#6b7550;color:#fff}.month{background:#fff;border:1px solid #d6c7ad;border-radius:18px;padding:16px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{font-weight:700;text-align:center;color:#6a5a47}.day{background:#a5d6a7;border:1px solid #eee;border-radius:10px;padding:8px;min-height:58px}.day b{display:block}.price{font-size:18px;font-weight:800}.direct{color:#6b7550;font-size:13px}.hasmin{background:#fff59d!important}.booked{background:#e57373!important;color:#fff}.blocked{background:#ffb74d!important}.sel{outline:3px solid #6b7550;background:#eef2df}.empty{border:0}.min{font-size:11px;color:#a33}.holiday{outline:4px solid #7b1fa2!important;box-shadow:inset 0 0 0 2px #fff}.hol{font-size:10px;font-weight:800;color:#7b1fa2}@media(max-width:640px){.day{padding:5px;min-height:50px}.price{font-size:14px}}</style></head>
-<body><main><h1>ōku rates calendar</h1><p id="note">Loading live prices…</p><div class="tabs" id="tabs"></div><p><span style="background:#a5d6a7;padding:4px 10px;border-radius:8px">Free</span> <span style="background:#e57373;color:#fff;padding:4px 10px;border-radius:8px">Booked</span> <span style="background:#ffb74d;padding:4px 10px;border-radius:8px">Blocked</span> <span style="background:#fff3cd;padding:4px 10px;border-radius:8px">Min stay</span> <span style="background:#eef2df;outline:2px solid #6b7550;padding:4px 10px;border-radius:8px">Selected</span> <span style="outline:3px solid #7b1fa2;padding:4px 10px;border-radius:8px">⬤ Bank holiday PT/UK/EU</span></p><p><b>Select nights:</b> click-drag across days (or click one, shift-click another). <span id="selcount"></span> <button onclick="blockSel(true)" style="padding:8px 14px;border-radius:999px;background:#c0392b;color:#fff;border:0;font-weight:800;cursor:pointer">Block selected</button> <button onclick="blockSel(false)" style="padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #6b7550;font-weight:800;cursor:pointer">Unblock selected</button> <button onclick="sel.clear();draw()" style="padding:8px 14px;border-radius:999px;cursor:pointer">Clear selection</button></p><p>Bulk edit selected / range: <label>From <input type="date" id="bfrom"></label> <label>To <input type="date" id="bto"></label> <label>Direct price € <input type="number" id="bprice" style="width:80px"></label> <label>Min nights <input type="number" id="bmin" style="width:60px"></label> <button id="bapply" style="padding:10px 16px;border-radius:999px;background:#6b7550;color:#fff;border:0;font-weight:800;cursor:pointer">Apply to range</button></p><p><button id="save" style="padding:12px 18px;border-radius:999px;background:#2e5b34;color:#fff;border:0;font-weight:800;cursor:pointer">Save to website</button> <button id="dlav" style="padding:12px 18px;border-radius:999px;background:#fff;border:1px solid #6b7550;font-weight:800;cursor:pointer">Download availability.json</button> <button id="dl" style="padding:12px 18px;border-radius:999px;background:#e9b949;border:0;font-weight:800;cursor:pointer">Download updated prices.json</button> <span>Click a price or min-stay to edit, then download and send me the file to publish.</span></p><div id="cal"></div></main>
+<meta name="robots" content="noindex,nofollow"><title>ōku master rates calendar (private)</title>
+<style>
+:root{--sage:#6b7550;--ink:#2f241a;--sand:#f6f0e4;--line:#ddd0b8;--free:#eef6e6;--booked:#e06666;--blocked:#9e9e9e}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--sand);color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:16px 16px 140px}
+h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10px;color:#6a5a47}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{padding:10px 14px;border-radius:999px;border:1px solid var(--sage);background:#fff;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--sage);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin:8px 0 4px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:middle;margin-right:5px;border:1px solid #0002}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{padding:10px 16px;border-radius:999px;border:1px solid var(--sage);background:#fff;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink)}
+.btn.main{background:#2e5b34;border-color:#2e5b34;color:#fff}.btn.red{background:#b3261e;border-color:#b3261e;color:#fff}.btn.grey{background:#616161;border-color:#616161;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.month{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0}
+.month h2{margin:2px 4px 10px;font-family:Georgia,serif;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;user-select:none;-webkit-user-select:none}
+.dow{font-weight:700;text-align:center;color:#6a5a47;font-size:12px}
+.day{position:relative;background:var(--free);border:1px solid #cfe0c3;border-radius:10px;padding:5px 6px;min-height:92px;cursor:pointer;font-size:12px;line-height:1.35;overflow:hidden}
+.day.empty{background:none;border:0;cursor:default}
+.day .n{font-weight:800;font-size:14px}
+.day .src{position:absolute;top:5px;right:6px;font-size:10px;font-weight:800;text-transform:uppercase}
+.day .w{font-size:16px;font-weight:800;color:#24461f}.day .b{color:#003580}.day .m{color:#8a4b00;font-weight:700}
+.day .d{font-size:10px;font-weight:700;padding:0 4px;border-radius:6px;background:#fff8;margin-left:3px}
+.day .up{color:#b3261e}.day .dn{color:#2e5b34}
+.day.booked{background:var(--booked);border-color:#b94a4a;color:#fff}.day.booked .w,.day.booked .b,.day.booked .m{color:#fff}
+.day.blocked{background:repeating-linear-gradient(135deg,#bdbdbd 0 6px,#d6d6d6 6px 12px);border-color:#8f8f8f}
+.day.past{opacity:.45}
+.day.sel{outline:3px solid #1565c0;outline-offset:-1px;box-shadow:inset 0 0 0 999px #1565c022}
+.day.chg::after{content:"";position:absolute;bottom:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#e9b949;border:1px solid #8a6d00}
+.hols{display:flex;flex-wrap:wrap;gap:2px;margin:2px 0}
+.hol{font-size:9px;font-weight:800;padding:1px 4px;border-radius:5px;color:#fff;letter-spacing:.3px}
+.PT{background:#0b7a3b}.UK{background:#1f3c88}.DE{background:#222}.NL{background:#e3570c}.FR{background:#2f6fd6}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--sage);box-shadow:0 -6px 20px #0002;padding:10px 14px;display:none;z-index:5}
+.bar.on{display:block}.bar .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar input{width:84px;padding:8px;border:1px solid #bbb;border-radius:8px;font-size:15px}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#2f241a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:90vw}
+#tokbox{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+#tokbox input{width:min(420px,100%);padding:8px;border:1px solid #bbb;border-radius:8px}
+.help{font-size:13px;color:#6a5a47;margin:4px 0}
+@media(max-width:700px){.day{min-height:84px;padding:4px;font-size:10px}.day .w{font-size:12px;white-space:nowrap}.day .d{display:none}.day .n{font-size:12px}.day .src{display:none}.hol{font-size:8px;padding:0 3px}.month{padding:8px}.grid{gap:3px}}
+</style></head>
+<body><main>
+<h1>ōku master rates calendar</h1>
+<p class="sub" id="note">Loading…</p>
+<div class="tabs" id="tabs"></div>
+<div class="legend">
+ <span><i class="sw" style="background:var(--free)"></i>Available</span>
+ <span><i class="sw" style="background:var(--booked)"></i>Booked</span>
+ <span><i class="sw" style="background:repeating-linear-gradient(135deg,#bdbdbd 0 4px,#d6d6d6 4px 8px)"></i>Blocked / closed</span>
+ <span><i class="sw" style="background:#1565c033;outline:2px solid #1565c0"></i>Selected</span>
+ <span><b style="color:#24461f">W</b> website price</span><span><b style="color:#003580">B</b> Booking.com rate</span><span><b style="color:#8a4b00">min</b> minimum nights (arrival day)</span>
+ <span>Bank holidays: <i class="hol PT">PT</i> <i class="hol UK">UK</i> <i class="hol DE">DE</i> <i class="hol NL">NL</i> <i class="hol FR">FR</i></span>
+</div>
+<p class="help"><b>Select:</b> click and drag across nights. Drag over selected nights to unselect them. On a phone, tap nights one by one. Shift-click selects a whole range. Then use the bar at the bottom.</p>
+<div class="top"><button class="btn main" id="save" disabled>Save to website</button><span id="dirty"></span></div>
+<div id="tokbox"><p class="help">Paste your GitHub token once. It is kept only in this browser.</p><input id="tok" type="password" autocomplete="off"> <button class="btn main" id="tokgo">Save</button></div>
+<div id="cal"></div>
+</main>
+<div class="bar" id="bar"><div class="in">
+ <b id="selcount"></b>
+ <span class="grp">Website price € <input type="number" id="ip" min="1" inputmode="numeric"><button class="btn" id="setp">Set</button><button class="btn" id="setb">Booking −10%</button></span>
+ <span class="grp">Min nights <input type="number" id="im" min="1" inputmode="numeric"><button class="btn" id="setm">Set</button><button class="btn" id="setbm">Same as Booking</button></span>
+ <span class="grp"><button class="btn grey" id="blk">Block</button><button class="btn" id="ublk">Unblock</button></span>
+ <span class="grp"><button class="btn" id="selfree">Keep only available</button><button class="btn" id="clr">Unselect all</button></span>
+</div></div>
+<div id="toast"></div>
 <script>
-const ROOMS=[['small-double','Small Double Room'],['patio','Deluxe Double or Twin with Patio'],['loft','Superior En-Suite Loft'],['family-ensuite','Deluxe Family En-Suite'],['studio','Family 2-Room En-Suite Studio']];
-const HOL={'2026-12-25':'Christmas PT/UK/EU','2026-12-26':'Boxing Day UK','2027-01-01':"New Year PT/UK/EU",'2027-03-26':'Good Friday PT/UK/EU','2027-03-28':'Easter Sun','2027-03-29':'Easter Mon UK/EU','2027-04-25':'Liberty Day PT','2027-05-01':'Labour Day PT/EU','2027-05-03':'May Day UK','2027-05-27':'Corpus Christi PT','2027-05-31':'Spring Bank UK','2027-06-10':'Portugal Day','2027-08-15':'Assumption PT/EU','2027-08-30':'Summer Bank UK','2027-10-05':'Republic Day PT','2027-11-01':"All Saints PT/EU",'2027-12-01':'Restoration PT','2027-12-08':'Immaculate PT','2027-12-25':'Christmas PT/UK/EU','2027-12-27':'Christmas sub UK','2027-12-28':'Boxing Day sub UK','2027-02-09':'Carnival PT','2026-12-08':'Immaculate PT'};
-let PR,AV,cur=ROOMS[0][0],sel=new Set(),drag=false;
-const ds=d=>d.toISOString().slice(0,10);
-Promise.all([fetch('prices.json',{cache:'no-store'}).then(r=>r.json()),fetch('availability.json',{cache:'no-store'}).then(r=>r.json())]).then(([p,a])=>{PR=p;AV=a;document.getElementById('note').textContent='Price you type = direct price guests pay on your website. Booking.com is not changed. Pink = booked.';draw()});
+const REPO='Ritapalm/oku-forest-house';
+const ROOMS=[['small-double','Small Double'],['patio','Deluxe Double/Twin with Patio'],['loft','Superior En-Suite Loft'],['family-ensuite','Deluxe Family En-Suite'],['studio','Family 2-Room Studio']];
+const HOL={"2026-12-01":[["PT","Restoration of Independence Day"]],"2026-12-08":[["PT","Immaculate Conception"]],"2026-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2026-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2026-12-28":[["UK","Boxing Day (observed)"]],"2027-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2027-02-09":[["PT","Carnival (most businesses close)"]],"2027-03-26":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2027-03-28":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2027-03-29":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2027-04-25":[["PT","Freedom Day"]],"2027-04-27":[["NL","King's Day"]],"2027-05-01":[["PT","Labor Day"],["DE","Labor Day"],["FR","Labor Day"]],"2027-05-03":[["UK","May Day"]],"2027-05-06":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2027-05-08":[["FR","Victory Day"]],"2027-05-16":[["NL","Pentecost"]],"2027-05-17":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2027-05-27":[["PT","Corpus Christi"]],"2027-05-31":[["UK","Spring Bank Holiday"]],"2027-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2027-07-14":[["FR","National Day"]],"2027-08-15":[["PT","Assumption Day"],["FR","Assumption Day"]],"2027-08-30":[["UK","Late Summer Bank Holiday"]],"2027-10-03":[["DE","German Unity Day"]],"2027-10-05":[["PT","Republic Day"]],"2027-11-01":[["PT","All Saints' Day"],["FR","All Saints' Day"]],"2027-11-11":[["FR","Armistice Day"]],"2027-12-01":[["PT","Restoration of Independence Day"]],"2027-12-08":[["PT","Immaculate Conception"]],"2027-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2027-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2027-12-27":[["UK","Christmas Day (observed)"]],"2027-12-28":[["UK","Boxing Day (observed)"]],"2028-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2028-01-03":[["UK","New Year's Day (observed)"]],"2028-02-29":[["PT","Carnival (most businesses close)"]],"2028-04-14":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2028-04-16":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2028-04-17":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2028-04-25":[["PT","Freedom Day"]],"2028-04-27":[["NL","King's Day"]],"2028-05-01":[["PT","Labor Day"],["UK","May Day"],["DE","Labor Day"],["FR","Labor Day"]],"2028-05-08":[["FR","Victory Day"]],"2028-05-25":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2028-05-29":[["UK","Spring Bank Holiday"]],"2028-06-04":[["NL","Pentecost"]],"2028-06-05":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2028-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2028-06-15":[["PT","Corpus Christi"]]};
+let PR,AV,BL,cur=ROOMS[0][0],sel=new Set(),drag=null,anchor=null,dirty=new Set();
+const $=id=>document.getElementById(id);
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return ds(d)};
+const today=ds(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||3500)}
+const get=f=>fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json')]).then(([p,a,b])=>{
+ PR=p;AV=a||{rooms:{},status:{}};BL=(b&&b.blocks)||[];
+ for(const [k] of ROOMS){const r=PR.rooms[k];r.site=r.site||{};r.min_stay=r.min_stay||{};}
+ $('note').textContent='Website prices and minimum stays here are the master for okuforesthouse.com. Booking.com rates are shown for comparison (read '+(PR.booking_read||'')+') and are never changed from here. Bookings last synced '+(AV.updated?new Date(AV.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—')+'.';
+ draw()});
+function myBlocked(room,k){return BL.some(b=>b.room===room&&k>=b.from&&k<b.to)}
+function state(room,k){
+ const st=(AV.status&&AV.status[room]||{})[k],src=(AV.source&&AV.source[room]||{})[k];
+ if(st==='booked')return['booked',src];
+ if(myBlocked(room,k))return['blocked','website'];
+ if(st==='blocked'||(AV.rooms[room]||[]).some(r=>k>=r[0]&&k<r[1]))return src==='website'?['free','']:['blocked',src];
+ return['free',''];
+}
+const SRC={booking:'Booking',airbnb:'Airbnb',website:'Website',linked:'Linked room'};
 function draw(){
- document.getElementById('tabs').innerHTML=ROOMS.map(r=>`<button aria-pressed="${r[0]===cur}" onclick="cur='${r[0]}';draw()">${r[1]}</button>`).join('');
- const room=PR.rooms[cur],dates=Object.keys(room.dates).sort();if(!dates.length)return;
- let start=new Date(dates[0]+'T12:00'),end=new Date(dates[dates.length-1]+'T12:00'),html='';
- for(let m=new Date(start.getFullYear(),start.getMonth(),1);m<=end;m.setMonth(m.getMonth()+1)){
+ $('tabs').innerHTML=ROOMS.map(r=>`<button aria-pressed="${r[0]===cur}" data-room="${r[0]}">${r[1]}</button>`).join('');
+ const R=PR.rooms[cur],keys=Object.keys(R.dates).concat(Object.keys(R.site)).sort();
+ let first=new Date(today+'T12:00'),last=new Date(keys[keys.length-1]+'T12:00'),html='';
+ for(let m=new Date(first.getFullYear(),first.getMonth(),1,12);m<=last;m.setMonth(m.getMonth()+1)){
   html+=`<section class="month"><h2>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}`;
-  let lead=(new Date(m.getFullYear(),m.getMonth(),1).getDay()+6)%7;html+='<div class="day empty"></div>'.repeat(lead);
-  let days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
-  for(let d=1;d<=days;d++){let dt=new Date(m.getFullYear(),m.getMonth(),d,12),k=ds(dt),v=room.dates[k],booked=(AV.rooms[cur]||[]).some(r=>k>=r[0]&&k<r[1]),min=room.min_stay&&room.min_stay[k];
-   html+=`<div class="day ${booked?((AV.status&&AV.status[cur]&&AV.status[cur][k])||'booked'):''} ${min?'hasmin':''} ${sel.has(k)?'sel':''} ${HOL[k]?'holiday':''}" data-k="${k}" onmousedown="startSel(event,'${k}')" onmouseenter="dragSel('${k}')"><b>${d}${HOL[k]?' ⬤':''}</b>${HOL[k]?`<span class="hol">${HOL[k]}</span><br>`:''}${v?`€<input class="price" type="number" value="${Math.round(v*(1-(PR.discount||0)))}" style="width:64px;border:0;background:transparent" onchange="PR.rooms[cur].dates['${k}']=Math.round(+this.value/(1-(PR.discount||0)));draw()"><br><span class="direct">direct · Booking €${v}</span>`:'—'}<br><span class="min" title="Click to edit min stay" onclick="editMin('${k}')">${min?'min '+min+'n':'min —'}</span></div>`}
+  html+='<div class="day empty"></div>'.repeat((new Date(m.getFullYear(),m.getMonth(),1).getDay()+6)%7);
+  const nd=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  for(let d=1;d<=nd;d++){
+   const k=ds(new Date(m.getFullYear(),m.getMonth(),d,12)),[stt,src]=state(cur,k),b=R.dates[k],w=R.site[k]!=null?R.site[k]:(b!=null?Math.round(b*(1-(PR.discount||0))):null);
+   const mn=R.min_stay[k]||R.min_nights||1,bm=(R.booking_min_stay||{})[k]||R.min_nights||1,hol=HOL[k]||[];
+   const diff=(b&&w!=null)?Math.round((w/b-1)*100):null;
+   const tip=[k,stt==='booked'?'Booked'+(src?' via '+SRC[src]:''):stt==='blocked'?'Blocked'+(src?' ('+SRC[src]+')':''):'Available',...hol.map(h=>h[0]+': '+h[1]),w!=null?'Website €'+w:'',b!=null?'Booking.com €'+b:'','Min stay '+mn+(bm!==mn?' (Booking '+bm+')':'')].filter(Boolean).join('\n');
+   html+=`<div class="day ${stt} ${k<today?'past':''} ${sel.has(k)?'sel':''} ${dirty.has(cur+'|'+k)?'chg':''}" data-k="${k}" title="${esc(tip)}">`+
+    `<span class="n">${d}</span>${stt!=='free'&&src?`<span class="src">${SRC[src]||''}</span>`:''}`+
+    (hol.length?`<div class="hols">${[...new Set(hol.map(h=>h[0]))].map(c=>`<i class="hol ${c}">${c}</i>`).join('')}</div>`:'<div class="hols"></div>')+
+    (w!=null?`<div class="w">W €${w}${diff!=null&&w!==Math.round(b*(1-(PR.discount||0)))?`<span class="d ${diff>-10?'up':'dn'}">${diff>0?'+':''}${diff}%</span>`:''}</div>`:'<div class="w">—</div>')+
+    `<div class="b">B ${b!=null?'€'+b:'—'}</div><div class="m">min ${mn}${bm!==mn?` <span style="font-weight:400">(B ${bm})</span>`:''}</div></div>`;
+  }
   html+='</div></section>';
  }
- document.getElementById('cal').innerHTML=html;let sc=document.getElementById('selcount');if(sc)sc.textContent=sel.size?sel.size+' nights selected':'';
+ $('cal').innerHTML=html;bar();
 }
-let anchor=null;function startSel(e,k){if(e.target.tagName==="INPUT")return;drag=true;if(e.shiftKey&&anchor){let a=new Date(anchor+"T12:00"),b=new Date(k+"T12:00");if(a>b)[a,b]=[b,a];for(let d=a;d<=b;d.setDate(d.getDate()+1))sel.add(ds(d))}else{anchor=k;sel.has(k)&&sel.size===1?sel.clear():sel.add(k)}draw()}function dragSel(k){if(drag&&!sel.has(k)){sel.add(k);draw()}}addEventListener("mouseup",()=>drag=false);
-function blockSel(block){if(!sel.size)return alert("Select nights first");let ranges=AV.rooms[cur]||[];let days=new Set();ranges.forEach(r=>{for(let d=new Date(r[0]+"T12:00");d<new Date(r[1]+"T12:00");d.setDate(d.getDate()+1))days.add(ds(d))});sel.forEach(k=>block?days.add(k):days.delete(k));let sorted=[...days].sort(),out=[];sorted.forEach(k=>{let prev=out[out.length-1];if(prev&&ds(new Date(new Date(prev[1]+"T12:00").getTime()))===k){prev[1]=ds(new Date(new Date(k+"T12:00").getTime()+864e5))}else out.push([k,ds(new Date(new Date(k+"T12:00").getTime()+864e5))])});AV.rooms[cur]=out;draw();alert((block?"Blocked ":"Unblocked ")+sel.size+" nights. Download availability.json and send it to Muse to publish.")}
-document.getElementById("dlav").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(AV,null,1)],{type:"application/json"}));a.download="availability.json";a.click()};
-function setMin(k,v){PR.rooms[cur].min_stay=PR.rooms[cur].min_stay||{};if(!v||+v<=1)delete PR.rooms[cur].min_stay[k];else PR.rooms[cur].min_stay[k]=+v;draw()}
-document.getElementById('bapply').onclick=()=>{let f=document.getElementById('bfrom').value,t=document.getElementById('bto').value,pr=document.getElementById('bprice').value,mn=document.getElementById('bmin').value;let keys=[...sel];if(!keys.length){if(!f||!t)return alert('Select nights on calendar, or pick From and To dates');for(let d=new Date(f+'T12:00');d<=new Date(t+'T12:00');d.setDate(d.getDate()+1))keys.push(ds(d))}keys.forEach(k=>{if(pr)PR.rooms[cur].dates[k]=Math.round(+pr/(1-(PR.discount||0)));if(mn!=='')setMinSilent(k,mn)});draw();alert('Applied to '+keys.length+' nights. Now Download prices.json and send it to Muse to publish.')};
-function setMinSilent(k,v){PR.rooms[cur].min_stay=PR.rooms[cur].min_stay||{};if(!v||+v<=1)delete PR.rooms[cur].min_stay[k];else PR.rooms[cur].min_stay[k]=+v}
-function editPrice(k){let v=prompt('New price for '+k+' (€)',PR.rooms[cur].dates[k]);if(v&&+v>0){PR.rooms[cur].dates[k]=+v;draw()}}
-function editMin(k){let v=prompt('Minimum nights for arrival '+k+' (blank/1 = none)',(PR.rooms[cur].min_stay||{})[k]||'');PR.rooms[cur].min_stay=PR.rooms[cur].min_stay||{};if(!v||+v<=1)delete PR.rooms[cur].min_stay[k];else PR.rooms[cur].min_stay[k]=+v;draw()}
-document.getElementById('dl').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(PR,null,1)],{type:'application/json'}));a.download='prices.json';a.click()};
-async function ghSave(path,obj,msg){let tok=localStorage.getItem('okuGhToken');if(!tok){tok=prompt('Paste your GitHub token (saved only in this browser)');if(!tok)return;localStorage.setItem('okuGhToken',tok)}
-let api='https://api.github.com/repos/Ritapalm/oku-forest-house/contents/'+path;
-let cur=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}}).then(r=>r.json());if(!cur.sha)throw new Error(JSON.stringify(cur));
-let body={message:msg,content:btoa(unescape(encodeURIComponent(JSON.stringify(obj,null,1)))),sha:cur.sha};
-let r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
-if(!r.ok){throw new Error(await r.text())} }
-document.getElementById('save').onclick=async()=>{try{await ghSave('prices.json',PR,'Update prices from rates calendar');alert('Saved ✅ Prices live in ~1 minute. Sync to Booking/Airbnb follows.')}catch(e){alert('Save failed: '+e.message.slice(0,200))}};
+function bar(){const n=sel.size;$('bar').classList.toggle('on',n>0);$('selcount').textContent=n+(n===1?' night':' nights')+' selected';
+ const d=dirty.size;$('save').disabled=!d;$('dirty').textContent=d?d+' unsaved change'+(d>1?'s':'')+' (yellow dot)':'All changes saved';}
+function paint(k){const e=document.querySelector(`.day[data-k="${k}"]`);if(e)e.classList.toggle('sel',sel.has(k))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.room;sel.clear();draw()});
+const cal=$('cal');
+cal.addEventListener('pointerdown',e=>{const c=e.target.closest('.day[data-k]');if(!c)return;const k=c.dataset.k;
+ if(e.shiftKey&&anchor){let [a,b]=anchor<k?[anchor,k]:[k,anchor];for(let x=a;x<=b;x=addD(x,1)){sel.add(x);paint(x)}bar();return}
+ anchor=k;
+ if(e.pointerType==='mouse'){e.preventDefault();drag=sel.has(k)?'off':'on'}
+ sel.has(k)?sel.delete(k):sel.add(k);paint(k);bar()});
+cal.addEventListener('pointerover',e=>{if(!drag)return;const c=e.target.closest('.day[data-k]');if(!c)return;const k=c.dataset.k;
+ drag==='on'?sel.add(k):sel.delete(k);paint(k);bar()});
+addEventListener('pointerup',()=>drag=null);
+function mark(k){dirty.add(cur+'|'+k)}
+const selK=()=>[...sel].sort();
+$('setp').onclick=()=>{const v=Math.round(+$('ip').value);if(!(v>0))return toast('Type a price first');selK().forEach(k=>{PR.rooms[cur].site[k]=v;mark(k)});draw();toast('Website price €'+v+' set on '+sel.size+' nights. Press Save to website.')};
+$('setb').onclick=()=>{const R=PR.rooms[cur];let n=0;selK().forEach(k=>{if(R.dates[k]!=null){R.site[k]=Math.round(R.dates[k]*(1-(PR.discount||0)));mark(k);n++}});draw();toast(n+' nights set to Booking.com rate minus 10%.')};
+$('setm').onclick=()=>{const v=Math.round(+$('im').value);if(!(v>=1))return toast('Type the minimum nights first');selK().forEach(k=>{if(v<=1)delete PR.rooms[cur].min_stay[k];else PR.rooms[cur].min_stay[k]=v;mark(k)});draw();toast('Minimum stay '+v+' set on '+sel.size+' arrival days.')};
+$('setbm').onclick=()=>{const R=PR.rooms[cur];selK().forEach(k=>{const v=(R.booking_min_stay||{})[k];if(v&&v>1)R.min_stay[k]=v;else delete R.min_stay[k];mark(k)});draw();toast('Minimum stay copied from Booking.com.')};
+function rebuild(room,set){const other=BL.filter(b=>b.room!==room),ks=[...set].sort(),out=[];
+ ks.forEach(k=>{const p=out[out.length-1];if(p&&p.to===k)p.to=addD(k,1);else out.push({room,from:k,to:addD(k,1),note:'Closed in rates calendar'})});BL=other.concat(out)}
+function myDays(room){const s=new Set();BL.filter(b=>b.room===room).forEach(b=>{for(let x=b.from;x<b.to;x=addD(x,1))s.add(x)});return s}
+$('blk').onclick=()=>{const s=myDays(cur);let n=0;selK().forEach(k=>{if(state(cur,k)[0]==='free'){s.add(k);mark(k);n++}});rebuild(cur,s);sel.clear();draw();toast(n?'Blocked '+n+' nights. Press Save to website.':'Those nights are already booked or closed.')};
+$('ublk').onclick=()=>{const s=myDays(cur);let n=0,ext=0;selK().forEach(k=>{if(s.has(k)){s.delete(k);mark(k);n++}else if(state(cur,k)[0]==='blocked')ext++});rebuild(cur,s);sel.clear();draw();
+ toast((n?'Unblocked '+n+' nights. ':'')+(ext?ext+' nights are closed on Booking.com or Airbnb: open them there.':''),6000)};
+$('selfree').onclick=()=>{selK().forEach(k=>{if(state(cur,k)[0]!=='free')sel.delete(k)});draw()};
+$('clr').onclick=()=>{sel.clear();draw()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){sel.clear();draw()}});
+addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=''}});
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function gh(path,tok,update){const api='https://api.github.com/repos/'+REPO+'/contents/'+path,h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ const r0=await fetch(api+'?ref=main&t='+Date.now(),{headers:h});let sha,curObj=null;
+ if(r0.ok){const j=await r0.json();sha=j.sha;curObj=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}else if(r0.status!==404)throw new Error(r0.status+' '+(await r0.text()).slice(0,120));
+ const obj=update(curObj);const r=await fetch(api,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({message:'Update '+path+' from rates calendar',content:b64(JSON.stringify(obj,null,1)+'\n'),sha,branch:'main'})});
+ if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160))}
+async function save(){const tok=localStorage.getItem('okuGhToken');if(!tok){$('tokbox').style.display='block';$('tok').focus();return}
+ $('save').disabled=true;$('save').textContent='Saving…';
+ try{
+  await gh('prices.json',tok,remote=>{remote=remote||PR;for(const [k] of ROOMS){remote.rooms[k].site=PR.rooms[k].site;remote.rooms[k].min_stay=PR.rooms[k].min_stay}return remote});
+  await gh('blocked-dates.json',tok,remote=>{remote=remote||{help:'Dates closed from the rates calendar.'};remote.blocks=BL.filter(b=>b.to>today);return remote});
+  dirty.clear();draw();toast('Saved ✅ The website shows the new prices within a few minutes. Blocks reach Booking.com and Airbnb at their next calendar sync.',7000)
+ }catch(e){toast('Save failed: '+e.message,9000);if(/401|403/.test(e.message))localStorage.removeItem('okuGhToken')}
+ $('save').textContent='Save to website';bar()}
+$('save').onclick=save;
+$('tokgo').onclick=()=>{const v=$('tok').value.trim();if(!v)return;localStorage.setItem('okuGhToken',v);$('tok').value='';$('tokbox').style.display='none';save()};
 </script></body></html>

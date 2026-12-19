@@ -1,0 +1,4 @@
+{
+ "help": "Dates closed from the rates calendar (rates-private.html). One line per block: room, from (first night), to (day after the last night), note. Blocked dates are hidden on the website and sent to Booking.com and Airbnb through the calendar feeds.",
+ "blocks": []
+}

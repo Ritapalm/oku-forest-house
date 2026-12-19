@@ -2,7 +2,8 @@
 """Hourly calendar sync for the ōku website.
 
 Reads the private iCal links (Booking.com, Airbnb) from the ICAL_FEEDS
-secret, merges them with direct-bookings.json, and writes:
+secret, merges them with direct-bookings.json and blocked-dates.json (dates closed
+from the rates calendar), and writes:
 
   availability.json            booked nights per room, read by the website calendar
   cal/<room>-booking.ics       feed to import into Booking.com (direct + Airbnb stays)
@@ -116,7 +117,16 @@ def main():
         if b.get("room") in ROOMS:
             direct_by_room[b["room"]].append((dt.date.fromisoformat(b["checkin"]), dt.date.fromisoformat(b["checkout"])))
 
-    avail = {"updated": "", "rooms": {}, "status": {}}
+    block_file = ROOT / "blocked-dates.json"
+    blocks = json.loads(block_file.read_text()).get("blocks", []) if block_file.exists() else []
+    block_by_room = {r: [] for r in ROOMS}
+    for b in blocks:
+        if b.get("room") in ROOMS:
+            block_by_room[b["room"]].append((dt.date.fromisoformat(b["from"]), dt.date.fromisoformat(b["to"])))
+    for r in list(ROOMS):  # a block on our own calendar is a stay the other sites must not sell
+        direct_by_room[r] = direct_by_room[r] + block_by_room[r]
+
+    avail = {"updated": "", "rooms": {}, "status": {}, "source": {}}
     (ROOT / "cal").mkdir(exist_ok=True)
     for room in ROOMS:
         bk, ab, dr = got.get((room, "booking"), []), got.get((room, "airbnb"), []), direct_by_room[room]
@@ -126,10 +136,17 @@ def main():
         odr = direct_by_room[other] if other else []
         linked = obk + oab + odr
         avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr + linked)]
-        st = {}
+        st, src = {}, {}
+        for tag, rr in (("booking", bk), ("airbnb", ab), ("linked", linked)):
+            for r in rr:
+                d = r[0]
+                while d < r[1]:
+                    src.setdefault(f"{d}", tag); d += dt.timedelta(days=1)
         for r in bk + ab + linked:
             summ = (r[2] if len(r) > 2 else "").lower()
             kind = "blocked" if any(w in summ for w in ("closed","block","not available","unavailable","closure")) else "booked"
+            if summ.startswith("airbnb") and "not available" in summ:
+                kind = "blocked"
             d = r[0]
             while d < r[1]:
                 if st.get(f"{d}") != "booked": st[f"{d}"] = kind
@@ -140,12 +157,23 @@ def main():
             if b.get("room") == room or LINKED.get(room) == b.get("room"):
                 d = dt.date.fromisoformat(b["checkin"])
                 while d < dt.date.fromisoformat(b["checkout"]):
-                    st[f"{d}"] = "booked"; d += dt.timedelta(days=1)
+                    st[f"{d}"] = "booked"; src[f"{d}"] = "booking"; d += dt.timedelta(days=1)
+        own_blocks = set()
+        for s0, e0 in block_by_room[room]:
+            d = s0
+            while d < e0:
+                own_blocks.add(f"{d}"); d += dt.timedelta(days=1)
         for s0, e0 in dr:
             d = s0
             while d < e0:
-                st[f"{d}"] = "booked"; d += dt.timedelta(days=1)
+                k = f"{d}"
+                if k in own_blocks:
+                    if st.get(k) != "booked": st[k] = "blocked"; src[k] = "website"
+                else:
+                    st[k] = "booked"; src[k] = "website"
+                d += dt.timedelta(days=1)
         avail["status"][room] = st
+        avail["source"][room] = src
         (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab + linked), "for Booking.com"), newline="")
         (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk + linked), "for Airbnb"), newline="")
 
@@ -158,7 +186,7 @@ def main():
     old_file.write_text(json.dumps(avail, indent=1) + "\n")
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
-    print(f"synced {len(got)} feeds, {failed} failed, {len(direct)} direct bookings")
+    print(f"synced {len(got)} feeds, {failed} failed, {len(direct)} direct bookings, {len(blocks)} blocks")
 
 
 if __name__ == "__main__":

@@ -840,13 +840,13 @@ const fmt=(d,y)=>d.toLocaleDateString('pt-PT',y?{day:'numeric',month:'short',yea
 const eur=v=>'€'+Math.round(v);const eur2=v=>{const r=Math.round(v*100)/100;return '€'+(r%1?r.toFixed(2).replace('.',','):r)};const pl=(n,o,m)=>n+' '+(n===1?o:m);
 const bookedN=(i,d)=>{const k=ds(d);return (BK[KEYS[i]]||[]).some(r=>k>=r[0]&&k<r[1])};
 const allFull=d=>KEYS.every((_,i)=>bookedN(i,d));
-const RP=i=>(PR&&PR.rooms||{})[KEYS[i]]||{};const DSC=()=>1-(PR&&PR.discount||0);
+const RP=i=>(PR&&PR.rooms||{})[KEYS[i]]||{};const DSC=()=>1-(PR&&PR.discount||0);const NP=(i,k)=>{const r=RP(i),s=(r.site||{})[k];if(s!=null)return s;const v=(r.dates||{})[k];return v==null?null:v*DSC()};
 const minN=i=>{const r=RP(i);return a&&r.min_stay&&r.min_stay[ds(a)]||r.min_nights||1};
 const losF=(i,n)=>{let f=1;for(const l of RP(i).long_stay||[])if(n>=l.nights&&l.factor<f)f=l.factor;return f};
 const nights=()=>a&&b?Math.round((b-a)/864e5):0;
-const total=(i,n)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=(RP(i).dates||{})[ds(x)];if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*DSC()*occF(i))+(PR.cleaning_fee||0)};
+const total=(i,n)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=NP(i,ds(x));if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*occF(i))+(PR.cleaning_fee||0)};
 const free=(i,n)=>{for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);if(bookedN(i,x))return false}return true};
-const fromP=i=>{const td=ds(t0),ps=Object.entries(RP(i).dates||{}).filter(e=>e[0]>=td).map(e=>e[1]);return ps.length?Math.round(Math.min(...ps)*DSC()):null};
+const fromP=i=>{const td=ds(t0),ps=Object.keys(RP(i).dates||{}).filter(k=>k>=td).map(k=>NP(i,k)).filter(v=>v!=null);return ps.length?Math.round(Math.min(...ps)):null};
 const pops={when:[$('sfwhen'),$('popwhen')],who:[$('sfwho'),$('popwho')]};
 const open=w=>{for(const k in pops){const on=k===w&&pops[k][1].hidden;pops[k][1].hidden=!on;pops[k][0].setAttribute('aria-expanded',on)}if(w==='when')cal()};
 const closeAll=()=>{for(const k in pops){pops[k][1].hidden=true;pops[k][0].setAttribute('aria-expanded',false)}};
