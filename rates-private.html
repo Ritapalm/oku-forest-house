@@ -25,7 +25,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 .day .w{font-size:16px;font-weight:800;color:#24461f}.day .b{color:#003580}.day .m{color:#8a4b00;font-weight:700}
 .day .d{font-size:10px;font-weight:700;padding:0 4px;border-radius:6px;background:#fff8;margin-left:3px}
 .day .up{color:#b3261e}.day .dn{color:#2e5b34}
-.day.booked{background:var(--booked);border-color:#b94a4a;color:#fff}.day.booked .w,.day.booked .b,.day.booked .m{color:#fff}
+.day.booked{background:var(--booked);border-color:#b94a4a;color:#fff}.day.booked.s-booking{background:#1e5fbf;border-color:#123f80}.day.booked.s-airbnb{background:#f08a24;border-color:#b5600f}.day.booked.s-website{background:#d64545;border-color:#9e2a2a}.day.booked.s-linked{background:#7b5ea7;border-color:#553d7a}.day.booked .w,.day.booked .b,.day.booked .m{color:#fff}
 .day.blocked{background:repeating-linear-gradient(135deg,#bdbdbd 0 6px,#d6d6d6 6px 12px);border-color:#8f8f8f}
 .day.past{opacity:.45}
 .day.sel{outline:3px solid #1565c0;outline-offset:-1px;box-shadow:inset 0 0 0 999px #1565c022}
@@ -49,7 +49,10 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 <div class="tabs" id="tabs"></div>
 <div class="legend">
  <span><i class="sw" style="background:var(--free)"></i>Available</span>
- <span><i class="sw" style="background:var(--booked)"></i>Booked</span>
+ <span><i class="sw" style="background:#1e5fbf"></i>Booked on Booking.com</span>
+ <span><i class="sw" style="background:#f08a24"></i>Booked on Airbnb</span>
+ <span><i class="sw" style="background:#d64545"></i>Booked on website</span>
+ <span><i class="sw" style="background:#7b5ea7"></i>Linked room booked (Loft/Studio)</span>
  <span><i class="sw" style="background:repeating-linear-gradient(135deg,#bdbdbd 0 4px,#d6d6d6 4px 8px)"></i>Blocked / closed</span>
  <span><i class="sw" style="background:#1565c033;outline:2px solid #1565c0"></i>Selected</span>
  <span><b style="color:#24461f">W</b> website price</span><span><b style="color:#003580">B</b> Booking.com rate</span><span><b style="color:#8a4b00">min</b> minimum nights (arrival day)</span>
@@ -113,7 +116,7 @@ function draw(){
    const mn=R.min_stay[k]||R.min_nights||1,bm=(R.booking_min_stay||{})[k]||R.min_nights||1,hol=HOL[k]||[];
    const diff=(b&&w!=null)?Math.round((w/b-1)*100):null;
    const tip=[k,stt==='booked'?'Booked'+(src?' via '+SRC[src]:''):stt==='blocked'?'Blocked'+(src?' ('+SRC[src]+')':''):'Available',...hol.map(h=>h[0]+': '+h[1]),w!=null?'Website €'+w:'',b!=null?'Booking.com €'+b:'','Min stay '+mn+(bm!==mn?' (Booking '+bm+')':'')].filter(Boolean).join('\n');
-   html+=`<div class="day ${stt} ${k<today?'past':''} ${sel.has(k)?'sel':''} ${dirty.has(cur+'|'+k)?'chg':''}" data-k="${k}" title="${esc(tip)}">`+
+   html+=`<div class="day ${stt} ${stt==='booked'?'s-'+(src||'booking'):''} ${k<today?'past':''} ${sel.has(k)?'sel':''} ${dirty.has(cur+'|'+k)?'chg':''}" data-k="${k}" title="${esc(tip)}">`+
     `<span class="n">${d}</span>${stt!=='free'&&src?`<span class="src">${SRC[src]||''}</span>`:''}`+
     (hol.length?`<div class="hols">${[...new Set(hol.map(h=>h[0]))].map(c=>`<i class="hol ${c}">${c}</i>`).join('')}</div>`:'<div class="hols"></div>')+
     (w!=null?`<div class="w">W €${w}${diff!=null&&w!==Math.round(b*(1-(PR.discount||0)))?`<span class="d ${diff>-10?'up':'dn'}">${diff>0?'+':''}${diff}%</span>`:''}</div>`:'<div class="w">—</div>')+
