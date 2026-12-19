@@ -58,7 +58,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
  <span><b style="color:#24461f">W</b> website price</span><span><b style="color:#003580">B</b> Booking.com rate</span><span><b style="color:#8a4b00">min</b> minimum nights (arrival day)</span>
  <span>Bank holidays: <i class="hol PT">PT</i> <i class="hol UK">UK</i> <i class="hol DE">DE</i> <i class="hol NL">NL</i> <i class="hol FR">FR</i></span>
 </div>
-<p class="help"><b>Select:</b> click and drag across nights. Drag over selected nights to unselect them. On a phone, tap nights one by one. Shift-click selects a whole range. Then use the bar at the bottom.</p>
+<p class="help"><b>Prices</b> you set here change the website only. <b>Blocks</b>, unblocks and cancelled website bookings are sent to Booking.com and Airbnb. To cancel a website booking, select its nights and press Unblock. <b>Select:</b> click and drag across nights. Drag over selected nights to unselect them. On a phone, tap nights one by one. Shift-click selects a whole range. Then use the bar at the bottom.</p>
 <div class="top"><button class="btn main" id="save" disabled>Save to website</button><span id="dirty"></span></div>
 <div id="tokbox"><p class="help">Paste your GitHub token once. It is kept only in this browser.</p><input id="tok" type="password" autocomplete="off"> <button class="btn main" id="tokgo">Save</button></div>
 <div id="cal"></div>
@@ -67,7 +67,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
  <b id="selcount"></b>
  <span class="grp">Website price € <input type="number" id="ip" min="1" inputmode="numeric"><button class="btn" id="setp">Set</button><button class="btn" id="setb">Booking −10%</button></span>
  <span class="grp">Min nights <input type="number" id="im" min="1" inputmode="numeric"><button class="btn" id="setm">Set</button><button class="btn" id="setbm">Same as Booking</button></span>
- <span class="grp"><button class="btn grey" id="blk">Block</button><button class="btn" id="ublk">Unblock</button></span>
+ <span class="grp"><button class="btn grey" id="blk">Block</button><button class="btn" id="ublk">Unblock / cancel website booking</button></span>
  <span class="grp"><button class="btn" id="selfree">Keep only available</button><button class="btn" id="clr">Unselect all</button></span>
 </div></div>
 <div id="toast"></div>
@@ -75,7 +75,7 @@ h1{font-family:Georgia,serif;margin:6px 0 4px;font-size:28px}.sub{margin:0 0 10p
 const REPO='Ritapalm/oku-forest-house';
 const ROOMS=[['small-double','Small Double'],['patio','Deluxe Double/Twin with Patio'],['loft','Superior En-Suite Loft'],['family-ensuite','Deluxe Family En-Suite'],['studio','Family 2-Room Studio']];
 const HOL={"2026-12-01":[["PT","Restoration of Independence Day"]],"2026-12-08":[["PT","Immaculate Conception"]],"2026-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2026-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2026-12-28":[["UK","Boxing Day (observed)"]],"2027-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2027-02-09":[["PT","Carnival (most businesses close)"]],"2027-03-26":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2027-03-28":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2027-03-29":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2027-04-25":[["PT","Freedom Day"]],"2027-04-27":[["NL","King's Day"]],"2027-05-01":[["PT","Labor Day"],["DE","Labor Day"],["FR","Labor Day"]],"2027-05-03":[["UK","May Day"]],"2027-05-06":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2027-05-08":[["FR","Victory Day"]],"2027-05-16":[["NL","Pentecost"]],"2027-05-17":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2027-05-27":[["PT","Corpus Christi"]],"2027-05-31":[["UK","Spring Bank Holiday"]],"2027-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2027-07-14":[["FR","National Day"]],"2027-08-15":[["PT","Assumption Day"],["FR","Assumption Day"]],"2027-08-30":[["UK","Late Summer Bank Holiday"]],"2027-10-03":[["DE","German Unity Day"]],"2027-10-05":[["PT","Republic Day"]],"2027-11-01":[["PT","All Saints' Day"],["FR","All Saints' Day"]],"2027-11-11":[["FR","Armistice Day"]],"2027-12-01":[["PT","Restoration of Independence Day"]],"2027-12-08":[["PT","Immaculate Conception"]],"2027-12-25":[["PT","Christmas Day"],["UK","Christmas Day"],["DE","Christmas Day"],["NL","Christmas Day"],["FR","Christmas Day"]],"2027-12-26":[["UK","Boxing Day"],["DE","Second Day of Christmas"],["NL","Second Day of Christmas"]],"2027-12-27":[["UK","Christmas Day (observed)"]],"2027-12-28":[["UK","Boxing Day (observed)"]],"2028-01-01":[["PT","New Year's Day"],["UK","New Year's Day"],["DE","New Year's Day"],["NL","New Year's Day"],["FR","New Year's Day"]],"2028-01-03":[["UK","New Year's Day (observed)"]],"2028-02-29":[["PT","Carnival (most businesses close)"]],"2028-04-14":[["PT","Good Friday"],["UK","Good Friday"],["DE","Good Friday"],["NL","Good Friday"]],"2028-04-16":[["PT","Easter Sunday"],["NL","Easter Sunday"]],"2028-04-17":[["UK","Easter Monday"],["DE","Easter Monday"],["NL","Easter Monday"],["FR","Easter Monday"]],"2028-04-25":[["PT","Freedom Day"]],"2028-04-27":[["NL","King's Day"]],"2028-05-01":[["PT","Labor Day"],["UK","May Day"],["DE","Labor Day"],["FR","Labor Day"]],"2028-05-08":[["FR","Victory Day"]],"2028-05-25":[["DE","Ascension Day"],["NL","Ascension Day"],["FR","Ascension Day"]],"2028-05-29":[["UK","Spring Bank Holiday"]],"2028-06-04":[["NL","Pentecost"]],"2028-06-05":[["DE","Pentecost Monday"],["NL","Pentecost Monday"],["FR","Pentecost Monday"]],"2028-06-10":[["PT","Day of Portugal, Camões, and the Portuguese Communities"]],"2028-06-15":[["PT","Corpus Christi"]]};
-let PR,AV,BL,cur=ROOMS[0][0],sel=new Set(),drag=null,anchor=null,dirty=new Set();
+let PR,AV,BL,DB={bookings:[]},cur=ROOMS[0][0],sel=new Set(),drag=null,anchor=null,dirty=new Set();
 const $=id=>document.getElementById(id);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addD=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return ds(d)};
@@ -89,11 +89,14 @@ async function unlock(){const tok=localStorage.getItem('okuGhToken');
 $('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v)return;localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
 $('lockt').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockgo').click()});
 unlock();
-function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json')]).then(([p,a,b])=>{
+function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json')]).then(([p,a,b,dbk])=>{if(dbk)DB=dbk;
  PR=p;AV=a||{rooms:{},status:{}};BL=(b&&b.blocks)||[];
  for(const [k] of ROOMS){const r=PR.rooms[k];r.site=r.site||{};r.min_stay=r.min_stay||{};}
  $('note').textContent='Website prices and minimum stays here are the master for okuforesthouse.com. Booking.com rates are shown for comparison (read '+(PR.booking_read||'')+') and are never changed from here. Bookings last synced '+(AV.updated?new Date(AV.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—')+'.';
  draw()})}
+function myBooking(room,k){return (DB.bookings||[]).find(b=>(b.room===room||LNK[room]===b.room)&&k>=b.checkin&&k<b.checkout)}
+const LNK={loft:'studio',studio:'loft'};
+let cancelled=0;
 function myBlocked(room,k){return BL.some(b=>b.room===room&&k>=b.from&&k<b.to)}
 function state(room,k){
  const st=(AV.status&&AV.status[room]||{})[k],src=(AV.source&&AV.source[room]||{})[k];
@@ -149,8 +152,10 @@ function rebuild(room,set){const other=BL.filter(b=>b.room!==room),ks=[...set].s
  ks.forEach(k=>{const p=out[out.length-1];if(p&&p.to===k)p.to=addD(k,1);else out.push({room,from:k,to:addD(k,1),note:'Closed in rates calendar'})});BL=other.concat(out)}
 function myDays(room){const s=new Set();BL.filter(b=>b.room===room).forEach(b=>{for(let x=b.from;x<b.to;x=addD(x,1))s.add(x)});return s}
 $('blk').onclick=()=>{const s=myDays(cur);let n=0;selK().forEach(k=>{if(state(cur,k)[0]==='free'){s.add(k);mark(k);n++}});rebuild(cur,s);sel.clear();draw();toast(n?'Blocked '+n+' nights. Press Save to website.':'Those nights are already booked or closed.')};
-$('ublk').onclick=()=>{const s=myDays(cur);let n=0,ext=0;selK().forEach(k=>{if(s.has(k)){s.delete(k);mark(k);n++}else if(state(cur,k)[0]==='blocked')ext++});rebuild(cur,s);sel.clear();draw();
- toast((n?'Unblocked '+n+' nights. ':'')+(ext?ext+' nights are closed on Booking.com or Airbnb: open them there.':''),6000)};
+$('ublk').onclick=()=>{const s=myDays(cur);let n=0,ext=0,cx=new Set();selK().forEach(k=>{if(s.has(k)){s.delete(k);mark(k);n++}else{const b=myBooking(cur,k);if(b){cx.add(b);mark(k)}else if(state(cur,k)[0]!=='free')ext++}});
+ if(cx.size){DB.bookings=DB.bookings.filter(b=>!cx.has(b));cx.forEach(b=>{for(let x=b.checkin;x<b.checkout;x=addD(x,1)){for(const r of [b.room,LNK[b.room]])if(r&&AV.status[r]&&AV.status[r][x]==='booked'&&(AV.source[r]||{})[x]!=='booking'&&(AV.source[r]||{})[x]!=='airbnb'){delete AV.status[r][x]}}});cancelled+=cx.size}
+ rebuild(cur,s);sel.clear();draw();
+ toast((n?'Unblocked '+n+' nights. ':'')+(cx.size?'Cancelled '+cx.size+' website booking'+(cx.size>1?'s':'')+'. ':'')+(ext?ext+' nights are booked or closed on Booking.com or Airbnb: change them there.':''),7000)};
 $('selfree').onclick=()=>{selK().forEach(k=>{if(state(cur,k)[0]!=='free')sel.delete(k)});draw()};
 $('clr').onclick=()=>{sel.clear();draw()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){sel.clear();draw()}});
@@ -166,7 +171,9 @@ async function save(){const tok=localStorage.getItem('okuGhToken');if(!tok){$('t
  try{
   await gh('prices.json',tok,remote=>{remote=remote||PR;for(const [k] of ROOMS){remote.rooms[k].site=PR.rooms[k].site;remote.rooms[k].min_stay=PR.rooms[k].min_stay}return remote});
   await gh('blocked-dates.json',tok,remote=>{remote=remote||{help:'Dates closed from the rates calendar.'};remote.blocks=BL.filter(b=>b.to>today);return remote});
-  dirty.clear();draw();toast('Saved ✅ The website shows the new prices within a few minutes. Blocks reach Booking.com and Airbnb at their next calendar sync.',7000)
+  if(cancelled)await gh('direct-bookings.json',tok,remote=>{remote=remote||DB;const keep=new Set(DB.bookings.map(b=>b.room+b.checkin+b.checkout));remote.bookings=(remote.bookings||[]).filter(b=>keep.has(b.room+b.checkin+b.checkout));return remote});
+  cancelled=0;
+  dirty.clear();draw();toast('Saved ✅ Prices change on the website only. Blocks and cancellations go to Booking.com and Airbnb through the calendar sync (they usually pick it up within a few hours).',9000)
  }catch(e){toast('Save failed: '+e.message,9000);if(/401|403/.test(e.message))localStorage.removeItem('okuGhToken')}
  $('save').textContent='Save to website';bar()}
 $('save').onclick=save;
