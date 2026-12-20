@@ -89,9 +89,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||3500)}
 const get=f=>fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 async function unlock(){const tok=localStorage.getItem('okuGhToken');
- if(tok){try{const r=await fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}});const j=r.ok?await r.json():{};if(j.permissions&&j.permissions.push){document.body.classList.remove('locked');start();return}}catch(e){}localStorage.removeItem('okuGhToken')}
+ if(tok){let r=null;try{r=await fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}})}catch(e){}
+  if(r&&r.ok){const j=await r.json();if(j.permissions&&j.permissions.push){document.body.classList.remove('locked');start();return}}
+  if(r&&r.status===401){localStorage.removeItem('okuGhToken');$('lockmsg').textContent='Your saved key has expired or was removed on GitHub. Please paste a new one.'}
+  else{$('lockmsg').textContent='Could not reach GitHub to check your key. Your key is still saved: press Open to try again.'}}
  document.body.classList.add('locked');}
-$('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v)return;localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
+$('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v){if(localStorage.getItem('okuGhToken')){$('lockmsg').textContent='Checking…';unlock()}return}localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
 $('lockt').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockgo').click()});
 unlock();
 function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json'),get('booked-dates.json'),get('data/feed-cache.json')]).then(([p,a,b,dbk,bkd,fc])=>{FC=fc||{};if(dbk)DB=dbk;if(bkd)BK=bkd;
