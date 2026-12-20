@@ -79,6 +79,65 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 @media(max-width:640px){.xmsg{font-size:13px}.xtrain{animation-duration:11s}}
 @media (prefers-reduced-motion:reduce){.xsnow{display:none}.xseg .sgn{animation:none!important}.xtrain{animation:none;transform:none;left:8px}.sgw,.lg1,.lg2{animation:none}}
 </style>
+
+<style>
+/* Stays dropdown in the main menu */
+.dd{position:relative;flex:none;display:flex}
+.ddb{all:unset;cursor:pointer;font-size:15px;opacity:.85;padding:8px 0;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:5px;color:inherit}
+.ddb::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.dd.open .ddb::after{transform:translateY(1px) rotate(-135deg)}
+.ddb:hover,.ddb.cur{opacity:1;border-color:var(--sunk)}.ddb:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ddm{display:none;position:absolute;top:100%;left:-14px;z-index:30;min-width:190px;flex-direction:column;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:0 14px 30px rgba(40,25,10,.16)}
+.dd.open .ddm{display:flex}
+.ddm a{padding:10px 0!important;border-bottom:1px solid var(--line)!important}.ddm a:last-child{border-bottom:0!important}
+@media(min-width:761px){.nav nav{overflow:visible!important}.dd:hover .ddm,.dd:focus-within .ddm{display:flex}}
+@media(max-width:760px){.dd{flex-direction:column}.ddb{font-size:17px;padding:13px 2px;border-bottom:1px solid var(--line);justify-content:space-between}.ddm{position:static;box-shadow:none;border:0;border-radius:0;padding:0 0 0 16px;min-width:0;background:transparent}.ddm a{font-size:16px!important;padding:11px 2px!important;border-bottom:1px solid var(--line)!important}.ddm a:last-child{border-bottom:1px solid var(--line)!important}}
+/* What's on (retreats page) */
+.wo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;margin-top:24px;border-radius:22px;overflow:hidden;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:inherit;transition:box-shadow .2s}
+.wo:hover{box-shadow:0 18px 40px rgba(40,25,10,.14)}
+.wo img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:62% 80%;display:block}
+.wo .woc{padding:clamp(20px,3vw,36px)}
+.wo .wot{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b3245f;margin-bottom:8px}
+.wo h3{font:400 clamp(40px,5vw,56px)/1 Fraunces,serif;margin:0 0 12px;color:var(--head)}.wo h3 b{color:#d6337a;font-weight:600}.wo h3 i{font:400 1.05em/1 "WindSong",cursive;margin-left:.08em}
+.wo ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:4px;font-size:15px}.wo li b{color:var(--head)}
+.wo .wof{margin:0 0 16px}
+@media(max-width:760px){.wo{grid-template-columns:minmax(0,1fr)}.wo img{min-height:200px;max-height:260px}}
+/* SHE Xcape page */
+.hero[data-v=she-xcape]>img{object-position:62% 86%}
+.hero[data-v=she-xcape] .shade{background:linear-gradient(100deg,rgba(43,31,22,.62) 0%,rgba(43,31,22,.3) 50%,rgba(43,31,22,.05) 80%)!important}
+.hero.short[data-v=she-xcape]{min-height:clamp(480px,74svh,720px)}
+.hero h1.shx{font:400 clamp(64px,10vw,124px)/.9 Fraunces,serif;letter-spacing:-.02em}
+.shx b{color:#ff5fa2;font-weight:600}.shx i{font:400 1.08em/1 "WindSong",cursive;margin-left:.06em;letter-spacing:0}
+.hero h1.shx span{font:500 clamp(18px,2.2vw,26px)/1.25 Karla,sans-serif;margin-top:16px;letter-spacing:0}
+.shxfrom{font-size:16px!important;border-left:3px solid #ff5fa2;padding-left:12px}.shxfrom b{font:600 1.5em Fraunces,serif}
+.shxbtn{background:#ff5fa2!important;color:#fff!important}.shxbtn:hover{background:#e74b8f!important}
+.xdates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.xdates div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.xdates b{display:block;font-family:Fraunces,serif;font-size:19px;color:var(--head)}.xdates span{font-size:15px;color:var(--mute)}
+.xfacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}.xfacts li{padding:7px 14px;border-radius:999px;background:var(--forest);color:var(--onf);font-weight:700;font-size:14px}
+.xk{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b3245f;margin-bottom:6px}
+.xwel p{max-width:72ch}
+.xdays details summary{font-family:Fraunces,serif;font-size:19px;font-weight:500;color:var(--head)}.xdays summary small{display:inline-block;width:4.2em;font:700 13px Karla,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b3245f}
+.xdays details p{max-width:75ch}.xdays .xq{font-style:italic;color:var(--head)}
+.xfood{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}.xfood li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}.xfood b{font-family:Fraunces,serif;color:var(--head)}
+.xhost{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px}.xhost img{width:100%;border-radius:20px;aspect-ratio:4/5;object-fit:cover}
+.xtab{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px;background:var(--bg);border-radius:16px;overflow:hidden}
+.xtab th,.xtab td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}.xtab th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.xtab td:nth-child(n+2),.xtab th:nth-child(n+2){text-align:right;white-space:nowrap}.xtab td:nth-child(2){font:600 19px Fraunces,serif;color:#b3245f}.xtab td:nth-child(3){color:var(--mute)}
+.xeb{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 4px;padding:0;list-style:none;font-size:15px}
+.xterms{margin:14px 0 0;padding-left:20px;color:var(--mute)}.xterms li{margin:4px 0}
+#xbook form{margin-top:18px}
+#xbook .xsum{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+.xsum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.xsum .xdep{font-size:18px;font-weight:700;color:var(--head);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.xsum em{font-style:normal;color:#b3245f;font-weight:700;font-size:14px}
+#xnames{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#xnames:empty{display:none}
+.xact{grid-column:1/-1;display:grid;gap:10px}.xact .btn{width:100%}
+#xpay{background:#5b6b3f;color:#fff}#xpay:hover{background:#4c5a34}
+.xnote{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}#xerr{color:#a1262b;font-weight:700}
+#xbankbox{background:#fff;border-radius:16px;padding:14px 16px}#xbankbox h4{margin:0 0 8px}#xbankbox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}#xbankbox dt{color:var(--mute)}#xbankbox dd{margin:0;font-weight:600}#xbankbox .cp{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:2px 8px;border:1px solid var(--line);border-radius:999px;margin-left:6px}
+.xtravel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.xtravel>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.xtravel h3{font-size:19px;margin:0 0 6px}.xtravel p{margin:0 0 8px;font-size:15px}.xtravel a{font-weight:700;font-size:15px;margin-right:14px}
+.xwarn{background:#fde4ef;border-radius:14px;padding:12px 16px;margin-top:14px;color:#6d1f40;font-weight:600}
+@media(max-width:900px){.xdates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.xhost,.xtravel{grid-template-columns:minmax(0,1fr)}.xhost img{aspect-ratio:4/3}.hero.short[data-v=she-xcape]{min-height:420px!important}.hero h1.shx{font-size:64px}#xnames{grid-template-columns:minmax(0,1fr)}.xtab{font-size:14px}.xtab th,.xtab td{padding:10px 8px}}
+@media(max-width:760px){.hero[data-v=she-xcape] .shxbtn{display:inline-flex!important}}
+</style>
 </head>
 <body>
 
@@ -106,7 +165,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 <header class="nav">
   <a class="logo badge" href="#" aria-label="ōku Forest House, home"><img src="img/logo-cream.png" alt=""><small class="fh"><svg viewBox="0 0 100 10" aria-hidden="true"><text x="50" y="8.1" text-anchor="middle" textLength="92.4" lengthAdjust="spacingAndGlyphs">FOREST HOUSE</text></svg></small></a>
   <nav aria-label="Main">
-    <a href="stays.html" data-v="stays">Short stays</a><a href="long-stays.html" data-v="long-stays">Longer stays</a><a href="retreats.html" data-v="retreats">Retreats &amp; venue hire</a><a href="gift-cards.html" data-v="gift-cards">Gift cards</a><a href="the-house.html" data-v="the-house">The house &amp; host</a><a href="monchique.html" data-v="monchique">Monchique</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Stays</button><div class="ddm"><a href="stays.html" data-v="stays">Short stays</a><a href="long-stays.html" data-v="long-stays">Longer stays</a></div></div><a href="retreats.html" data-v="retreats">What's on, Retreats &amp; Venue Hire</a><a href="gift-cards.html" data-v="gift-cards">Gift cards</a><a href="the-house.html" data-v="the-house">The house &amp; host</a><a href="monchique.html" data-v="monchique">Monchique</a>
   </nav>
   <a class="navrate" href="#availability" aria-label="Rated 9.5 Exceptional on Booking.com and 5 on Google &amp; Airbnb"><b class="yel">9.5</b><span>Booking.com<br>5 <i class="stars" aria-hidden="true">★★★★★</i> Google &amp; Airbnb</span></a>
   <a class="lang" href="pt-the-house.html" hreflang="pt-PT" lang="pt-PT" aria-label="Ver o site em português">PT</a>
@@ -611,6 +670,16 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 @media(max-width:760px){.society{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="view" data-view="retreats" hidden>
+  <section class="band plain" id="whatson">
+    <div class="wrap">
+      <h2>What's on</h2>
+      <p style="margin-top:12px">Join one of our own getaways at ōku. New dates are added here first.</p>
+      <a class="wo" href="she-xcape.html">
+        <img src="img/ret-sunset-friends.jpg" alt="Three women watching the sunset over the Monchique hills from ōku Forest House" loading="lazy">
+        <div class="woc"><span class="wot">Women only · 5 nights</span><h3><b>SHE</b><i>Xcape</i></h3><p>A few days of wellness, adventure and great food in the Monchique hills: gentle yoga, a mountain hike, a day on the coast, a spa afternoon and a cooking workshop. Come alone or with friends.</p><ul><li><b>HOTWinter Xcape</b> · 17–22 January 2027</li><li><b>Spring Xcape</b> · 9–14 May 2027</li><li><b>Summer Xcape</b> · 22–27 June 2027</li><li><b>Fall Xcape</b> · 2–7 October 2027</li></ul><p class="wof">From <b>€489</b> per person, meals and activities included</p><span class="btn shxbtn">Discover SHE Xcape</span></div>
+      </a>
+    </div>
+  </section>
   <section class="band plain">
     <div class="wrap">
       <h2>Retreats and workshops in the Algarve mountains</h2>
@@ -634,6 +703,137 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
     </div>
   </section>
 </div>
+
+<!-- ============ SHE XCAPE (women's getaway) ============ -->
+<div class="view" data-view="she-xcape" hidden>
+  <section class="band sage">
+    <div class="wrap">
+      <h2>2027 dates</h2>
+      <div class="xdates"><div><b>HOTWinter Xcape</b><span>17–22 January 2027</span></div><div><b>Spring Xcape</b><span>9–14 May 2027</span></div><div><b>Summer Xcape</b><span>22–27 June 2027</span></div><div><b>Fall Xcape</b><span>2–7 October 2027</span></div></div>
+      <ul class="xfacts"><li>5 nights · 6 days</li><li>Women only</li><li>Meals &amp; drinks included</li><li>Mountain trekking, yoga, spa &amp; ocean</li></ul>
+    </div>
+  </section>
+  <section class="band plain xwel">
+    <div class="wrap">
+      <span class="xk">Welcome to ōku Forest House</span>
+      <h2>Come alone or with friends. Xcape together.</h2>
+      <div style="margin-top:14px"><p>For six days and five nights, ōku Forest House will be your home. Tucked away in the Monchique mountains, surrounded by nature, laid-back vibes and the simple pleasures of slow living. Wake up to birdsong, listen to the leaves rustling in the breeze and fall asleep to the gentle lullaby of our resident owls.</p><p>SHE Xcape is for women who need a little reset but still want to have fun. Women who appreciate a good stretch as much as a good glass of wine, who crave a little solitude but also love a good laugh and the possibility of new friendships.</p><p>Come alone or with friends. Leave your responsibilities at the door, forget about the clock and give yourself permission to do as much or as little as you please.</p><p><b>A little wellness, a little adventure and a whole lot of YOU time.</b></p></div>
+      <div class="gal"><img src="img/ret-sunset-wine.jpg" alt="Women sharing a bottle of wine on the terrace at sunset, Monchique" loading="lazy" class="tall"><img src="img/ret-stretch.jpg" alt="Morning stretches on the garden deck by the pool" loading="lazy" class="tall"><img src="img/lounge-gathering.jpg" alt="Friends chatting in the sunlit lounge at ōku Forest House" loading="lazy"><img src="img/ret-yoga-view.jpg" alt="Yoga on the hillside above the house in the Serra de Monchique" loading="lazy"><img src="img/hike-ridge.jpg" alt="Hiking a mountain ridge in the Serra de Monchique with views to the coast" loading="lazy" class="wide"><img src="img/house-cheese-board.jpg" alt="Cheese, grapes, bread and wine on a sunny garden table" loading="lazy"><img src="img/house-pool-oak.jpg" alt="The forest pool under a cork oak at ōku Forest House" loading="lazy"><img src="img/house-terrace-wine.jpg" alt="Sunset drinks on the terrace overlooking the Monchique hills" loading="lazy" class="wide"></div>
+    </div>
+  </section>
+  <section class="band sage xdays" id="xprog">
+    <div class="wrap">
+      <span class="xk">The programme</span>
+      <h2>Six days in the Algarve</h2>
+      <div style="margin-top:18px"><details open><summary><small>Day 01</small>Arrive &amp; exhale</summary><p>Meet the hosts over welcome drinks and bites. Take some time to explore the house and settle in, then join us for wine and tapas at sunset.</p><p class="xq">Leave the outside world outside.</p></details><details><summary><small>Day 02</small>A slow start: Breathe in</summary><p>Start with gentle yoga or an extra hour in bed. After breakfast, we’ll get ready for a scenic hike to Picota, one of the highest points in the Monchique mountains. We’ll head back to the house for a light lunch. The afternoon is yours before dinner at a local restaurant.</p><p class="xq">Slow down enough to hear yourself again.</p></details><details><summary><small>Day 03</small>Off to the coast: Ocean Therapy</summary><p>Choose a sunrise kayak through the coastal grottoes or your first surf lesson. We’ll meet back on the beach for a picnic, then head home for a quiet evening. On our Winter Xcape we skip kayaking and surfing: weather permitting, we take a boat trip to explore the grottoes and cliffs around Lagos, followed by lunch in the old town.</p><p class="xq">Do something that reminds you that you’re alive.</p></details><details><summary><small>Day 04</small>A little pampering: ME TIME</summary><p>Start with gentle stretching and breakfast. The rest of the morning is yours. Fancy a wander through Monchique? The town centre is just seven minutes away by bus. We’ll meet back at the house for a light lunch, then it’s time to unwind at the spa with a treatment and the wellness circuit. Spend the rest of the afternoon as you please before sunset dinner at ōku.</p><p class="xq">Doing nothing is sometimes everything, and it will look good on you!</p></details><details><summary><small>Day 05</small>Culture and Gastro Xperience: Fun Vibe Day</summary><p>Today is all about good food, drinks and plenty of laughs. Sleep in, join us at the farmers’ market in Portimão or explore the town centre at your own pace. Stay in Portimão for lunch or head back to the house with the group. Back at ōku, the Portuguese cooking workshop is optional: roll up your sleeves or pull up a chair and join the kitchen party. We’ll round off the day with a sunset tasting and our farewell dinner.</p><p class="xq">Taste where you are. Cooking is optional. Eating is not!</p></details><details><summary><small>Day 06</small>Fresh as a daisy</summary><p>One last breakfast together, a little time in the garden and a chance to swap numbers before check-out. Até breve!</p><p class="xq">Don’t wait for another Xcape to make time for yourself.</p></details></div>
+      <p style="margin-top:18px;color:var(--mute)">We’ve kept the programme intentionally light, with a whole morning or afternoon to yourself each day. Every activity is optional. We want you to go home feeling rested and full of energy.</p>
+    </div>
+  </section>
+  <section class="band plain">
+    <div class="wrap two" style="margin-top:0">
+      <div>
+        <span class="xk">Food &amp; drinks</span>
+        <h2>Around the table at ōku</h2>
+        <p style="margin-top:14px">Fear not, you won’t be hungry! Our snack station is open all day: help yourself to coffee, tea and snacks whenever you like.</p>
+        <ul class="xfood"><li><b>Day 1</b><span>Welcome drinks and a few bites with your host. As the sun sets, wine and tapas on the terrace with the group.</span></li><li><b>Day 2</b><span>Breakfast and a light lunch at ōku. In the evening, dinner at a local restaurant in the mountains.</span></li><li><b>Day 3</b><span>Breakfast, then a beach picnic on the coast (on the Winter Xcape, lunch in the old town of Lagos). Dinner back at ōku.</span></li><li><b>Day 4</b><span>Breakfast and a light lunch at ōku before your spa afternoon. Dinner on the main terrace as the sun goes down.</span></li><li><b>Day 5</b><span>Breakfast, then the farmers’ market in Portimão. Light lunch at ōku with the group, or stay in town and arrange your own transport back. In the evening, we taste the dishes we cooked together in the workshop.</span></li><li><b>Day 6</b><span>A farewell brunch before we say our goodbyes.</span></li></ul>
+        <p style="margin-top:14px;color:var(--mute)">Non-alcoholic drinks are included, along with selected alcoholic drinks such as wine, beer and the occasional cocktail. We cater for most dietary needs.</p>
+      </div>
+      <div>
+        <span class="xk">Your host &amp; team</span>
+        <h2>Meet Rita</h2>
+        <div class="xhost" style="grid-template-columns:minmax(0,1fr)"><img src="img/rita-host.jpg" srcset="img/rita-host-800.jpg 800w, img/rita-host.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Rita, the host of ōku Forest House, overlooking the Monchique hills" loading="lazy"><div><p>Rita is a local who spent more than a decade living in the UK before returning to Portugal. She speaks three languages fluently and tells a good story with her hands, too.</p><p>Four times a year, Rita brings SHE Xcape to life at ōku Forest House. For each getaway she brings together a team of facilitators who lead activities alongside her and make sure you feel at home from the moment you arrive.</p><p>You’ll often find Rita cooking for the group or joining in with the activities. She’s quick to laugh, loves a good chat and has a knack for making everyone feel welcome, especially if you’ve come on your own.</p><p>ōku Forest House ranks No. 1 among places to stay in Monchique on Booking.com, with a guest rating of 9.5 out of 10.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="band sage" id="xrooms">
+    <div class="wrap">
+      <span class="xk">Five nights · per person</span>
+      <h2>Choose your room</h2>
+      <p style="margin-top:12px">All five options include the same meals, selected drinks and activities.</p>
+      <table class="xtab"><thead><tr><th>Room</th><th>Early Bird</th><th>Regular price</th></tr></thead><tbody><tr><td>XL Quad room</td><td>€489</td><td>€575</td></tr><tr><td>Triple room</td><td>€525</td><td>€600</td></tr><tr><td>Double room for two</td><td>€600</td><td>€690</td></tr><tr><td>Private room with shared bathroom</td><td>€899</td><td>€950</td></tr><tr><td>Private en-suite room</td><td>€950</td><td>€1,025</td></tr></tbody></table>
+      <h3 style="margin-top:22px;font-size:19px">2027 early bird deadlines</h3>
+      <ul class="xeb"><li><b>HOTWinter</b> · 3 January</li><li><b>Spring</b> · 1 April</li><li><b>Summer</b> · 25 April</li><li><b>Fall</b> · 1 August</li></ul>
+      <p style="margin:0;font-size:14px;color:var(--mute)">Book by the end of the date shown, Portugal time.</p>
+      <ul class="xterms"><li>A deposit of €250 per guest reserves your place and counts towards the total price. We’ll confirm your Xcape once at least six guests have booked.</li><li>Please pay the remaining balance within 72 hours of receiving our confirmation.</li><li>If your Xcape doesn’t go ahead, you can choose a full refund of your deposit or transfer it to a later SHE Xcape date.</li></ul>
+    </div>
+  </section>
+  <section class="band plain" id="xbook">
+    <div class="wrap">
+      <h2>Book your Xcape</h2>
+      <p style="margin-top:12px">Choose your Xcape and room, tell us who’s coming and pay your deposit. Once your deposit is in, Rita adds you to your Xcape WhatsApp group.</p>
+      <form id="xform" novalidate>
+        <label>Your Xcape<select id="xs-season" required><option value="winter">HOTWinter Xcape · 17–22 January 2027</option><option value="spring">Spring Xcape · 9–14 May 2027</option><option value="summer">Summer Xcape · 22–27 June 2027</option><option value="fall">Fall Xcape · 2–7 October 2027</option></select></label>
+        <label>Room<select id="xs-room" required><option value="quad">XL Quad room</option><option value="triple">Triple room</option><option value="double">Double room for two</option><option value="shared">Private room with shared bathroom</option><option value="ensuite">Private en-suite room</option></select></label>
+        <label>Number of guests<select id="xs-guests"></select></label>
+        <label>Full name (lead guest)<input id="xs-name" autocomplete="name" required></label>
+        <label>Email<input id="xs-email" type="email" autocomplete="email" required></label>
+        <label>Phone with country code<input id="xs-phone" type="tel" autocomplete="tel" placeholder="+44 …" required></label>
+        <div id="xnames"></div>
+        <label class="full">Comments or questions (optional)<textarea id="xs-msg" rows="3" maxlength="600" placeholder="Dietary needs, a room-mate you’re coming with, or an extra night before or after your Xcape"></textarea></label>
+        <p class="xnote">Fancy an extra night at ōku? If arriving a day early or staying a night longer suits you, we can offer it at a reduced rate, subject to availability. Just tell us in the comments.</p>
+        <div class="xsum" id="xsum" aria-live="polite"></div>
+        <div class="xact">
+          <a class="btn" id="xpay" href="#">Pay deposit now</a>
+          <button type="button" class="btn ghost" id="xbank">Pay by bank transfer</button>
+          <div id="xbankbox" hidden><h4>Bank transfer (SEPA)</h4><dl><dt>Account name</dt><dd>PoppyPeppy Unip Lda</dd><dt>BIC</dt><dd>TOTAPTPL</dd><dt>IBAN</dt><dd><span id="xiban">PT50 0018 0003 6339 4944 0207 2</span> <button type="button" class="cp" data-cp="xiban">Copy</button></dd><dt>Amount</dt><dd id="xbamt"></dd><dt>Reference</dt><dd><span id="xbref"></span> <button type="button" class="cp" data-cp="xbref">Copy</button></dd></dl><p class="xnote" style="margin-top:8px">Use the reference so Rita can match your payment, then send your booking request on WhatsApp.</p></div>
+          <a class="btn ghost" id="xwa" href="https://wa.me/351939057999" target="_blank" rel="noopener">Or send a booking request on WhatsApp</a>
+          <p class="xnote" id="xerr" role="alert"></p>
+          <p class="xnote">Pay securely with MB WAY or Multibanco on ifthenpay. Please don’t book flights until we confirm your Xcape.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="band sage" id="xtravel">
+    <div class="wrap">
+      <span class="xk">Plan your travel</span>
+      <h2>Getting to ōku</h2>
+      <p class="xwarn">Please don’t book any travel until you receive our official confirmation. Each SHE Xcape needs at least six participants to go ahead, and we’ll let you know as soon as we reach six.</p>
+      <div class="xtravel"><div><h3>Flying into Faro (FAO)</h3><p>The closest airport, about 85 km and 1 hour 15 minutes by car. By public transport, take the VAMUS AeroBus 56 from the airport to Portimão, then a taxi or Uber to ōku.</p><a href="https://www.google.com/maps/dir/Faro+Airport/%C5%8Dku+Forest+House+Monchique" target="_blank" rel="noopener">Faro driving directions ↗</a><a href="https://www.vamusalgarve.pt/" target="_blank" rel="noopener">VAMUS timetables ↗</a></div><div><h3>Flying into Lisbon (LIS)</h3><p>About 240 km and 3 hours by car. By coach, take the metro’s Red Line from the airport to Oriente, a coach to Portimão, then a taxi or Uber to the house.</p><a href="https://www.google.com/maps/dir/Lisbon+Airport/%C5%8Dku+Forest+House+Monchique" target="_blank" rel="noopener">Lisbon driving directions ↗</a><a href="https://www.flixbus.pt/percursos-autocarros/lisboa-portimao" target="_blank" rel="noopener">Coach times ↗</a></div><div><h3>Fancy sharing a transfer?</h3><p>Once your Xcape is confirmed, send us your flight number and arrival and departure times. If other guests are travelling at similar times, we may be able to arrange a shared transfer. Transfers are extra.</p></div><div><h3>Finding ōku Forest House</h3><p>Rincovo 233, 8550-368 Monchique, Algarve, Portugal. The driveway is steep.</p><a href="https://www.google.com/maps/search/?api=1&query=%C5%8Dku%20Forest%20House%20Monchique" target="_blank" rel="noopener">Find ōku on Google Maps ↗</a></div></div>
+    </div>
+  </section>
+  <section class="band plain" id="xfaq">
+    <div class="wrap">
+      <span class="xk">Before you pack</span>
+      <h2>A few things to know</h2>
+      <div style="margin-top:16px"><details><summary>Can I come on my own?</summary><p>Absolutely. You can share a room or book your own. We’ll invite you to the group WhatsApp chat before the trip so you can meet everyone and compare arrival plans.</p></details><details><summary>What’s included in the price?</summary><p>Five nights at ōku, breakfast or brunch, the meals listed in the programme, selected drinks and all scheduled activities, including your choice of kayaking or surfing. Flights, transfers, personal spending and extras outside the programme are separate.</p></details><details><summary>How do I get to ōku?</summary><p>Faro (FAO) is the nearest airport. Airport transfers aren’t included, but we can help you find an affordable way to get here. Please wait for group confirmation before booking travel.</p></details><details><summary>Do I need any experience?</summary><p>No. Yoga is gentle, and the ocean activities are guided and beginner-friendly. If sea or weather conditions change, we’ll arrange an alternative whenever possible. You’re welcome to sit an activity out.</p></details><details><summary>How do I book?</summary><p>Choose your Xcape and room in the booking form above and pay the €250 deposit per guest online, or by bank transfer. Rita confirms every booking personally on WhatsApp. Each getaway needs at least six participants to go ahead.</p></details></div>
+    </div>
+  </section>
+</div>
+<script>
+(()=>{const S=[["winter", "HOTWinter Xcape", "17–22 January 2027", "2027-01-03T23:59:59+00:00", "3 January"], ["spring", "Spring Xcape", "9–14 May 2027", "2027-04-01T23:59:59+01:00", "1 April"], ["summer", "Summer Xcape", "22–27 June 2027", "2027-04-25T23:59:59+01:00", "25 April"], ["fall", "Fall Xcape", "2–7 October 2027", "2027-08-01T23:59:59+01:00", "1 August"]],R=[["quad", "XL Quad room", 489, 575, 4], ["triple", "Triple room", 525, 600, 3], ["double", "Double room for two", 600, 690, 2], ["shared", "Private room with shared bathroom", 899, 950, 1], ["ensuite", "Private en-suite room", 950, 1025, 1]],L={"pp": "per person", "tot": "Total", "dep": "Deposit due now", "eb_on": "Early bird price until {d}", "eb_off": "Regular price (early bird closed)", "f_guest": "Guest {n} · full name", "need": "Please fill in your name, email and phone first.", "msg_hello": "Hello ōku! I’d like to book SHE Xcape.", "msg_x": "Xcape", "msg_room": "Room", "msg_g": "Guests", "msg_tot": "Total", "msg_dep": "Deposit", "msg_names": "Guest names", "msg_note": "Comments", "msg_ref": "Booking ref", "msg_bank": "Paying by bank transfer", "copy": "Copy", "copied": "Copied", "sticky": "Book your Xcape", "guest": "guest", "guests": "guests"},HOME="https://okuforesthouse.com/",PAGE="she-xcape.html",LANG="EN";
+const $x=id=>document.getElementById(id),eu=v=>'€'+v.toLocaleString('en-GB');
+const sea=$x('xs-season'),room=$x('xs-room'),gs=$x('xs-guests');let bankOn=false,ref='SHX'+Date.now().toString(36).toUpperCase().slice(-6);
+const cur=()=>{const s=S.find(x=>x[0]===sea.value),r=R.find(x=>x[0]===room.value),n=+gs.value||1,eb=new Date()<=new Date(s[3]),pp=eb?r[2]:r[3];return{s,r,n,eb,pp,tot:pp*n,dep:250*n}};
+const fillG=()=>{const r=R.find(x=>x[0]===room.value),v=Math.min(+gs.value||1,r[4]);gs.innerHTML='';for(let i=1;i<=r[4];i++)gs.add(new Option(i+' '+(i>1?L.guests:L.guest),i));gs.value=v;gs.disabled=r[4]===1;
+ const box=$x('xnames'),old=[...box.querySelectorAll('input')].map(i=>i.value);box.innerHTML='';for(let i=2;i<=v;i++){const l=document.createElement('label');l.textContent=L.f_guest.replace('{n}',i);const inp=document.createElement('input');inp.autocomplete='off';inp.value=old[i-2]||'';l.appendChild(inp);box.appendChild(l)}};
+const msg=c=>{const names=[$x('xs-name').value.trim(),...[...$x('xnames').querySelectorAll('input')].map(i=>i.value.trim())].filter(Boolean);
+ const m=[L.msg_hello,L.msg_x+': '+c.s[1]+' ('+c.s[2]+')',L.msg_room+': '+c.r[1],L.msg_g+': '+c.n+(names.length?' ('+names.join(', ')+')':''),L.msg_tot+': '+eu(c.tot)+' ('+eu(c.pp)+' '+L.pp+(c.eb?', Early Bird':'')+')',L.msg_dep+': '+eu(c.dep),'Email: '+$x('xs-email').value.trim(),'Tel: '+$x('xs-phone').value.trim()];
+ const n=$x('xs-msg').value.trim();if(n)m.push(L.msg_note+': '+n);return m.join('\n')};
+const draw=()=>{const c=cur();
+ $x('xsum').innerHTML='<div><span>'+c.r[1]+' · '+c.n+' × '+eu(c.pp)+' '+L.pp+'</span><span>'+eu(c.tot)+'</span></div><div><em>'+(c.eb?L.eb_on.replace('{d}',c.s[4]):L.eb_off)+'</em></div><div class="xdep"><span>'+L.dep+'</span><span>'+eu(c.dep)+'</span></div>';
+ const m=msg(c),ds=['SHE Xcape '+c.s[0],c.r[0],c.n+'p',(c.eb?'EB ':'')+'total '+c.tot,'deposit'].join(' | ');
+ const P=$x('xpay');P.textContent="Pay deposit now"+' · '+eu(c.dep);P.dataset.msg=m+'\n'+L.msg_ref+': '+ref;
+ P.href='https://gateway.ifthenpay.com/?token=RXAY-479695&accounts=12351|529;MBWAY|JGM-744885&id='+ref+'&amount='+c.dep.toFixed(2)+'&description='+encodeURIComponent(ds)+'&lang='+LANG+'&success_url='+encodeURIComponent(HOME+'?paid='+ref)+'&return_url='+encodeURIComponent('https://okuforesthouse.com/'+PAGE+'#xbook');
+ $x('xbankbox').hidden=!bankOn;$x('xbamt').textContent=eu(c.dep);$x('xbref').textContent=ref;
+ $x('xwa').href='https://wa.me/351939057999?text='+encodeURIComponent(m+(bankOn?'\n'+L.msg_bank+' · '+L.msg_ref+': '+ref:''))};
+const ok=()=>{const need=['xs-name','xs-email','xs-phone'].map($x),bad=need.find(i=>!i.value.trim()||!i.checkValidity());$x('xerr').textContent=bad?L.need:'';if(bad)bad.focus();return!bad};
+sea.addEventListener('change',draw);room.addEventListener('change',()=>{fillG();draw()});gs.addEventListener('change',()=>{fillG();draw()});
+$x('xform').addEventListener('input',draw);$x('xform').addEventListener('submit',e=>e.preventDefault());
+$x('xpay').addEventListener('click',e=>{draw();if(!ok()){e.preventDefault();return}try{localStorage.setItem('okuPay',JSON.stringify({id:ref,msg:$x('xpay').dataset.msg}))}catch(_){}});
+$x('xbank').addEventListener('click',()=>{if(!ok())return;bankOn=!bankOn;draw()});
+$x('xwa').addEventListener('click',e=>{draw();if(!ok())e.preventDefault()});
+$x('xbankbox').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText($x(b.dataset.cp).textContent.replace(/\s/g,''));b.textContent=L.copied;setTimeout(()=>b.textContent=L.copy,1500)});
+const soon=S.find(s=>new Date()<new Date(s[3].slice(0,10)));if(soon)sea.value=soon[0];
+fillG();draw();
+/* menu: Stays dropdown */
+document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.ddb');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').focus()})});
+const mark=()=>{const h=location.hash.slice(1);document.querySelectorAll('.ddb').forEach(b=>b.classList.toggle('cur',h==='stays'||h==='long-stays'||h==='availability'));
+ const sb=document.querySelector('.oku-book');if(sb){sb.dataset.t=sb.dataset.t||sb.textContent;const x=h==='she-xcape'||/^x(book|prog|rooms|travel|faq)$/.test(h);sb.href=x?'#xbook':'#availability';sb.textContent=x?L.sticky:sb.dataset.t}};
+addEventListener('hashchange',mark);addEventListener('DOMContentLoaded',mark);mark();
+})();
+</script>
 
 <div class="view" data-view="monchique" hidden>
   <section class="band plain">
@@ -957,26 +1157,29 @@ upd();$g('gcard').addEventListener('click',openL);$g('gcard').addEventListener('
 
 /* views */
 const heads={
+ 'she-xcape':['<h1 class="shx"><b>SHE</b><i>Xcape</i><span>A women’s getaway in Monchique, Algarve</span></h1><p>Five nights of wellness, fun and great food at ōku Forest House, without retreat rules, deprivation or the premium price tag.</p><p class="shxfrom">5 nights from <b>€489</b> per person (Early Bird). Meals, selected drinks and activities included.</p><p><a class="btn shxbtn" href="#xbook">Book your Xcape</a></p>','Joining a retreat or event','ret-sunset-friends'],
  'monchique':['<h1>Monchique &amp; around</h1><p>The green, cooler side of the Algarve: cork oak and chestnut forest, mountain villages and views all the way to the sea.</p>','','hike-ridge'],
  'the-house':['<h1>The house and your host</h1><p>A boutique guest house on a forested hill in the Serra de Monchique, run by Rita with a little help from Oscar and Olivia.</p>','A stay at the house','garden-deck'],
  '':['<h1>ōku Forest House<span>Boutique guest house in Monchique, Algarve</span></h1><p>A forest house in the hills of the Serra de Monchique, with sea and mountain views, a pool and room to slow down. How would you like to stay?</p>','','hero-entry'],
  'stays':['<h1>Short stays in Monchique</h1><p>A boutique-style guest house in the forest: your own cosy room, breakfast on the terrace, a pool under the oaks and sunsets over the sea.</p><p><a class="btn" href="#availability">Book now</a></p>','A stay at the house','hero-stays-3'],
  'long-stays':['<div class="hlwrap"><h1>Longer stays in the Algarve hills</h1><p class="hl">Connect when you want, retreat when you don’t.</p></div><p>For digital nomads and slow travellers who want to settle in for 2 weeks up to 9 weeks, work well and live closer to nature.</p>','A longer stay','work-desk'],
  'gift-cards':['<h1>Gift cards that become memories</h1><p>Give someone a few slow days in the Monchique hills: forest walks, the pool under the oaks and sunsets over the sea.</p>','','hero-gift-couple2'],
- 'retreats':['<h1>Events, retreats &amp; venue hire in the Algarve hills</h1><p>Join a retreat, workshop or sunset gathering, or hire the venue privately for your group.</p>','Venue hire for my group','hero-retreats']
+ 'retreats':['<h1>What’s on, retreats &amp; venue hire in the Algarve hills</h1><p>Join SHE Xcape or another of our getaways, workshops and sunset gatherings, or hire the venue privately for your group.</p>','Venue hire for my group','hero-retreats']
 };
 const meta={
+ 'she-xcape':['SHE Xcape · Women’s retreat in Monchique, Algarve | ōku','A 5-night women-only getaway at ōku Forest House in Monchique, Algarve: yoga, hikes, an ocean day, spa and great food. 2027 dates from €489 (early bird).'],
  'monchique':['Things to do in Monchique, Algarve | ōku Forest House','A local’s guide to Monchique: Fóia and Picota peaks, the Caldas de Monchique springs, walking trails, food, and beaches 30 minutes away.'],
  'the-house':['The house and your host | ōku Forest House','Meet ōku, a boutique guest house in Monchique, Algarve: pool, forest garden, sea views, five rooms, your host Rita and two resident French bulldogs.'],
  '':['ōku Forest House | Guest house in Monchique, Algarve','Boutique guest house in the Serra de Monchique, Algarve: 5 rooms, pool, sea views and breakfast on the terrace. Rated 9.5 on Booking.com. Pet friendly.'],
  'stays':['Short stays in Monchique, Algarve | ōku Forest House','Cosy rooms in a boutique forest guest house near Caldas de Monchique: breakfast on the terrace, a pool, panoramic views and dogs welcome. Check dates.'],
  'long-stays':['Long stays for digital nomads in the Algarve | ōku','Stay 2 to 9 weeks in the Monchique hills, Algarve: your own room, fast Wi-Fi, a co-working room and a shared kitchen. For digital nomads and slow travellers.'],
- 'retreats':['Retreat venue hire in Monchique, Algarve | ōku','Hire a retreat house in the Monchique hills, Algarve, for up to 14 guests: pool, garden decks, a group activity space, fire pit and catering.'],
+ 'retreats':['Retreats, events & venue hire in Monchique, Algarve | ōku','What’s on at ōku, including the SHE Xcape women’s getaway, and retreat venue hire in the Monchique hills, Algarve, for up to 14 guests with pool and catering.'],
  'gift-cards':['Gift cards for a stay in Monchique | ōku Forest House','Give a stay in the Monchique hills: ōku gift cards for any amount or packages for two, emailed as a printable welcome letter and card.']
 };
 const show=()=>{
  let h=location.hash.slice(1);const jump=h==='availability';
  if(h==='contact'||h==='around')return;
+ let xj=null;if(/^x(book|prog|rooms|travel|faq)$/.test(h)){xj=document.getElementById(h);if(!document.querySelector('.view[data-view="she-xcape"]').hidden){xj.scrollIntoView();return}h='she-xcape'}
  if(jump)h='stays';
  if(!(h in heads))h='';
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.view!==h);
@@ -988,10 +1191,10 @@ const show=()=>{
  $('hero').classList.toggle('poster',h==='');
  $('hero').dataset.v=h;
  document.querySelector('.nav').classList.toggle('inner',h!=='');
- $('heroimg').alt=h===''?'ōku, Algarve, Portugal: the sun setting behind cork oaks over the Monchique hills':'';
- document.querySelectorAll('.nav nav a').forEach(a=>{a.dataset.v===h&&h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('heroimg').alt=h==='she-xcape'?'Three women watching the sunset over the Monchique hills from ōku Forest House':h===''?'ōku, Algarve, Portugal: the sun setting behind cork oaks over the Monchique hills':'';
+ document.querySelectorAll('.nav nav a').forEach(a=>{(a.dataset.v===h||h==='she-xcape'&&a.dataset.v==='retreats')&&h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(heads[h][1])$('f-topic').value=heads[h][1];
- if(jump)$('availability').scrollIntoView();else window.scrollTo(0,0);
+ if(jump)$('availability').scrollIntoView();else if(xj)setTimeout(()=>xj.scrollIntoView(),0);else window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',show);show();
 document.querySelector('.lang').addEventListener('click',e=>{const a=e.currentTarget;a.href=a.getAttribute('href').split('#')[0]+location.hash});
