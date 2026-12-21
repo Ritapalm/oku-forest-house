@@ -43,6 +43,8 @@ for lang, sf in SRC.items():
 
 # sitemap with hreflang pairs
 urls = [('', 'pt.html')] + [(name('en', v), name('pt', v)) for v in VIEWS]
+# stand-alone pages (own design, own folder)
+urls += [('she-xcape/', 'she-xcape/pt.html'), ('she-xcape/booking.html', 'she-xcape/pt-booking.html')]
 import datetime
 today = datetime.date.today().isoformat()
 out = ['<?xml version="1.0" encoding="UTF-8"?>',

@@ -79,6 +79,31 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 @media(max-width:640px){.xmsg{font-size:13px}.xtrain{animation-duration:11s}}
 @media (prefers-reduced-motion:reduce){.xsnow{display:none}.xseg .sgn{animation:none!important}.xtrain{animation:none;transform:none;left:8px}.sgw,.lg1,.lg2{animation:none}}
 </style>
+
+<style>
+/* Stays dropdown in the main menu */
+.dd{position:relative;flex:none;display:flex}
+.ddb{all:unset;cursor:pointer;font-size:15px;opacity:.85;padding:8px 0;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:5px;color:inherit}
+.ddb::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.dd.open .ddb::after{transform:translateY(1px) rotate(-135deg)}
+.ddb:hover,.ddb.cur{opacity:1;border-color:var(--sunk)}.ddb:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ddm{display:none;position:absolute;top:100%;left:-14px;z-index:30;min-width:190px;flex-direction:column;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:0 14px 30px rgba(40,25,10,.16)}
+.dd.open .ddm{display:flex}
+.ddm a{padding:10px 0!important;border-bottom:1px solid var(--line)!important}.ddm a:last-child{border-bottom:0!important}
+@media(min-width:761px){.nav nav{overflow:visible!important}.dd:hover .ddm,.dd:focus-within .ddm{display:flex}}
+@media(max-width:760px){.dd{flex-direction:column}.ddb{font-size:17px;padding:13px 2px;border-bottom:1px solid var(--line);justify-content:space-between}.ddm{position:static;box-shadow:none;border:0;border-radius:0;padding:0 0 0 16px;min-width:0;background:transparent}.ddm a{font-size:16px!important;padding:11px 2px!important;border-bottom:1px solid var(--line)!important}.ddm a:last-child{border-bottom:1px solid var(--line)!important}}
+/* What's on (retreats page) */
+.wo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;margin-top:24px;border-radius:22px;overflow:hidden;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:inherit;transition:box-shadow .2s}
+.wo:hover{box-shadow:0 18px 40px rgba(40,25,10,.14)}
+.wo img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:62% 80%;display:block}
+.wo .woc{padding:clamp(20px,3vw,36px)}
+.wo .wot{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b3245f;margin-bottom:8px}
+.wo h3{font:400 clamp(40px,5vw,56px)/1 Fraunces,serif;margin:0 0 12px;color:var(--head)}.wo h3 b{color:#d6337a;font-weight:600}.wo h3 i{font:400 1.05em/1 "WindSong",cursive;margin-left:.08em}
+.wo ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:4px;font-size:15px}.wo li b{color:var(--head)}
+.wo .wof{margin:0 0 16px}
+@media(max-width:760px){.wo{grid-template-columns:minmax(0,1fr)}.wo img{min-height:200px;max-height:260px}}
+.shxbtn{background:#ff3399!important;color:#181017!important}.shxbtn:hover{background:#ff68b3!important}
+</style>
 </head>
 <body>
 
@@ -106,7 +131,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 <header class="nav">
   <a class="logo badge" href="#" aria-label="ōku Forest House, início"><img src="img/logo-cream.png" alt=""><small class="fh"><svg viewBox="0 0 100 10" aria-hidden="true"><text x="50" y="8.1" text-anchor="middle" textLength="92.4" lengthAdjust="spacingAndGlyphs">FOREST HOUSE</text></svg></small></a>
   <nav aria-label="Principal">
-    <a href="pt-stays.html" data-v="stays">Estadias curtas</a><a href="pt-long-stays.html" data-v="long-stays">Estadias longas</a><a href="pt-retreats.html" data-v="retreats">Retiros e aluguer do espaço</a><a href="pt-gift-cards.html" data-v="gift-cards">Gift Cards</a><a href="pt-the-house.html" data-v="the-house">A casa e a anfitriã</a><a href="pt-monchique.html" data-v="monchique">Monchique</a>
+    <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true">Estadias</button><div class="ddm"><a href="pt-stays.html" data-v="stays">Estadias curtas</a><a href="pt-long-stays.html" data-v="long-stays">Estadias longas</a></div></div><a href="pt-retreats.html" data-v="retreats">Agenda, retiros e aluguer do espaço</a><a href="pt-gift-cards.html" data-v="gift-cards">Gift Cards</a><a href="pt-the-house.html" data-v="the-house">A casa e a anfitriã</a><a href="pt-monchique.html" data-v="monchique">Monchique</a>
   </nav>
   <a class="navrate" href="#availability" aria-label="Avaliação 9,5 Excecional no Booking.com e 5 no Google &amp; Airbnb"><b class="yel">9,5</b><span>Booking.com<br>5 <i class="stars" aria-hidden="true">★★★★★</i> Google &amp; Airbnb</span></a>
   <a class="lang" href="gift-cards.html" hreflang="en" lang="en" aria-label="View the site in English">EN</a>
@@ -611,6 +636,16 @@ form.gform{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px}.
 @media(max-width:760px){.society{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="view" data-view="retreats" hidden>
+  <section class="band plain" id="whatson">
+    <div class="wrap">
+      <h2>Agenda</h2>
+      <p style="margin-top:12px">Junte-se a uma das nossas próprias escapadinhas na ōku. As novas datas aparecem aqui primeiro.</p>
+      <a class="wo" href="she-xcape/pt.html">
+        <img src="img/ret-sunset-friends.jpg" alt="Três mulheres a ver o pôr do sol sobre a serra de Monchique a partir da ōku Forest House" loading="lazy">
+        <div class="woc"><span class="wot">Só para mulheres · 5 noites</span><h3><b>SHE</b><i>Xcape</i></h3><p>Uns dias de bem-estar, aventura e boa comida na serra de Monchique: yoga suave, uma caminhada na montanha, um dia na costa, uma tarde de spa e um workshop de cozinha. Venha sozinha ou com amigas.</p><ul><li><b>HOTWinter Xcape</b> · 17–22 de janeiro de 2027</li><li><b>Xcape de Primavera</b> · 9–14 de maio de 2027</li><li><b>Xcape de Verão</b> · 22–27 de junho de 2027</li><li><b>Xcape de Outono</b> · 2–7 de outubro de 2027</li></ul><p class="wof">Desde <b>€489</b> por pessoa, refeições e atividades incluídas</p><span class="btn shxbtn">Descobrir o SHE Xcape</span></div>
+      </a>
+    </div>
+  </section>
   <section class="band plain">
     <div class="wrap">
       <h2>Retiros e workshops na serra algarvia</h2>
@@ -963,7 +998,7 @@ const heads={
  'stays':['<h1>Estadias em Monchique</h1><p>Guest house estilo boutique na floresta: o seu quarto acolhedor, pequeno-almoço no terraço com vista panorâmica, uma piscina debaixo dos sobreiros e um pôr do sol magnífico.</p><p><a class="btn" href="#availability">Reservar já</a></p>','Uma estadia na casa','hero-stays-3'],
  'long-stays':['<div class="hlwrap"><h1>Estadias longas na serra algarvia</h1><p class="hl">Conviva quando quiser, recolha-se quando precisar.</p></div><p>Para nómadas digitais e viajantes sem pressa que querem ficar de 2 a 9 semanas, trabalhar bem e viver mais perto da natureza.</p>','Uma estadia longa','work-desk'],
  'gift-cards':['<h1>Vales-presente que se tornam memórias</h1><p>Ofereça a alguém uns dias tranquilos na serra de Monchique: passeios na floresta, a piscina debaixo dos sobreiros e pores do sol sobre o mar.</p>','','hero-gift-couple2'],
- 'retreats':['<h1>Eventos, retiros e aluguer do espaço na serra algarvia</h1><p>Participe num retiro, workshop ou encontro ao pôr do sol, ou alugue o espaço em privado para o seu grupo.</p>','Aluguer do espaço para o meu grupo','hero-retreats']
+ 'retreats':['<h1>Agenda, retiros e aluguer do espaço na serra algarvia</h1><p>Participe no SHE Xcape ou noutra das nossas escapadinhas, workshops e encontros ao pôr do sol, ou alugue o espaço em privado para o seu grupo.</p>','Aluguer do espaço para o meu grupo','hero-retreats']
 };
 const meta={
  'monchique':['O que fazer em Monchique, Algarve | ōku Forest House','Um guia local de Monchique: a Fóia e a Picota, as termas das Caldas de Monchique, trilhos, gastronomia e praias a 30 minutos.'],
@@ -971,7 +1006,7 @@ const meta={
  '':['ōku Forest House | Casa de hóspedes em Monchique, Algarve','Guest house boutique na Serra de Monchique, Algarve: 5 quartos, piscina, vista mar e pequeno-almoço no terraço. Avaliação 9,5 no Booking.com. Aceita animais.'],
  'stays':['Alojamento em Monchique, Algarve | ōku Forest House','Quartos acolhedores numa guest house boutique perto das Caldas de Monchique: pequeno-almoço no terraço, piscina, vista panorâmica e cães bem-vindos.'],
  'long-stays':['Estadias longas para nómadas digitais no Algarve | ōku','Fique de 2 a 9 semanas na serra de Monchique, Algarve: quarto próprio, Wi-Fi rápido, sala de co-working e cozinha partilhada. Para nómadas digitais.'],
- 'retreats':['Espaço para retiros em Monchique, Algarve | ōku','Alugue uma casa de retiros na serra de Monchique, Algarve, para até 14 hóspedes: piscina, decks no jardim, espaço para atividades, fogueira e catering.'],
+ 'retreats':['Retiros, eventos e aluguer do espaço em Monchique, Algarve | ōku','A agenda da ōku, com o SHE Xcape, escapadinha só para mulheres, e aluguer de casa para retiros na serra de Monchique, Algarve, até 14 hóspedes, com piscina.'],
  'gift-cards':['Vales-presente para Monchique | ōku Forest House','Ofereça uma estadia na serra de Monchique: vales-presente de valor ou pacotes para dois, enviados por email com carta de boas-vindas para imprimir.']
 };
 const show=()=>{
@@ -1115,5 +1150,10 @@ var p=document.getElementById('okuGiftPop');setTimeout(function(){p.hidden=false
 function close(){p.hidden=true;try{sessionStorage.setItem('okuGiftPop2','1')}catch(e){}}
 p.querySelector('.gp-x').addEventListener('click',close);p.querySelector('.gp-cta').addEventListener('click',close);})();
 </script>
+<script>(()=>{/* menu: Stays dropdown */
+document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.ddb');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').focus()})});
+const mark=()=>{const h=location.hash.slice(1);document.querySelectorAll('.ddb').forEach(b=>b.classList.toggle('cur',h==='stays'||h==='long-stays'||h==='availability'))};addEventListener('hashchange',mark);mark();})();</script>
 </body>
 </html>
