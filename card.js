@@ -1,7 +1,7 @@
 /* Card payments with Stripe. Paste the Stripe payment link between the quotes to switch card payment on
    everywhere (stays, gift cards, SHE Xcape). Leave it empty and the card buttons stay hidden.
    The link is public, not a secret. Never put a Stripe secret key (sk_... or rk_...) in this repository. */
-window.OKU_CARD_LINK = '';
+window.OKU_CARD_LINK = 'https://buy.stripe.com/8x200i9cbdxb6F97KK3ks00';
 
 /* Page address for paying `amount` euros by card, or '' when card payment is off or the amount is outside the link's limits.
    Stripe shows the reference with the payment, including the amount asked for, so a changed amount is easy to spot. */
@@ -12,7 +12,7 @@ window.okuCard = (ref, amount, lang, details) => {
   const safe = [ref, 'EUR' + (cents / 100).toFixed(2).replace('.', '-')].concat(details || []).join('_').replace(/[^A-Za-z0-9_-]+/g, '-');
   u.searchParams.set('prefilled_amount', cents);
   u.searchParams.set('client_reference_id', safe.slice(0, 200));
-  u.searchParams.set('locale', lang);
+  u.searchParams.set('locale', lang === 'pt' ? 'pt-PT' : lang); // plain 'pt' shows Brazilian Portuguese
   u.searchParams.set('utm_content', ref); // Stripe adds utm codes to the return address
   u.searchParams.set('utm_term', lang);
   return u.href;
