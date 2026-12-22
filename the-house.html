@@ -1064,7 +1064,13 @@ let v=null;try{v=localStorage.getItem(K)}catch(e){}
 if(v==='granted')ga();else if(v!=='denied')b.hidden=false;
 const set=val=>{try{localStorage.setItem(K,val)}catch(e){};b.hidden=true;if(val==='granted')ga();else if(on){document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))document.cookie=n+'=;Max-Age=0;path=/;domain=.'+location.hostname.replace(/^www\./,'')});location.reload()}};
 document.getElementById('ckacc').onclick=()=>set('granted');document.getElementById('ckdec').onclick=()=>set('denied');
-document.querySelectorAll('.ckset').forEach(a=>a.onclick=()=>{b.hidden=false});})();
+document.querySelectorAll('.ckset').forEach(a=>a.onclick=()=>{b.hidden=false});
+/* Count taps on WhatsApp and payment buttons, only after Accept. Never send the link itself: it can hold a guest's name and message. */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!on||e.defaultPrevented)return;
+const pay=a.hostname==='gateway.ifthenpay.com';if(!pay&&a.hostname!=='wa.me')return;
+const she=/\/she-xcape\//.test(location.pathname),h=document.getElementById('hero'),p={button:a.id||(a.closest('.oku-sticky')?'sticky_bar':a.matches('.wa')?'floating':a.closest('footer')?'footer':'page'),section:she?'she-xcape':h&&h.dataset.v||'home'};
+if(pay){p.value=parseFloat(new URL(a.href).searchParams.get('amount'))||0;p.currency='EUR'}
+gtag('event',pay?'pay_click':'whatsapp_click',p)});})();
 </script>
 
 <style>
