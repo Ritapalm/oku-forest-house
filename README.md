@@ -32,3 +32,10 @@ Edit `direct-bookings.json` on GitHub and add a line:
 
 The sync runs straight away. Booking.com and Airbnb re-read the feeds on their own schedule
 (usually every few hours), so for a same-day booking also block the dates there by hand.
+
+## Card payments (Stripe)
+
+`card.js` holds one public Stripe payment link ("Customers choose what to pay", EUR, redirect after payment to
+`https://okuforesthouse.com/?paid=card`). The site adds the exact total and booking reference to it.
+Empty link = card buttons hidden everywhere. Guests can edit the amount on Stripe's page, so compare the amount paid
+with the `EUR...` part of the payment's client reference before confirming. Never commit a Stripe secret key.
