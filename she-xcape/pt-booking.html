@@ -25,7 +25,7 @@ button{background:#ff3399;font-weight:bold;color:#211514;border:0;border-radius:
 label[hidden]{display:none}
 .pay,.alt{display:block;width:100%;text-align:center;border-radius:40px;padding:16px;font:bold 16px Karla,sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
 .pay{background:#ff3399;color:#211514}.pay:hover{background:#ff68b3}
-.alt{background:transparent;color:#374935;border:1.5px solid #374935}#card[hidden]{display:none}.alt:hover{background:#eef1e6}
+.alt{background:transparent;color:#374935;border:1.5px solid #374935}#card[hidden],#pay[hidden]{display:none}.alt:hover{background:#eef1e6}
 #bank{background:#eef1e6;border-radius:14px;padding:16px 18px;margin-top:12px}#bank dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}#bank dt{color:#5d5547}#bank dd{margin:0;font-weight:bold;overflow-wrap:anywhere}
 .cp{all:unset;cursor:pointer;font-size:12.5px;font-weight:bold;padding:2px 9px;border:1px solid #afa593;border-radius:20px;margin-left:6px}
 .fine{color:#5d5547}
@@ -66,7 +66,7 @@ label[hidden]{display:none}
 <div id="bank" hidden><h2 style="font-size:21px;margin:0 0 10px">Transferência bancária (SEPA)</h2><dl><dt>Titular</dt><dd>PoppyPeppy Unip Lda</dd><dt>BIC</dt><dd>TOTAPTPL</dd><dt>IBAN</dt><dd><span id="iban">PT50 0018 0003 6339 4944 0207 2</span> <button type="button" class="cp" data-cp="iban">Copiar</button></dd><dt>Montante</dt><dd id="bamt"></dd><dt>Referência</dt><dd><span id="bref"></span> <button type="button" class="cp" data-cp="bref">Copiar</button></dd></dl><p>Use a referência para a Rita identificar o pagamento e depois envie o pedido de reserva por WhatsApp abaixo.</p></div>
 <a id="wa" class="alt" href="https://wa.me/351939057999" target="_blank" rel="noopener noreferrer">Ou enviar um pedido de reserva por WhatsApp</a>
 <p id="err" role="alert" style="color:#b20a60;font-weight:bold;margin:12px 0 0"></p>
-<p class="fine"><span data-mb>Pagamento seguro com MB WAY ou Multibanco na ifthenpay.</span><span data-card hidden>Pagamento seguro com cartão na Stripe, ou com MB WAY ou Multibanco na ifthenpay.</span> Enviamos-lhe os dados por email e confirmamos cada reserva pessoalmente.</p>
+<p class="fine"><span data-mb>Pagamento seguro com MB WAY ou Multibanco na ifthenpay.</span><span data-card hidden>Pagamento seguro com cartão na Stripe, ou com MB WAY ou Multibanco na ifthenpay.</span><span data-all hidden>Pagamento seguro na Stripe com cartão, MB WAY ou Multibanco.</span> Enviamos-lhe os dados por email e confirmamos cada reserva pessoalmente.</p>
 </form></main>
 <script>
 const deadlines={winter:'2027-01-03',spring:'2027-04-01',summer:'2027-04-25',fall:'2027-08-01'}
@@ -130,8 +130,8 @@ function links(){
  const unit=(r.match(/: €([\d,]+)/)||[])[1]
  const ds=['SHE Xcape '+f.season.value,f.room.value,count+'p',(r.indexOf(T.eb)>-1?'EB ':'')+'pp '+(unit||'?'),'deposit'].join(' | ')
  const on=!!window.OKU_CARD_LINK,card=document.querySelector('#card'),cu=okuCard(ref,dep,'pt',['SHE',f.season.value,f.room.value,count+'p'])
- card.hidden=!on;card.href=cu||'#';card.textContent='Pagar o sinal com cartão'+(count?' · €'+dep.toLocaleString('en-GB'):'')
- if(on){pay.className='alt';pay.textContent='Pagar o sinal com MB WAY ou Multibanco'}
+ card.hidden=!on;card.href=cu||'#';card.textContent=(OKU_STRIPE_ALL?T.pay:'Pagar o sinal com cartão')+(count?' · €'+dep.toLocaleString('en-GB'):'')
+ if(on){pay.hidden=OKU_STRIPE_ALL;pay.className='alt';pay.textContent='Pagar o sinal com MB WAY ou Multibanco'}
  pay.href='https://gateway.ifthenpay.com/?token=RXAY-479695&accounts=12351|529;MBWAY|JGM-744885&id='+ref+'&amount='+dep.toFixed(2)+'&description='+encodeURIComponent(ds)+'&lang=PT&success_url='+encodeURIComponent('https://okuforesthouse.com/pt.html?paid='+ref)+'&return_url='+encodeURIComponent(location.href.split('#')[0])
  document.querySelector('#bank').hidden=!bankOn
  document.querySelector('#bamt').textContent='€'+dep.toLocaleString('en-GB')
@@ -147,7 +147,7 @@ function ok(){
 form.oninput=()=>{rates();f.phone.setCustomValidity('');links()}
 form.onchange=()=>{rates();links()}
 form.onsubmit=e=>e.preventDefault()
-if(window.OKU_CARD_LINK)document.querySelectorAll('[data-mb],[data-card]').forEach(x=>x.hidden=x.hasAttribute('data-mb'))
+okuPayText()
 document.querySelector('#card').onclick=document.querySelector('#pay').onclick=e=>{links();if(!ok()){e.preventDefault();return}okuPayStart({ref,lang:'pt',guests:Number(f.guests.value),name:f.guest.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),lines:[['Datas',f.season.selectedOptions[0].textContent],['Quarto',f.room.selectedOptions[0].textContent],...rates().split('\n').map(x=>{const i=x.indexOf(': ');return [x.slice(0,i),x.slice(i+2)]}),...[2,3,4].filter(i=>!f['guest'+i].disabled).map(i=>[T.guest+' '+i,f['guest'+i].value.trim()]),['Comentários',f.comments.value.trim()]]})}
 document.querySelector('#bankb').onclick=()=>{if(!ok())return;bankOn=!bankOn;links();if(bankOn)document.querySelector('#bank').scrollIntoView({block:'nearest'})}
 document.querySelector('#wa').onclick=e=>{links();if(!ok())e.preventDefault()}

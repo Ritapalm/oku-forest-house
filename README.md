@@ -39,6 +39,8 @@ The sync runs straight away. Booking.com and Airbnb re-read the feeds on their o
 `https://okuforesthouse.com/?paid=card`). The site adds the exact total and booking reference to it.
 Empty link = card buttons hidden everywhere. Guests can edit the amount on Stripe's page, so compare the amount paid
 with the `EUR...` part of the payment's client reference before confirming. Never commit a Stripe secret key.
+`OKU_STRIPE_ALL = true` means one pay button, with MB WAY and Multibanco on Stripe too (both must be on in Stripe's payment methods).
+`false` brings back the second button for MB WAY and Multibanco through ifthenpay.
 
 ## Emails after payment
 

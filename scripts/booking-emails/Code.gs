@@ -8,13 +8,13 @@
  *    Paid a different amount: only Rita gets an email, and nothing goes to the guest.
  *
  * Nothing is ever emailed to a guest before the payment is found, so the public address can't be used to send spam.
- * Keys live in Project Settings > Script properties, never in this file: STRIPE_KEY (restricted, read-only) and IFTHENPAY_KEY.
+ * Keys live in Project Settings > Script properties, never in this file: STRIPE_KEY (restricted, read-only). IFTHENPAY_KEY is only for payments through ifthenpay.
  */
 const PAYMENT_LINK = 'plink_1UpcmEBaCfqGMnGaC8kmmWwW';
 const SITE = 'https://okuforesthouse.com/';
 const CARD_IMG = 'https://raw.githubusercontent.com/Ritapalm/oku-forest-house/82cc2a95821630c9422d3c0edf72d4dd9edfab43/img/email/'; // photo half of the gift card, by colour and language
 const COLS = ['ref', 'created', 'status', 'kind', 'name', 'email', 'phone', 'expected', 'paid', 'method', 'paid at', 'order', 'token'];
-const DAYS = 8; // how long to keep looking for a payment (Multibanco can be paid days later)
+const DAYS = 12; // how long to keep looking for a payment: a Multibanco reference lasts 7 days and the bank can take 4 more
 const PACKS = {
   weekend: { price: 215, en: '2-night weekend', pt: 'Fim de semana, 2 noites' },
   weekdays: { price: 250, en: '3-night weekdays', pt: 'Dias da semana, 3 noites' },
@@ -124,7 +124,7 @@ function everyFiveMinutes() {
 /** Once an hour: tells Rita about a website payment whose booking details never arrived here. */
 function paidWithoutDetails_() {
   const start = Number(PropertiesService.getScriptProperties().getProperty('START')) || Date.now();
-  const from = Math.max(start, Date.now() - 2 * 864e5), paid = {}, known = {};
+  const from = Math.max(start, Date.now() - DAYS * 864e5), paid = {}, known = {};
   [stripe_, ifthenpay_].forEach(f => { try { f(from, paid); } catch (err) { console.error(err); } });
   rows_().forEach(r => { known[r.ref] = 1; });
   Object.keys(paid).filter(ref => /^(OKU|GIFT|SHX)[A-Z0-9]{4,8}$/.test(ref) && !known[ref]).forEach(ref => {
@@ -157,7 +157,7 @@ function stripe_(from, paid) {
     const j = getJson_(encodeURI(url), { headers: { Authorization: 'Bearer ' + key } });
     j.data.forEach(s => {
       const ref = String(s.client_reference_id || '').split('_')[0];
-      if (ref && s.payment_status === 'paid' && s.currency === 'eur') paid[ref] = { amount: s.amount_total / 100, method: 'Card (Stripe)', at: new Date(s.created * 1000).toISOString() };
+      if (ref && s.payment_status === 'paid' && s.currency === 'eur') paid[ref] = { amount: s.amount_total / 100, method: 'Stripe', at: new Date(s.created * 1000).toISOString() };
     });
     if (!j.has_more) return;
     after = '&starting_after=' + j.data[j.data.length - 1].id;
@@ -316,7 +316,7 @@ function sendSamplesToMe() {
 }
 
 function samples_(me) {
-  const b = { token: 't', name: 'Ana Silva', email: me, phone: '+351 900 000 000' }, mk = (d, amount) => { const o = clean_(Object.assign({}, b, d)); return [o, { amount: amount, method: 'Card (Stripe)', at: '' }, Math.abs(amount - o.expected) < 0.005]; };
+  const b = { token: 't', name: 'Ana Silva', email: me, phone: '+351 900 000 000' }, mk = (d, amount) => { const o = clean_(Object.assign({}, b, d)); return [o, { amount: amount, method: 'Stripe', at: '' }, Math.abs(amount - o.expected) < 0.005]; };
   return [
     mk({ ref: 'GIFTSAMPLE', lang: 'en', gift: { value: 100, to: 'Maria', from: 'Ana', msg: 'Happy birthday! Enjoy a few slow days in the forest.', extras: [['breakfast', 2]] } }, 140),
     mk({ ref: 'GIFTAMOSTR', lang: 'pt', gift: { pack: 'weekend', to: 'Maria', from: 'Ana', msg: 'Parabéns! Aproveita uns dias de descanso na floresta.', extras: [['welcome', 1]] } }, 235),

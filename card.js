@@ -3,6 +3,15 @@
    The link is public, not a secret. Never put a Stripe secret key (sk_... or rk_...) in this repository. */
 window.OKU_CARD_LINK = 'https://buy.stripe.com/8x200i9cbdxb6F97KK3ks00';
 
+/* true: MB WAY and Multibanco are switched on in Stripe too, so there is one pay button and no ifthenpay.
+   false: Stripe takes cards, and a second button takes MB WAY and Multibanco through ifthenpay. */
+window.OKU_STRIPE_ALL = true;
+/* Shows the wording that matches: data-mb (no Stripe), data-card (Stripe for cards only), data-all (everything on Stripe). */
+window.okuPayText = () => {
+  const on = !window.OKU_CARD_LINK ? 'data-mb' : window.OKU_STRIPE_ALL ? 'data-all' : 'data-card';
+  document.querySelectorAll('[data-mb],[data-card],[data-all]').forEach(x => { x.hidden = !x.hasAttribute(on); });
+};
+
 /* Page address for paying `amount` euros by card, or '' when card payment is off or the amount is outside the link's limits.
    Stripe shows the reference with the payment, including the amount asked for, so a changed amount is easy to spot. */
 window.okuCard = (ref, amount, lang, details) => {
