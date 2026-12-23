@@ -74,3 +74,4 @@ footer .logo{margin:0!important}footer .logo img{height:40px!important}
 #ckb[hidden]{display:none}#ckb p{margin:0;flex:1 1 260px}
 #ckb button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid var(--olive)}#ckacc{background:var(--olive);color:#fff}#ckdec{background:transparent;color:var(--ink)}
 .pic{position:relative;display:block}.pic small{position:absolute;right:12px;bottom:12px;padding:4px 11px;border-radius:999px;background:rgba(30,20,12,.62);color:#fff;font-size:13px;line-height:1.4}
+blockquote{margin:26px 0;padding:18px 22px;border-left:3px solid var(--sunk,#8a5a2b);background:var(--sand);border-radius:0 14px 14px 0}blockquote p{margin:0;font:500 20px/1.5 Fraunces,Georgia,serif;color:var(--head)}blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--mute)}
