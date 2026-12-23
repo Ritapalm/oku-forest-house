@@ -12,6 +12,7 @@
  */
 const PAYMENT_LINK = 'plink_1UpcmEBaCfqGMnGaC8kmmWwW';
 const SITE = 'https://okuforesthouse.com/';
+const CARD_IMG = 'https://raw.githubusercontent.com/Ritapalm/oku-forest-house/COMMIT/img/email/'; // photo half of the gift card, by colour and language
 const COLS = ['ref', 'created', 'status', 'kind', 'name', 'email', 'phone', 'expected', 'paid', 'method', 'paid at', 'order', 'token'];
 const DAYS = 8; // how long to keep looking for a payment (Multibanco can be paid days later)
 const PACKS = {
@@ -249,10 +250,12 @@ function letter_(o) {
   const show = g.pack ? PACKS[g.pack][o.lang] : eur_(g.value, o.lang), sub = g.pack ? L('for 2 people', 'para 2 pessoas') : L('off your total stay', 'a descontar no total da estadia');
   const extras = g.extras.map(([k, q]) => EXTRAS[k][o.lang] + (EXTRAS[k].q[q] ? ', ' + EXTRAS[k].q[q][i] : ''));
   const bg = !g.pack ? '#90a78a' : { weekend: '#c98f6b', weekdays: '#e9b949', week: '#6b7550' }[g.pack], ink = g.pack === 'weekdays' ? '#4a3320' : '#fffaf0';
-  const card = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + bg + ';border-radius:20px;margin:20px 0"><tr><td style="padding:26px 28px;color:' + ink + '">' +
+  const color = !g.pack ? 'sage' : { weekend: 'clay', weekdays: 'sun', week: 'olive' }[g.pack], gift = L('A gift for you', 'Uma prenda para si');
+  const card = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + bg + ';border-radius:20px;overflow:hidden;margin:20px 0"><tr><td valign="middle" style="padding:26px 0 0 26px;color:' + ink + '">' +
     '<img src="' + SITE + 'img/logo-cream.png" width="64" alt="ōku" style="display:block;border:0;color:#fffaf0"><div style="font:italic 18px Georgia,serif;padding-top:26px">' + L('Monchique hills', 'Serra de Monchique') + '</div>' +
-    '<div style="font:600 ' + (g.pack ? 30 : 46) + 'px/1.15 Fraunces,Georgia,serif;padding-top:6px">' + esc_(show) + '</div><div style="font-size:16px;padding-top:4px">' + sub + '</div>' +
-    '<div style="font-size:14px;padding-top:26px">' + L('A gift for you', 'Uma prenda para si') + ' &nbsp;·&nbsp; www.okuforesthouse.com</div></td></tr></table>';
+    '<div style="font:600 ' + (g.pack ? 27 : 46) + 'px/1.15 Fraunces,Georgia,serif;padding-top:6px">' + esc_(show) + '</div><div style="font-size:16px;padding-top:4px">' + sub + '</div></td>' +
+    '<td width="55%" valign="top" align="right" style="padding:0;width:55%"><img src="' + CARD_IMG + 'gift-card-' + color + '-' + o.lang + '.jpg" width="298" alt="' + gift + '" style="display:block;border:0;width:100%;max-width:298px;height:auto;border-radius:0 20px 0 0;color:' + ink + '"></td></tr>' +
+    '<tr><td colspan="2" align="right" style="padding:6px 20px 14px;font-size:14px;color:' + ink + '">www.okuforesthouse.com</td></tr></table>';
   const wa = 'https://wa.me/351939057999', h = t => '<h2 style="' + SERIF + 'font-size:19px;margin:22px 0 8px">' + t + '</h2>';
   const msg = g.to || g.from || g.msg ? '<div style="margin:0 0 20px;padding:16px 20px;border-left:3px solid #d2b07a;background:#efe6d4;border-radius:0 12px 12px 0">' + (g.to ? '<b>' + L('For ', 'Para ') + esc_(g.to) + '</b><br>' : '') + (g.msg ? esc_(g.msg).replace(/\n/g, '<br>') + '<br>' : '') + (g.from ? '<i>' + L('From ', '') + esc_(g.from) + '</i>' : '') + '</div>' : '';
   const steps = L(
