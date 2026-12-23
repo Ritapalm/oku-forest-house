@@ -12,7 +12,7 @@
  */
 const PAYMENT_LINK = 'plink_1UpcmEBaCfqGMnGaC8kmmWwW';
 const SITE = 'https://okuforesthouse.com/';
-const CARD_IMG = 'https://raw.githubusercontent.com/Ritapalm/oku-forest-house/COMMIT/img/email/'; // photo half of the gift card, by colour and language
+const CARD_IMG = 'https://raw.githubusercontent.com/Ritapalm/oku-forest-house/82cc2a95821630c9422d3c0edf72d4dd9edfab43/img/email/'; // photo half of the gift card, by colour and language
 const COLS = ['ref', 'created', 'status', 'kind', 'name', 'email', 'phone', 'expected', 'paid', 'method', 'paid at', 'order', 'token'];
 const DAYS = 8; // how long to keep looking for a payment (Multibanco can be paid days later)
 const PACKS = {
