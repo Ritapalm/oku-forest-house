@@ -32,3 +32,19 @@ Edit `direct-bookings.json` on GitHub and add a line:
 
 The sync runs straight away. Booking.com and Airbnb re-read the feeds on their own schedule
 (usually every few hours), so for a same-day booking also block the dates there by hand.
+
+## Card payments (Stripe)
+
+`card.js` holds one public Stripe payment link ("Customers choose what to pay", EUR, redirect after payment to
+`https://okuforesthouse.com/?paid=card`). The site adds the exact total and booking reference to it.
+Empty link = card buttons hidden everywhere. Guests can edit the amount on Stripe's page, so compare the amount paid
+with the `EUR...` part of the payment's client reference before confirming. Never commit a Stripe secret key.
+`OKU_STRIPE_ALL = true` means one pay button, with MB WAY and Multibanco on Stripe too (both must be on in Stripe's payment methods).
+`false` brings back the second button for MB WAY and Multibanco through ifthenpay.
+
+## Emails after payment
+
+`scripts/booking-emails/` is a copy of the Google Apps Script that runs in Rita's Google account, attached to a Google Sheet.
+The site sends it the booking details when a pay button is pressed (`OKU_MAIL_URL` in `card.js`). Every 5 minutes, and when the
+guest returns to the site, it checks Stripe and ifthenpay, then emails the guest (gift letter for gift cards) and Rita.
+If the amount paid is different, only Rita is told. Keys are Script properties in Google (`STRIPE_KEY` read-only, `IFTHENPAY_KEY`), never here.

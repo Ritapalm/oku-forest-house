@@ -18,6 +18,11 @@
  ],
  "family-ensuite/booking": [
   [
+   "2026-12-25",
+   "2026-12-27",
+   "CLOSED - Not available"
+  ],
+  [
    "2026-12-31",
    "2027-01-02",
    "CLOSED - Not available"
@@ -64,7 +69,7 @@
   ],
   [
    "2027-09-22",
-   "2028-06-22",
+   "2028-06-23",
    "CLOSED - Not available"
   ]
  ],
@@ -80,27 +85,22 @@
    "CLOSED - Not available"
   ],
   [
-   "2027-03-22",
-   "2027-03-23",
-   "CLOSED - Not available"
-  ],
-  [
-   "2027-05-01",
-   "2027-06-02",
-   "CLOSED - Not available"
-  ],
-  [
-   "2027-09-20",
    "2028-06-18",
+   "2028-06-20",
    "CLOSED - Not available"
   ],
   [
-   "2028-06-20",
    "2028-06-21",
+   "2028-06-23",
    "CLOSED - Not available"
   ]
  ],
  "patio/booking": [
+  [
+   "2026-12-25",
+   "2026-12-27",
+   "CLOSED - Not available"
+  ],
   [
    "2026-12-31",
    "2027-01-02",
@@ -173,7 +173,7 @@
   ],
   [
    "2027-09-22",
-   "2028-06-22",
+   "2028-06-23",
    "CLOSED - Not available"
   ]
  ],
@@ -185,6 +185,11 @@
   ]
  ],
  "small-double/booking": [
+  [
+   "2026-12-25",
+   "2026-12-27",
+   "CLOSED - Not available"
+  ],
   [
    "2026-12-31",
    "2027-01-02",
@@ -217,7 +222,7 @@
   ],
   [
    "2027-09-20",
-   "2028-06-22",
+   "2028-06-23",
    "CLOSED - Not available"
   ]
  ],
@@ -255,23 +260,13 @@
    "CLOSED - Not available"
   ],
   [
-   "2027-03-22",
-   "2027-03-23",
-   "CLOSED - Not available"
-  ],
-  [
-   "2027-05-01",
-   "2027-06-02",
-   "CLOSED - Not available"
-  ],
-  [
-   "2027-09-20",
    "2028-06-18",
+   "2028-06-20",
    "CLOSED - Not available"
   ],
   [
-   "2028-06-20",
    "2028-06-21",
+   "2028-06-23",
    "CLOSED - Not available"
   ]
  ]
