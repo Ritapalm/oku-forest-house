@@ -20,14 +20,14 @@ T = {
    desc='Stories and local tips from ōku Forest House, a guest house in the Monchique hills: walks, seasons, food and life in the quiet side of the Algarve.',
    intro='Stories and local tips from ōku, our guest house in the Monchique hills: the seasons, the walks, the food, and what happens when you open your home to guests.',
    read='Read the story', cta='Stay with us in the hills',
-   ctap='ōku is a small guest house between Caldas de Monchique and Monchique town, with a fireplace, sea views and trails from the door.',
+   ctap='ōku Forest House is a small boutique guest house with a fireplace, sea views, and trails from the door.',
    book='Check dates', stays='stays.html#availability', other='See SHE Xcape, our women-only getaway', otherl='she-xcape/', homel='Home'),
  'pt': dict(src='pt.html', home='pt.html', host='pt-the-house.html', by=' · por {}, anfitriã da ōku', more='Mais páginas do diário', front='pt.html', html='pt-PT', locale='pt_PT', name='Diários de uma Casa de Hóspedes',
    seo='Diários de uma Casa de Hóspedes | ōku, Monchique',
    desc='Histórias e dicas locais da ōku Forest House, uma casa de hóspedes na serra de Monchique: caminhadas, estações, comida e o lado calmo do Algarve.',
    intro='Histórias e dicas locais da ōku, a nossa casa de hóspedes na serra de Monchique: as estações, as caminhadas, a comida e o que acontece quando se abre a casa a quem chega.',
    read='Ler a história', cta='Fique connosco na serra',
-   ctap='A ōku é uma pequena casa de hóspedes entre as Caldas de Monchique e a vila, com lareira, vista para o mar e trilhos à porta.',
+   ctap='A ōku Forest House é uma pequena casa de hóspedes boutique com lareira, vista para o mar e trilhos à porta.',
    book='Ver datas', stays='pt-stays.html#availability', other='Conheça a SHE Xcape, a escapadinha só para mulheres', otherl='she-xcape/pt.html', homel='Início'),
 }
 MONTHS = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split()
