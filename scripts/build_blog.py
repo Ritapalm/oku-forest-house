@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the blog, "Diaries of a Guest House", into blog/.
+"""Build the blog, "Diary of a Guest House", into blog/.
 
 Each article is a pair of files in scripts/blog/: <name>.en.html and <name>.pt.html
 (a few "key: value" lines, then ---, then the text as HTML). To add one, write both
 files, put a photo at least 1600 px wide in img/ for "image" (cropped to 16:9),
-optionally set "author" and "order" (higher comes first on the same day), then run:
+optionally set "label" (a small caption on the photo), "author" and "order" (higher comes first on the same day), then run:
   python3 scripts/build_pages.py     (also runs this script and rebuilds the sitemap)
 Header, footer and cookie banner are copied from index.html / pt.html.
 """
@@ -15,15 +15,15 @@ BASE = 'https://okuforesthouse.com/'
 POSTS = ROOT / 'scripts' / 'blog'
 OUT = ROOT / 'blog'
 T = {
- 'en': dict(src='index.html', home='', host='the-house.html', by=' · by {}, your host at ōku', more='More from the diaries', front='', html='en', locale='en_GB', name='Diaries of a Guest House',
-   seo='Diaries of a Guest House | ōku, Monchique, Algarve',
+ 'en': dict(src='index.html', home='', host='the-house.html', by=' · by {}, your host at ōku', more='More from the diary', front='', html='en', locale='en_GB', name='Diary of a Guest House',
+   seo='Diary of a Guest House | ōku, Monchique, Algarve',
    desc='Stories and local tips from ōku Forest House, a guest house in the Monchique hills: walks, seasons, food and life in the quiet side of the Algarve.',
    intro='Stories and local tips from ōku, our guest house in the Monchique hills: the seasons, the walks, the food, and what happens when you open your home to guests.',
    read='Read the story', cta='Stay with us in the hills',
    ctap='ōku Forest House is a small boutique guest house with a fireplace, sea views, and trails from the door.',
    book='Check dates', stays='stays.html#availability', other='See SHE Xcape, our women-only getaway', otherl='she-xcape/', homel='Home'),
- 'pt': dict(src='pt.html', home='pt.html', host='pt-the-house.html', by=' · por {}, anfitriã da ōku', more='Mais páginas do diário', front='pt.html', html='pt-PT', locale='pt_PT', name='Diários de uma Casa de Hóspedes',
-   seo='Diários de uma Casa de Hóspedes | ōku, Monchique',
+ 'pt': dict(src='pt.html', home='pt.html', host='pt-the-house.html', by=' · por {}, anfitriã da ōku', more='Mais páginas do diário', front='pt.html', html='pt-PT', locale='pt_PT', name='Diário de uma Casa de Hóspedes',
+   seo='Diário de uma Casa de Hóspedes | ōku, Monchique',
    desc='Histórias e dicas locais da ōku Forest House, uma casa de hóspedes na serra de Monchique: caminhadas, estações, comida e o lado calmo do Algarve.',
    intro='Histórias e dicas locais da ōku, a nossa casa de hóspedes na serra de Monchique: as estações, as caminhadas, a comida e o que acontece quando se abre a casa a quem chega.',
    read='Ler a história', cta='Fique connosco na serra',
@@ -62,11 +62,14 @@ def shared(lang, other):
         return re.sub(r'href="#([^"]*)"', lambda m: f'href="../{T[lang]["home"]}' + (f'#{m[1]}"' if m[1] else '"'), x)
     head = rel(head)
     head = re.sub(r'(<a class="lang" href=")[^"]*', lambda m: m[1] + other, head)
-    head = re.sub(r'(<a href="\.\./blog/[^"]*")', r'\1 aria-current="page"', head)
+    head = re.sub(r'class="ddb"((?:(?!</div>).)*<a href="\.\./blog/[^"]*")', r'class="ddb cur"\1 aria-current="page"', head, flags=re.S)
     return head, rel(foot) + '\n' + ck + '''
-<script>(()=>{const n=document.querySelector('.nav'),b=n.querySelector('.oku-burger'),d=n.querySelector('.ddb');
+<script>(()=>{const n=document.querySelector('.nav'),b=n.querySelector('.oku-burger'),D=[...n.querySelectorAll('.dd')];
 b.onclick=()=>{const o=n.classList.toggle('oku-open');b.setAttribute('aria-expanded',o);b.textContent=o?'×':'☰'};
-d.onclick=()=>d.setAttribute('aria-expanded',d.parentElement.classList.toggle('open'))})()</script>'''
+const open=(d,o)=>{d.classList.toggle('open',o);d.firstElementChild.setAttribute('aria-expanded',o)};
+D.forEach(d=>d.firstElementChild.onclick=()=>open(d,!d.classList.contains('open')));
+document.addEventListener('click',e=>D.forEach(d=>d.contains(e.target)||open(d,false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')D.forEach(d=>open(d,false))})})()</script>'''
 
 def page(lang, title, desc, en, pt, image, alt, kind, ld, main):
     t = T[lang]; own = en if lang == 'en' else pt
@@ -116,9 +119,10 @@ def crumbs(items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': l} for i, (n, l) in enumerate(items)]}
 
-def picture(name, alt, extra):
-    return (f'<img src="img/{name}.webp" srcset="img/{name}-800.webp 800w, img/{name}.webp 1600w" '
+def picture(name, alt, extra, label=''):
+    img = (f'<img src="img/{name}.webp" srcset="img/{name}-800.webp 800w, img/{name}.webp 1600w" '
             f'width="1600" height="900" alt="{esc(alt)}" {extra}>')
+    return f'<span class="pic">{img}<small>{label}</small></span>' if label else img
 
 def images(posts):
     """Web-sized cover photos and 1200x630 share pictures, made once per photo."""
@@ -136,7 +140,7 @@ def build():
     for lang, t in T.items():
         org = {'@type': 'Organization', 'name': 'ōku Forest House', 'url': BASE, 'logo': BASE + 'img/logo-olive.png'}
         front = BASE + 'blog/' + t['front']
-        cards = ''.join(f'''<a class="post" href="{p[lang]['file']}">{picture(p[lang]['image'], p[lang]['alt'], 'fetchpriority="high" sizes="(max-width:760px) 92vw, 640px"' if i == 0 else 'loading="lazy" sizes="(max-width:760px) 92vw, 640px"')}
+        cards = ''.join(f'''<a class="post" href="{p[lang]['file']}">{picture(p[lang]['image'], p[lang]['alt'], 'fetchpriority="high" sizes="(max-width:760px) 92vw, 640px"' if i == 0 else 'loading="lazy" sizes="(max-width:760px) 92vw, 640px"', p[lang].get('label', ''))}
 <div><time class="date" datetime="{p[lang]['date']}">{nice(p[lang]['date'], lang)}</time><h2>{p[lang]['title']}</h2><p>{p[lang]['teaser']}</p><b>{t['read']}</b></div></a>
 ''' for i, p in enumerate(posts))
         first = posts[0][lang]
@@ -158,7 +162,7 @@ def build():
 <article>
 <h1>{a['title']}</h1>
 <p class="date"><time datetime="{a['date']}">{nice(a['date'], lang)}</time>{t['by'].format(a['author']) if 'author' in a else ''}</p>
-{picture(a['image'], a['alt'], 'class="cover" fetchpriority="high" sizes="(max-width:760px) 92vw, 728px"')}
+{picture(a['image'], a['alt'], 'class="cover" fetchpriority="high" sizes="(max-width:760px) 92vw, 728px"', a.get('label', ''))}
 {a['body']}
 <aside class="stay"><h2>{t['cta']}</h2><p>{t['ctap']}</p><p class="row"><a class="btn" href="../{t['stays']}">{t['book']}</a><a class="btn ghost" href="../{t['otherl']}">{t['other']}</a></p></aside>
 {more}</article>''')

@@ -33,7 +33,7 @@ Edit `direct-bookings.json` on GitHub and add a line:
 The sync runs straight away. Booking.com and Airbnb re-read the feeds on their own schedule
 (usually every few hours), so for a same-day booking also block the dates there by hand.
 
-## Blog (Diaries of a Guest House)
+## Blog (Diary of a Guest House)
 
 Articles live in `scripts/blog/` as an English and a Portuguese file. After adding or editing one, run
 `python3 scripts/build_pages.py`, which writes the pages in `blog/` and updates `sitemap.xml`.

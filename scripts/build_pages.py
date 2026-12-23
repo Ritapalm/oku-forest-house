@@ -45,7 +45,7 @@ for lang, sf in SRC.items():
 urls = [('', 'pt.html')] + [(name('en', v), name('pt', v)) for v in VIEWS]
 # stand-alone pages (own design, own folder)
 urls += [('she-xcape/', 'she-xcape/pt.html'), ('she-xcape/booking.html', 'she-xcape/pt-booking.html')]
-# blog, Diaries of a Guest House
+# blog, Diary of a Guest House
 import build_blog
 build_blog.build()
 urls += build_blog.urls()
