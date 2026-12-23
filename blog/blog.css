@@ -57,6 +57,10 @@ figure{margin:28px 0}figure img{border-radius:16px;width:100%;max-height:620px;o
 figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .stay{background:var(--sage);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.4vw,34px);margin-top:44px}
 .stay h2{margin:0 0 10px}.stay .row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}.stay .btn{color:var(--ink)}
+.sign{font:italic 500 28px/1 Fraunces,Georgia,serif;color:var(--head);margin-top:28px!important}
+.more a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.more img{border-radius:12px}.more span{font:600 21px/1.25 Fraunces,Georgia,serif;color:var(--head)}.more a:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:460px){.more a{grid-template-columns:104px minmax(0,1fr)}}
 /* footer and cookies */
 footer{background:var(--sand);color:var(--mute);border-top:1px solid var(--line);padding:32px max(5vw,16px);font-size:15px}
 footer .wrap{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}

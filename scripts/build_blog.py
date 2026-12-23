@@ -3,25 +3,26 @@
 
 Each article is a pair of files in scripts/blog/: <name>.en.html and <name>.pt.html
 (a few "key: value" lines, then ---, then the text as HTML). To add one, write both
-files, put a 1600x900 photo in img/ for "image", then run:
+files, put a photo at least 1600 px wide in img/ for "image" (cropped to 16:9),
+optionally set "author" and "order" (higher comes first on the same day), then run:
   python3 scripts/build_pages.py     (also runs this script and rebuilds the sitemap)
 Header, footer and cookie banner are copied from index.html / pt.html.
 """
 import datetime, html, json, pathlib, re
-from PIL import Image
+from PIL import Image, ImageOps
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://okuforesthouse.com/'
 POSTS = ROOT / 'scripts' / 'blog'
 OUT = ROOT / 'blog'
 T = {
- 'en': dict(src='index.html', home='', front='', html='en', locale='en_GB', name='Diaries of a Guest House',
+ 'en': dict(src='index.html', home='', host='the-house.html', by=' · by {}, your host at ōku', more='More from the diaries', front='', html='en', locale='en_GB', name='Diaries of a Guest House',
    seo='Diaries of a Guest House | ōku, Monchique, Algarve',
    desc='Stories and local tips from ōku Forest House, a guest house in the Monchique hills: walks, seasons, food and life in the quiet side of the Algarve.',
    intro='Stories and local tips from ōku, our guest house in the Monchique hills: the seasons, the walks, the food, and what happens when you open your home to guests.',
    read='Read the story', cta='Stay with us in the hills',
    ctap='ōku is a small guest house between Caldas de Monchique and Monchique town, with a fireplace, sea views and trails from the door.',
    book='Check dates', stays='stays.html#availability', other='See SHE Xcape, our women-only getaway', otherl='she-xcape/', homel='Home'),
- 'pt': dict(src='pt.html', home='pt.html', front='pt.html', html='pt-PT', locale='pt_PT', name='Diários de uma Casa de Hóspedes',
+ 'pt': dict(src='pt.html', home='pt.html', host='pt-the-house.html', by=' · por {}, anfitriã da ōku', more='Mais páginas do diário', front='pt.html', html='pt-PT', locale='pt_PT', name='Diários de uma Casa de Hóspedes',
    seo='Diários de uma Casa de Hóspedes | ōku, Monchique',
    desc='Histórias e dicas locais da ōku Forest House, uma casa de hóspedes na serra de Monchique: caminhadas, estações, comida e o lado calmo do Algarve.',
    intro='Histórias e dicas locais da ōku, a nossa casa de hóspedes na serra de Monchique: as estações, as caminhadas, a comida e o que acontece quando se abre a casa a quem chega.',
@@ -44,7 +45,7 @@ def load():
             head, body = f.with_name(f.name.replace('.en.', f'.{lang}.')).read_text(encoding='utf-8').split('\n---\n', 1)
             pair[lang] = dict(l.split(': ', 1) for l in head.strip().split('\n')) | {'body': body.strip()}
         posts.append(pair)
-    return sorted(posts, key=lambda p: p['en']['date'], reverse=True)
+    return sorted(posts, key=lambda p: (p['en']['date'], int(p['en'].get('order', 0))), reverse=True)
 
 def urls():
     """(en, pt) address pairs for the sitemap."""
@@ -125,7 +126,7 @@ def images(posts):
     for name in {p[l]['image'] for p in posts for l in T}:
         if (OUT / 'img' / f'{name}-share.jpg').exists(): continue
         im = Image.open(ROOT / 'img' / f'{name}.jpg').convert('RGB')
-        assert im.size == (1600, 900), f'{name}.jpg must be 1600x900'
+        im = ImageOps.fit(im, (1600, 900), Image.LANCZOS)
         im.save(OUT / 'img' / f'{name}.webp', quality=80)
         im.resize((800, 450), Image.LANCZOS).save(OUT / 'img' / f'{name}-800.webp', quality=78)
         im.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).save(OUT / 'img' / f'{name}-share.jpg', quality=84)
@@ -144,20 +145,23 @@ def build():
               crumbs([(t['homel'], BASE + t['home']), (t['name'], front)])],
              f'<div class="top"><h1>{t["name"]}</h1><p>{t["intro"]}</p></div>\n<div class="posts">\n{cards}</div>')
         for p in posts:
+            rest = [q[lang] for q in posts if q is not p][:3]
+            more = f'<nav class="more" aria-label="{t["more"]}"><h2>{t["more"]}</h2>' + ''.join(
+                f'<a href="{q["file"]}"><img src="img/{q["image"]}-800.webp" width="800" height="450" loading="lazy" alt=""><span>{q["title"]}</span></a>' for q in rest) + '</nav>\n' if rest else ''
             a = p[lang]; own = BASE + 'blog/' + a['file']
             page(lang, a['seo'], a['desc'], p['en']['file'], p['pt']['file'], a['image'], a['alt'], 'article',
                  [{'@type': 'BlogPosting', 'headline': a['title'], 'description': a['desc'], 'url': own, 'mainEntityOfPage': own,
                    'image': f"{BASE}blog/img/{a['image']}-share.jpg", 'datePublished': a['date'], 'dateModified': a.get('updated', a['date']),
-                   'inLanguage': t['html'], 'author': org, 'publisher': org},
+                   'inLanguage': t['html'], 'author': {'@type': 'Person', 'name': a['author'], 'url': BASE + t['host'], 'worksFor': org} if 'author' in a else org, 'publisher': org},
                   crumbs([(t['homel'], BASE + t['home']), (t['name'], front), (a['title'], own)])],
                  f'''<p class="crumb"><a href="{t['front'] or './'}">{t['name']}</a></p>
 <article>
 <h1>{a['title']}</h1>
-<p class="date"><time datetime="{a['date']}">{nice(a['date'], lang)}</time></p>
+<p class="date"><time datetime="{a['date']}">{nice(a['date'], lang)}</time>{t['by'].format(a['author']) if 'author' in a else ''}</p>
 {picture(a['image'], a['alt'], 'class="cover" fetchpriority="high" sizes="(max-width:760px) 92vw, 728px"')}
 {a['body']}
 <aside class="stay"><h2>{t['cta']}</h2><p>{t['ctap']}</p><p class="row"><a class="btn" href="../{t['stays']}">{t['book']}</a><a class="btn ghost" href="../{t['otherl']}">{t['other']}</a></p></aside>
-</article>''')
+{more}</article>''')
 
 if __name__ == '__main__':
     build()
