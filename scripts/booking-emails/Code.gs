@@ -254,7 +254,7 @@ function letter_(o) {
     '<div style="font:600 ' + (g.pack ? 30 : 46) + 'px/1.15 Fraunces,Georgia,serif;padding-top:6px">' + esc_(show) + '</div><div style="font-size:16px;padding-top:4px">' + sub + '</div>' +
     '<div style="font-size:14px;padding-top:26px">' + L('A gift for you', 'Uma prenda para si') + ' &nbsp;·&nbsp; www.okuforesthouse.com</div></td></tr></table>';
   const wa = 'https://wa.me/351939057999', h = t => '<h2 style="' + SERIF + 'font-size:19px;margin:22px 0 8px">' + t + '</h2>';
-  const msg = g.to || g.from || g.msg ? '<div style="margin:0 0 20px;padding:16px 20px;border-left:3px solid #d2b07a;background:#efe6d4;border-radius:0 12px 12px 0">' + (g.to ? '<b>' + L('For ', 'Para ') + esc_(g.to) + '</b><br>' : '') + (g.msg ? esc_(g.msg).replace(/\n/g, '<br>') + '<br>' : '') + (g.from ? '<i>' + L('From ', 'De ') + esc_(g.from) + '</i>' : '') + '</div>' : '';
+  const msg = g.to || g.from || g.msg ? '<div style="margin:0 0 20px;padding:16px 20px;border-left:3px solid #d2b07a;background:#efe6d4;border-radius:0 12px 12px 0">' + (g.to ? '<b>' + L('For ', 'Para ') + esc_(g.to) + '</b><br>' : '') + (g.msg ? esc_(g.msg).replace(/\n/g, '<br>') + '<br>' : '') + (g.from ? '<i>' + L('From ', '') + esc_(g.from) + '</i>' : '') + '</div>' : '';
   const steps = L(
     ['Message us on <a href="' + wa + '" style="color:#7d5a33">WhatsApp at +351 939 057 999</a> with your gift code and the dates you would like.', 'We will confirm availability and reserve your room.', 'On arrival, show this letter, printed or on your phone.'],
     ['Envie-nos uma mensagem pelo <a href="' + wa + '" style="color:#7d5a33">WhatsApp para +351 939 057 999</a> com o código do vale e as datas que prefere.', 'Confirmamos a disponibilidade e reservamos o seu quarto.', 'À chegada, mostre esta carta, impressa ou no telemóvel.']);
@@ -272,7 +272,7 @@ function letter_(o) {
     '<a href="' + wa + '" style="' + BTN + 'background:#6b7550;color:#ffffff">' + L('Message us on WhatsApp', 'Fale connosco no WhatsApp') + '</a><a href="' + SITE + (pt ? 'pt.html' : '') + '" style="' + BTN + 'border:1.5px solid #d6c7ad;color:#5a3d26">' + L('Visit okuforesthouse.com', 'Visite okuforesthouse.com') + '</a>' +
     '<p style="margin:20px 0 0">' + L('We look forward to welcoming you to ōku.<br>Rita, your host', 'Esperamos recebê-lo(a) em breve na ōku.<br>Rita, a sua anfitriã') + '</p>';
   const title = L('A gift of sunshine and forest peace', 'Uma prenda de sol e paz na floresta');
-  const text = [title, g.to && L('For ', 'Para ') + g.to, g.msg, g.from && L('From ', 'De ') + g.from, L('Your gift: ', 'A sua prenda: ') + show + ' ' + sub, extras.join('\n'), L('Gift code: ', 'Código do vale: ') + o.ref, 'WhatsApp +351 939 057 999', SITE].filter(Boolean).join('\n');
+  const text = [title, g.to && L('For ', 'Para ') + g.to, g.msg, g.from && L('From ', '') + g.from, L('Your gift: ', 'A sua prenda: ') + show + ' ' + sub, extras.join('\n'), L('Gift code: ', 'Código do vale: ') + o.ref, 'WhatsApp +351 939 057 999', SITE].filter(Boolean).join('\n');
   return { title: title, inner: inner, text: text };
 }
 
