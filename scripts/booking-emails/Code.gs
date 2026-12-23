@@ -301,6 +301,14 @@ function setup() {
   ScriptApp.newTrigger('everyFiveMinutes').timeBased().everyMinutes(5).create();
 }
 
+/** Checks that the Stripe key works. Shows only how many payments it can see. */
+function testStripe() {
+  const key = PropertiesService.getScriptProperties().getProperty('STRIPE_KEY') || '';
+  console.log('Key saved: ' + !!key + ', limited key: ' + /^rk_live_/.test(key));
+  const paid = {}; stripe_(Date.now() - 30 * 864e5, paid);
+  console.log('Stripe answered. Website payments in the last 30 days: ' + Object.keys(paid).length);
+}
+
 /** Emails samples to Rita only. */
 function sendSamplesToMe() {
   const me = Session.getEffectiveUser().getEmail();
