@@ -956,7 +956,7 @@ const BOOK={},ADD=[["bf", "Pequeno-almoço continental", "Adorado pelos nossos h
 const shared=(g,n)=>{const p=cr.map((i,k)=>PR?total(i,n,g[k]):null);return {rs:cr,g,p,tt:p.includes(null)?null:p.reduce((x,y)=>x+y,0)}};
 /* one guest more (d=1) or fewer (d=-1) in room k; another room gives or takes that guest, so the group stays the same size */
 const moveG=(g,k,d)=>{const cap=j=>RMS[cr[j]][1];if(d>0?g[k]>=cap(k):g[k]<=1)return null;const o=g.map((_,j)=>j).filter(j=>j!==k&&(d>0?g[j]>1:g[j]<cap(j))).sort((x,y)=>d>0?g[y]-g[x]:cap(y)-g[y]-cap(x)+g[x])[0];return o==null?null:g.map((v,j)=>j===k?v+d:j===o?v-d:v)};
-const cur=()=>{if(cr.length<2)return {...BOOK[cr[0]],rs:cr};const c=cg?shared(cg,nights()):split(cr,nights()),nm=c.rs.map((i,k)=>RMS[i][0]+' ('+gN(c.g[k])+')').join(' + ');return {...c,nm,msg:msgFor(nm,c.tt)}};
+const cur=()=>{if(cr.length<2)return {...BOOK[cr[0]],rs:cr};const c=cg?shared(cg,nights()):split(cr,nights()),nm=c.rs.map((i,k)=>RMS[i][0]+' ('+gN(c.g[k])+')').join(' + ');return {...c,nm,msg:msgFor(nm,c.tt).replace('o quarto ','os quartos ').replace('Está disponível','Estão disponíveis')}};
 const roomsDraw=(B,n)=>{const G=ad+ch,opt=RMS.map((_,i)=>i).filter(i=>okRoom(i,n)&&!clash(i,cr)).map(i=>[i,split([...cr,i],n)]).filter(o=>o[1]);
  const row=(nm,sp,x)=>`<div class="adr"><div><b>${nm}</b><span>${sp}</span></div><div class="adc">${x}</div></div>`,btn=(k,i,l,nm)=>`<button type="button" class="rmb" data-${k}="${i}" aria-label="${l}: ${nm}">${l}</button>`;
  const own=()=>{const s=split(cr,n);return s.g.join()===B.g.join()||s.tt!=null&&s.tt===B.tt?`<p class="cartnote">${RT.share}</p>`:`<p class="cartnote">${RT.own.replace('{t}',s.tt!=null?eur(s.tt):T.onreq)}</p><button type="button" class="rmb" data-back="1">${RT.back}</button>`};

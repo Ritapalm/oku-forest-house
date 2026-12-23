@@ -38,7 +38,7 @@ window.okuCard = (ref, amount, lang, details) => {
 
 /* Automatic emails after payment. The address is the Google script in Rita's account (scripts/booking-emails). It is public;
    it only emails a guest once Stripe or ifthenpay confirms the payment. */
-window.OKU_MAIL_URL = '';
+window.OKU_MAIL_URL = 'https://script.google.com/macros/s/AKfycbwqX3scz8uogO1wEsMgOGsWcsqCPV1_dfSkFrSGSVtgS1C69qxvNbdpLQ6xfyv558TQ/exec';
 window.okuMail = (a, order) => {
   if (!window.OKU_MAIL_URL || !order) return;
   try { // text/plain and no-cors: Google's scripts don't answer the browser's permission check
