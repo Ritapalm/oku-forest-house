@@ -3,6 +3,15 @@
    The link is public, not a secret. Never put a Stripe secret key (sk_... or rk_...) in this repository. */
 window.OKU_CARD_LINK = 'https://buy.stripe.com/8x200i9cbdxb6F97KK3ks00';
 
+/* true: MB WAY and Multibanco are switched on in Stripe too, so there is one pay button and no ifthenpay.
+   false: Stripe takes cards, and a second button takes MB WAY and Multibanco through ifthenpay. */
+window.OKU_STRIPE_ALL = true;
+/* Shows the wording that matches: data-mb (no Stripe), data-card (Stripe for cards only), data-all (everything on Stripe). */
+window.okuPayText = () => {
+  const on = !window.OKU_CARD_LINK ? 'data-mb' : window.OKU_STRIPE_ALL ? 'data-all' : 'data-card';
+  document.querySelectorAll('[data-mb],[data-card],[data-all]').forEach(x => { x.hidden = !x.hasAttribute(on); });
+};
+
 /* Page address for paying `amount` euros by card, or '' when card payment is off or the amount is outside the link's limits.
    Stripe shows the reference with the payment, including the amount asked for, so a changed amount is easy to spot. */
 window.okuCard = (ref, amount, lang, details) => {
@@ -23,13 +32,25 @@ window.okuCard = (ref, amount, lang, details) => {
   const q = new URLSearchParams(location.search);
   if (q.get('paid') !== 'card') return;
   const ref = (q.get('utm_content') || '').replace(/[^A-Za-z0-9]/g, '') || 'card';
-  try { // tell Rita in the WhatsApp message where to find this payment
-    const o = JSON.parse(localStorage.getItem('okuPay') || '{}');
-    if (o.id === ref && !/\(Stripe\)/.test(o.msg)) {
-      o.msg += q.get('utm_term') === 'pt' ? '\nPago com cartão (Stripe)' : '\nPaid by card (Stripe)';
-      localStorage.setItem('okuPay', JSON.stringify(o));
-    }
-  } catch (e) {}
   if (q.get('utm_term') === 'pt' && !/\/pt[^/]*\.html$/.test(location.pathname)) location.replace('pt.html?paid=' + ref);
   else history.replaceState(null, '', location.pathname + '?paid=' + ref);
 })();
+
+/* Automatic emails after payment. The address is the Google script in Rita's account (scripts/booking-emails). It is public;
+   it only emails a guest once Stripe or ifthenpay confirms the payment. */
+window.OKU_MAIL_URL = 'https://script.google.com/macros/s/AKfycbwqX3scz8uogO1wEsMgOGsWcsqCPV1_dfSkFrSGSVtgS1C69qxvNbdpLQ6xfyv558TQ/exec';
+window.okuMail = (a, order) => {
+  if (!window.OKU_MAIL_URL || !order) return;
+  try { // text/plain and no-cors: Google's scripts don't answer the browser's permission check
+    fetch(window.OKU_MAIL_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ a }, order)) }).catch(() => {});
+  } catch (e) {}
+};
+/* One secret per visit, so nobody else can change this guest's details. */
+window.okuToken = (() => { try { return crypto.randomUUID(); } catch (e) { return Math.random().toString(36).slice(2) + Date.now().toString(36); } })();
+/* Called when a pay button is pressed: remembers the order for the thank-you box and sends it. */
+window.okuPayStart = order => {
+  order.token = window.okuToken;
+  try { localStorage.setItem('okuPay', JSON.stringify({ id: order.ref, email: order.gift && order.gift.toEmail || order.email, order })); } catch (e) {}
+  window.okuMail('order', order);
+};
+window.okuEmailOk = v => /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(v);
