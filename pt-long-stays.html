@@ -911,7 +911,7 @@ const nights=()=>a&&b?Math.round((b-a)/864e5):0;
 const total=(i,n,g)=>{let s=0;for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);const v=NP(i,ds(x));if(v==null)return null;s+=v}return Math.round(s*losF(i,n)*occF(i,g))+(PR.cleaning_fee||0)};
 const free=(i,n)=>{for(let k=0;k<n;k++){const x=new Date(a);x.setDate(x.getDate()+k);if(bookedN(i,x))return false}return true};
 /* several rooms in one booking: loft and studio share a space, so never both */
-const RT={"together": "Quartos em conjunto para o seu grupo", "combo": "{n} quartos em conjunto", "add": "Adicionar outro quarto", "addb": "Adicionar", "rem": "Remover", "yours": "Os seus quartos", "share": "Dividimos os hóspedes pelos quartos ao melhor preço. Se preferir outra divisão, diga-nos nos pedidos especiais.", "more": "Vem um grupo maior? Adicione um quarto para as mesmas datas.", "room": "Quarto", "rooms": "Quartos"};
+const RT={"together": "Quartos em conjunto para o seu grupo", "combo": "{n} quartos em conjunto", "add": "Adicionar outro quarto", "addb": "Adicionar", "rem": "Remover", "yours": "Os seus quartos", "share": "O número de hóspedes em cada quarto é uma sugestão nossa. Prefere organizar de outra forma? Diga-nos nos pedidos especiais.", "more": "Vem um grupo maior? Adicione um quarto para as mesmas datas.", "room": "Quarto", "rooms": "Quartos"};
 const okRoom=(i,n)=>free(i,n)&&n>=minN(i);
 const clash=(i,rs)=>rs.includes(i)||KEYS[i]==='loft'&&rs.some(j=>KEYS[j]==='studio')||KEYS[i]==='studio'&&rs.some(j=>KEYS[j]==='loft');
 /* best price for sharing the guests between these rooms, at least one in each; null when they don't fit */
