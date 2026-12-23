@@ -255,7 +255,7 @@ function letter_(o) {
     '<img src="' + SITE + 'img/logo-cream.png" width="64" alt="ōku" style="display:block;border:0;color:#fffaf0"><div style="font:italic 18px Georgia,serif;padding-top:26px">' + L('Monchique hills', 'Serra de Monchique') + '</div>' +
     '<div style="font:600 ' + (g.pack ? 27 : 46) + 'px/1.15 Fraunces,Georgia,serif;padding-top:6px">' + esc_(show) + '</div><div style="font-size:16px;padding-top:4px">' + sub + '</div></td>' +
     '<td width="55%" valign="top" align="right" style="padding:0;width:55%"><img src="' + CARD_IMG + 'gift-card-' + color + '-' + o.lang + '.jpg" width="298" alt="' + gift + '" style="display:block;border:0;width:100%;max-width:298px;height:auto;border-radius:0 20px 0 0;color:' + ink + '"></td></tr>' +
-    '<tr><td colspan="2" align="right" style="padding:6px 20px 14px;font-size:14px;color:' + ink + '">www.okuforesthouse.com</td></tr></table>';
+    '<tr><td colspan="2" align="right" style="padding:6px 20px 14px;font-size:14px;color:' + ink + '"><a href="' + SITE + '" style="color:' + ink + ';text-decoration:none">www.okuforesthouse.com</a></td></tr></table>';
   const wa = 'https://wa.me/351939057999', h = t => '<h2 style="' + SERIF + 'font-size:19px;margin:22px 0 8px">' + t + '</h2>';
   const msg = g.to || g.from || g.msg ? '<div style="margin:0 0 20px;padding:16px 20px;border-left:3px solid #d2b07a;background:#efe6d4;border-radius:0 12px 12px 0">' + (g.to ? '<b>' + L('For ', 'Para ') + esc_(g.to) + '</b><br>' : '') + (g.msg ? esc_(g.msg).replace(/\n/g, '<br>') + '<br>' : '') + (g.from ? '<i>' + L('From ', '') + esc_(g.from) + '</i>' : '') + '</div>' : '';
   const steps = L(
