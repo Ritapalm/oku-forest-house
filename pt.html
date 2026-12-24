@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8"><script src="card.js"></script>
+<meta charset="utf-8"><script src="card.js"></script><script src="refunds.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Guest house boutique na Serra de Monchique, Algarve: 5 quartos, piscina, vista mar e pequeno-almoço no terraço. Avaliação 9,5 no Booking.com. Aceita animais.">
 <meta property="og:type" content="website">
@@ -454,6 +454,7 @@ details p{color:var(--mute);margin:0 0 16px}
         <h4>Adicionar extras</h4><div id="cartadd" class="cartadd"></div>
         <label class="cartreq"><h4>Pedidos especiais</h4><textarea id="cartmsg" rows="5" maxlength="600" placeholder="Escreva aqui a sua mensagem, por exemplo preferência de cama (casal ou individuais), hora de chegada, restrições alimentares ou uma ocasião especial"></textarea></label>
         <div class="cartyou"><h4>Os seus dados</h4><label>Nome completo<input id="cartname" autocomplete="name" maxlength="90"></label><label>Email<input id="cartemail" type="email" autocomplete="email" maxlength="120"></label><label>Telefone (opcional)<input id="cartphone" type="tel" autocomplete="tel" maxlength="30"></label></div>
+        <div class="cartref"><b>Reembolsos</b><p id="cartref"></p><div id="cartrefo"></div><details><summary>Condições completas</summary><div data-refnotes></div></details></div>
         <div class="carttot"><span>Total</span><b id="carttot"></b></div>
         <p class="payerr" id="carterr" role="alert" hidden></p>
         <a class="btn" id="cartcard" href="#" hidden><span data-card>Pagar com cartão</span><span data-all hidden>Pagar agora</span> <span id="cartcardv"></span></a>
@@ -481,6 +482,15 @@ details p{color:var(--mute);margin:0 0 16px}
         <p>Os dias podem ser tão calmos quanto quiser: relaxe junto à piscina, percorra os trilhos da floresta a partir da porta, banhe-se nas termas ali ao lado ou vá passar a tarde à praia.</p>
         <div class="cta"><a class="btn" href="#availability" data-topic="Uma estadia na casa">Reservar já</a></div>
       </div>
+    </div>
+  </section>
+  <section class="band sage">
+    <div class="wrap two">
+      <div>
+        <h2>Cancelamento e reembolsos</h2>
+        <ul class="rows" style="margin-top:22px" id="refrows"></ul>
+      </div>
+      <div class="refnotes" data-refnotes></div>
     </div>
   </section>
 </div>
@@ -827,6 +837,7 @@ cards('xp',[
 ]);
 const rows=(id,a)=>{$(id).innerHTML=a.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('')};
 rows('know',[['Check-in','das 15h às 20h'],['Check-out','até às 11h'],['Horário de silêncio','das 22h às 8h'],['Pequeno-almoço','continental, por pedido'],['Jantares','caseiros, por pedido'],['Cozinha','partilhada, com espaço próprio no frigorífico'],['Cães','bem-vindos na maioria dos quartos (gatos não)'],['Acesso','casa no alto de uma colina, com escadas'],['Como chegar','podemos organizar transferes do aeroporto'],['Estacionamento','até 4 carros, por ordem de chegada']]);
+$('refrows').innerHTML=okuRefund.rows();document.querySelectorAll('[data-refnotes]').forEach(x=>x.innerHTML=okuRefund.notes());
 rows('longhow',[['Duração','de 2 a 9 semanas'],['Quarto','o seu próprio quarto, ocupação individual, dupla ou familiar'],['Espaço de trabalho','sala de co-working, terraços e jardim'],['Cozinha','partilhada, com prateleira própria no frigorífico e kit de boas-vindas'],['Compras','ida semanal ao supermercado com a anfitriã'],['Refeições','opções caseiras por pedido'],['Roupa de cama e toalhas','lavadas todas as semanas'],['Lavandaria','lavandaria na casa'],['Deslocações','paragem de autocarro a 3 minutos a pé, Monchique a 7 minutos de carro'],['Extras','caminhadas guiadas, tratamentos de bem-estar, idas à praia, workshops de cozinha, transferes do aeroporto'],['Preços','semanais e mensais, por pedido']]);
 rows('pk',[['Meio dia ou dia inteiro','sem alojamento'],['Dias da semana','mínimo 2 noites'],['Fim de semana prolongado','4 noites'],['Semana','7 noites'],['Quinzena','14 noites'],['Estadias mais longas','por pedido']]);
 const faq=(id,a)=>{$(id).innerHTML=a.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')};
@@ -947,21 +958,21 @@ const res=()=>{const n=nights(),g=ad+ch;let rows=[],msg='';
   else{if(g>c||!free(i,n)||n<minN(i))return;
    const tt=PR?total(i,n):null,f=losF(i,n),tag=f<1?`<small class="plos">${f<0.8?T.ls:T.wk}</small>`:'';price=tt;
    msg=msgFor(nm,tt);
-   side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}</span><button type="button" class="btn" data-book="${i}">${T.book}</button>`}
+   side=`<p class="rp"><b>${tt!=null?eur(tt):T.onreq}</b>${tt!=null?' '+T.total:''}${tag}</p><span class="rn">${pl(n,T.night,T.nights)}${tt!=null?' · '+okuRefund.NON:''}</span><button type="button" class="btn" data-book="${i}">${T.book}</button>`}
   BOOK[i]={nm,tt:n?price:null,msg:n?msg:''};rows.push([price==null?1e9:price,c,`<div class="rc"><img src="img/${img}.jpg" alt="${nm}" loading="lazy"><div class="rct"><b>${nm}</b><span>${d}</span><em class="cap">${T.upto.replace('{c}',c)}</em></div><div class="rca">${side}</div></div>`])});
  rows.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
  $('rcs').innerHTML=rows.length?rows.map(r=>r[2]).join(''):'';
- COMBO=[];if(n&&g>1&&!rows.length){COMBO=combos(n);if(COMBO.length)$('rcs').innerHTML=`<h3 class="rch">${RT.together}</h3>`+COMBO.map((c,x)=>`<div class="rc"><img src="img/${RMS[c.rs[0]][3]}.jpg" alt="" loading="lazy"><div class="rct"><b>${RT.combo.replace('{n}',c.rs.length)}</b>${c.rs.map((i,k)=>`<span>${RMS[i][0]} · ${gN(c.g[k])}</span>`).join('<span class="plus">+</span>')}</div><div class="rca"><p class="rp"><b>${c.tt!=null?eur(c.tt):T.onreq}</b>${c.tt!=null?' '+T.total:''}</p><span class="rn">${pl(n,T.night,T.nights)}</span><button type="button" class="btn" data-combo="${x}">${T.book}</button></div></div>`).join('')}
+ COMBO=[];if(n&&g>1&&!rows.length){COMBO=combos(n);if(COMBO.length)$('rcs').innerHTML=`<h3 class="rch">${RT.together}</h3>`+COMBO.map((c,x)=>`<div class="rc"><img src="img/${RMS[c.rs[0]][3]}.jpg" alt="" loading="lazy"><div class="rct"><b>${RT.combo.replace('{n}',c.rs.length)}</b>${c.rs.map((i,k)=>`<span>${RMS[i][0]} · ${gN(c.g[k])}</span>`).join('<span class="plus">+</span>')}</div><div class="rca"><p class="rp"><b>${c.tt!=null?eur(c.tt):T.onreq}</b>${c.tt!=null?' '+T.total:''}</p><span class="rn">${pl(n,T.night,T.nights)}${c.tt!=null?' · '+okuRefund.NON:''}</span><button type="button" class="btn" data-combo="${x}">${T.book}</button></div></div>`).join('')}
  {/* whole house: shown when every room is free for the chosen nights */
  const HT=document.documentElement.lang.startsWith('pt')?{t:'A casa inteira',d:'Todos os quartos, a sala com lareira, a cozinha, o terraço e a piscina só para o seu grupo. Até 15 pessoas.',req:'Preço sob consulta',enq:'Pedir orçamento',msg:'Olá ōku! Gostaria de alugar a casa inteira de {a} a {b} ({n}, {g}). Está disponível?'}:{t:'The whole house',d:'Every room, the living room with fireplace, the kitchen, the terrace and the pool, just for your group. Sleeps up to 15.',req:'Price on request',enq:'Enquire',msg:"Hello ōku! I'd like to rent the whole house from {a} to {b} ({n}, {g}). Is it available?"};
  const n2=nights(),g2=ad+ch;
  if(n2&&KEYS.every((_,i)=>free(i,n2))){const fh=(PR&&PR.full_house)||{},ps=[];for(let k=0;k<n2;k++){const x=new Date(a);x.setDate(x.getDate()+k);ps.push((fh.site||{})[ds(x)])}
   const mn=(fh.min_stay||{})[ds(a)]||1;
-  {const tt=ps.every(v=>v!=null)?ps.reduce((s,v)=>s+v,0):null,m=HT.msg.replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n2,T.night,T.nights)).replace('{g}',g2?pl(g2,T.guest,T.guests):'').replace(', )',')');
-   $('rcs').insertAdjacentHTML('beforeend',`<div class="rc rch-house"><img src="img/house-aerial-sunset.jpg" alt="${HT.t}" loading="lazy"><div class="rct"><b>${HT.t}</b><span>${HT.d}</span></div><div class="rca"><p class="rp"><b>${tt!=null?eur(tt):HT.req}</b>${tt!=null?' '+T.total:''}</p><span class="rn">${pl(n2,T.night,T.nights)}${mn>1?' · '+T.minst.replace('{m}',mn):''}</span><a class="btn" href="https://wa.me/351939057999?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${HT.enq}</a></div></div>`)}}}
+  {const tt=ps.every(v=>v!=null)?ps.reduce((s,v)=>s+v,0):null,m=HT.msg.replace('{a}',fmt(a,1)).replace('{b}',fmt(b,1)).replace('{n}',pl(n2,T.night,T.nights)).replace('{g}',g2?pl(g2,T.guest,T.guests):'').replace(', )',')'),ho=okuRefund.pick(a,hs),hf=okuRefund.fee(ho,tt),hm=m+' '+okuRefund.option(a,ho)+'.';
+   $('rcs').insertAdjacentHTML('beforeend',`<div class="rc rch-house"><img src="img/house-aerial-sunset.jpg" alt="${HT.t}" loading="lazy"><div class="rct"><b>${HT.t}</b><span>${HT.d}</span>${tt!=null?okuRefund.boxes(a,tt,ho&&ho.id,eur):''}</div><div class="rca"><p class="rp"><b>${tt!=null?eur(tt+hf):HT.req}</b>${tt!=null?' '+T.total:''}</p><span class="rn">${pl(n2,T.night,T.nights)}${mn>1?' · '+T.minst.replace('{m}',mn):''} · ${ho?okuRefund.option(a,ho):okuRefund.NON}</span><a class="btn" href="https://wa.me/351939057999?text=${encodeURIComponent(hm)}" target="_blank" rel="noopener">${HT.enq}</a></div></div>`)}}}
  if(!$('rcs').innerHTML)$('rcs').innerHTML=`<p class="rnone">${T.none}</p>`};
 /* cart: extras added to the stay before sending the booking request */
-const BOOK={},ADD=[["bf", "Pequeno-almoço continental", "Adorado pelos nossos hóspedes. €10 por pequeno-almoço, escolha quantos", 10, "qty"], ["dn", "Jantar", "Caseiro, sob pedido. Enviamos-lhe o menu", null, "tog"], ["la", "Lavandaria", "€5 por máquina", 5, "qty"], ["pt", "Trazer um cão", "€8 por cão por noite. Apenas cães", 8, "ppn"], ["h1", "À sua espera no quarto à chegada", "", null, "hdr"], ["wp", "Pack de boas-vindas", "Vinho, snacks, fruta e água. €20", 20, "qty"], ["wr", "Garrafa de vinho tinto", "€10 por garrafa", 10, "qty"], ["wo", "Garrafa de vinho rosé", "€10 por garrafa", 10, "qty"], ["ww", "Garrafa de vinho branco", "€10 por garrafa", 10, "qty"], ["wa", "Garrafa grande de água", "€3,50 por garrafa", 3.5, "qty"]],CT={"stay": "Estadia", "msgx": "\nExtras: {x}\nTotal: {t}", "dinner_tag": "menu sob pedido", "nodog": "Aceitamos cães em todos os quartos exceto no Quarto Duplo Pequeno.", "dog": "cão", "dogs": "cães"};let cq={},cr=[],cg=null;
+const BOOK={},ADD=[["bf", "Pequeno-almoço continental", "Adorado pelos nossos hóspedes. €10 por pequeno-almoço, escolha quantos", 10, "qty"], ["dn", "Jantar", "Caseiro, sob pedido. Enviamos-lhe o menu", null, "tog"], ["la", "Lavandaria", "€5 por máquina", 5, "qty"], ["pt", "Trazer um cão", "€8 por cão por noite. Apenas cães", 8, "ppn"], ["h1", "À sua espera no quarto à chegada", "", null, "hdr"], ["wp", "Pack de boas-vindas", "Vinho, snacks, fruta e água. €20", 20, "qty"], ["wr", "Garrafa de vinho tinto", "€10 por garrafa", 10, "qty"], ["wo", "Garrafa de vinho rosé", "€10 por garrafa", 10, "qty"], ["ww", "Garrafa de vinho branco", "€10 por garrafa", 10, "qty"], ["wa", "Garrafa grande de água", "€3,50 por garrafa", 3.5, "qty"]],CT={"stay": "Estadia", "msgx": "\nExtras: {x}\nTotal: {t}", "dinner_tag": "menu sob pedido", "nodog": "Aceitamos cães em todos os quartos exceto no Quarto Duplo Pequeno.", "dog": "cão", "dogs": "cães"};let cq={},cr=[],cg=null,cref='',hs='';/* cref, hs: refund option ticked in the cart and on the whole-house card */
 /* what the cart holds: one room as listed, or several rooms with the guests shared between them */
 const shared=(g,n)=>{const p=cr.map((i,k)=>PR?total(i,n,g[k]):null);return {rs:cr,g,p,tt:p.includes(null)?null:p.reduce((x,y)=>x+y,0)}};
 /* one guest more (d=1) or fewer (d=-1) in room k; another room gives or takes that guest, so the group stays the same size */
@@ -974,7 +985,7 @@ const roomsDraw=(B,n)=>{const G=ad+ch,opt=RMS.map((_,i)=>i).filter(i=>okRoom(i,n
  if(opt.length)h+=`<details class="radd"${rOpen?' open':''}><summary>+ ${RT.add}</summary><p class="cartnote">${RT.more}</p>${opt.map(([i,c])=>{const d=c.tt!=null&&B.tt!=null?Math.round(c.tt-B.tt):null;return row(RMS[i][0],RMS[i][2]+' · '+T.upto.replace('{c}',RMS[i][1])+(d==null?'':' · <i style="font-style:normal;white-space:nowrap">'+(d<0?'−':'+')+eur(Math.abs(d))+'</i>'),btn('add',i,RT.addb,RMS[i][0]))}).join('')}</details>`;
  $('cartrooms').innerHTML=h};
 let rOpen=false;
-const cartOpen=rs=>{cr=rs;cg=null;cq={};bankOn=rOpen=false;$('cartmsg').value='';cartDraw();const d=$('cart');d.showModal?d.showModal():d.setAttribute('open','')};
+const cartOpen=rs=>{cr=rs;cg=null;cq={};cref='';bankOn=rOpen=false;$('cartmsg').value='';cartDraw();const d=$('cart');d.showModal?d.showModal():d.setAttribute('open','')};
 $('cartrooms').addEventListener('click',e=>{const y=e.target.closest('[data-g]');if(y){cg=moveG(cur().g,+y.dataset.g,+y.dataset.d)||cg;cartDraw();const z=$('cartrooms').querySelector(`[data-g="${y.dataset.g}"][data-d="${y.dataset.d}"]`);z&&!z.disabled&&z.focus();return}const x=e.target.closest('.rmb'),s=e.target.closest('summary');if(s){rOpen=!s.parentNode.open;return}if(!x)return;cg=null;if(x.dataset.back){cartDraw();return}if(x.dataset.add!=null)cr=[...cr,+x.dataset.add];else cr=cr.filter(i=>i!==+x.dataset.rm);rOpen=false;cartDraw();$('cartsum').scrollIntoView({block:'nearest'})});
 const cartDraw=()=>{const B=cur(),n=nights(),pp=Math.max(1,ad+ch);let sum=B.tt!=null?Math.round(B.tt):0,xs=[];
  $('cartadd').innerHTML=ADD.map(([k,nm,d,p,u])=>{if(u==='hdr')return `<h5 class="adh">${nm}</h5>`;if(u==='ppn'&&cr.every(i=>KEYS[i]==='small-double'))return `<p class="adnote">🐾 ${CT.nodog}</p>`;const q=cq[k]||0;let line='';
@@ -983,18 +994,21 @@ const cartDraw=()=>{const B=cur(),n=nights(),pp=Math.max(1,ad+ch);let sum=B.tt!=
   else if(u==='tog'){if(q)xs.push(nm+' ('+CT.dinner_tag+')');line=`<label class="tog"><input type="checkbox" data-a="${k}"${q?' checked':''}><span></span></label>`}
   else{const v=q*p;sum+=v;if(q)xs.push(q+' × '+nm);line=`<div class="stp"><button type="button" data-a="${k}" data-d="-1">−</button><output>${q}</output><button type="button" data-a="${k}" data-d="1">+</button></div>`+(q?`<em>${eur2(v)}</em>`:'')}
   return `<div class="adr"><div><b>${nm}</b><span>${d}</span></div><div class="adc">${line}</div></div>`}).join('');
+ const ro=okuRefund.pick(a,cref),rf=okuRefund.fee(ro,B.tt);sum+=rf;$('cartref').textContent=ro?okuRefund.line(a,ro):okuRefund.line(a,null);$('cartrefo').innerHTML=B.tt!=null?okuRefund.boxes(a,B.tt,ro&&ro.id,eur):'';
  $('cartsum').innerHTML=`<img src="img/${RMS[cr[0]][3]}.jpg" alt=""><div><b>${cr.length>1?RT.combo.replace('{n}',cr.length):B.nm}</b><span>${fmt(a,1)} – ${fmt(b,1)} · ${pl(n,T.night,T.nights)} · ${pl(ad+ch,T.guest,T.guests)}${inf?' + '+pl(inf,T.inf1,T.infs):''}</span><span>${CT.stay}: ${B.tt!=null?eur(B.tt):T.onreq}</span></div>`;
  roomsDraw(B,n);$('carttot').textContent=B.tt!=null?eur2(sum):T.onreq;
  let m=B.msg.replace(/\. ?[^.]*\?$/,'.')+(xs.length?CT.msgx.replace('{x}',xs.join(', ')).replace('{t}',B.tt!=null?eur2(sum):T.onreq):CT.msgx.replace('\nExtras: {x}','').replace('{t}',B.tt!=null?eur2(sum):T.onreq));
- const rq=($('cartmsg').value||'').trim();if(rq)m+='\nPedidos especiais: '+rq;
+ const rq=($('cartmsg').value||'').trim();if(rq)m+='\nPedidos especiais: '+rq;m+='\n'+okuRefund.option(a,ro)+(rf?' (+'+eur(rf)+')':'');
  $('cartgo').href='https://wa.me/351939057999?text='+encodeURIComponent(m);
  const P=$('cartpay');if(B.tt==null){P.hidden=true;$('cartcard').hidden=true}else{P.hidden=false;const amt=Math.round(sum*100)/100,iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const id='OKU'+Date.now().toString(36).toUpperCase().slice(-6);
-  const ds=[B.nm,iso(a)+' > '+iso(b),ad+'a'+ch+'c'+inf+'i'].concat(Object.keys(cq).filter(k=>cq[k]).map(k=>k+cq[k])).join(' | ');
-  $('cartpayv').textContent='\u00a0· '+eur2(amt);P.order={ref:id,lang:'pt',amount:amt,lines:[[cr.length>1?RT.rooms:RT.room,B.nm.replace(/ \+ /g,'\n')],['Chegada',fmt(a,1)],['Partida',fmt(b,1)],['Noites',pl(n,T.night,T.nights)],['Pessoas',ad+ch?pl(ad+ch,T.guest,T.guests)+(inf?' + '+pl(inf,T.inf1,T.infs):''):''],['Extras',xs.join('\n')],['Pedidos especiais',rq],['Total',eur2(amt)]]};P.dataset.id=id;P.dataset.msg=m+'\nRef. da reserva: '+id;
-  const C=$('cartcard'),cu=okuCard(id,amt,'pt',[cr.map(i=>KEYS[i]).join('-'),iso(a),iso(b),ad+'a'+ch+'c'+inf+'i']);C.hidden=!cu;C.href=cu||'#';$('cartcardv').textContent='\u00a0· '+eur2(amt);P.classList.toggle('ghost',!!cu);P.hidden=!!cu&&OKU_STRIPE_ALL;$('cartpayl').textContent=cu?'Pagar com MB WAY ou Multibanco':'Pagar agora';if(cu)$('cartpayv').textContent='';
+  const ds=[B.nm,iso(a)+' > '+iso(b),ad+'a'+ch+'c'+inf+'i',okuRefund.code(ro)].concat(Object.keys(cq).filter(k=>cq[k]).map(k=>k+cq[k])).join(' | ');
+  $('cartpayv').textContent='\u00a0· '+eur2(amt);P.order={ref:id,lang:'pt',amount:amt,lines:[[cr.length>1?RT.rooms:RT.room,B.nm.replace(/ \+ /g,'\n')],['Chegada',fmt(a,1)],['Partida',fmt(b,1)],['Noites',pl(n,T.night,T.nights)],['Pessoas',ad+ch?pl(ad+ch,T.guest,T.guests)+(inf?' + '+pl(inf,T.inf1,T.infs):''):''],['Extras',xs.join('\n')],['Pedidos especiais',rq],...(rf?[[okuRefund.option(a,ro),'+'+eur(rf)]]:[]),['Total',eur2(amt)],[okuRefund.label,okuRefund.email(a,ro)]]};P.dataset.id=id;P.dataset.msg=m+'\nRef. da reserva: '+id;
+  const C=$('cartcard'),cu=okuCard(id,amt,'pt',[cr.map(i=>KEYS[i]).join('-'),iso(a),iso(b),ad+'a'+ch+'c'+inf+'i',okuRefund.code(ro)]);C.hidden=!cu;C.href=cu||'#';$('cartcardv').textContent='\u00a0· '+eur2(amt);P.classList.toggle('ghost',!!cu);P.hidden=!!cu&&OKU_STRIPE_ALL;$('cartpayl').textContent=cu?'Pagar com MB WAY ou Multibanco':'Pagar agora';if(cu)$('cartpayv').textContent='';
   P.href='https://gateway.ifthenpay.com/?token=RXAY-479695&accounts=12351|529;MBWAY|JGM-744885&id='+id+'&amount='+amt.toFixed(2)+'&description='+encodeURIComponent(ds)+'&lang=PT&success_url='+encodeURIComponent('https://okuforesthouse.com/pt.html?paid='+id)+'&return_url='+encodeURIComponent('https://okuforesthouse.com/pt.html#availability')}
  const bk=IBAN&&B.tt!=null;$('cartbankb').hidden=!bk;$('cartbank').hidden=!(bk&&bankOn);if(bk){$('bkiban').textContent=IBAN;$('bkamt').textContent=$('carttot').textContent;$('bkref').textContent=P.dataset.id;if(bankOn)$('cartgo').href='https://wa.me/351939057999?text='+encodeURIComponent(m+'\nPagamento por transferência bancária · Ref. da reserva: '+P.dataset.id)}};
+$('cartrefo').addEventListener('change',e=>{const x=e.target.dataset.refund;if(!x)return;cref=e.target.checked?x:'';cartDraw();$('cartrefo').querySelector(`[data-refund="${x}"]`).focus()});
+$('rcs').addEventListener('change',e=>{const x=e.target.dataset.refund;if(!x)return;hs=e.target.checked?x:'';res();$('rcs').querySelector(`[data-refund="${x}"]`).focus()});
 $('cartmsg').addEventListener('input',()=>cartDraw());
 const IBAN='PT50 0018 0003 6339 4944 0207 2';let bankOn=false;
 $('cartbankb').addEventListener('click',()=>{bankOn=!bankOn;cartDraw()});
