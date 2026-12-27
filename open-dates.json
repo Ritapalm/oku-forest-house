@@ -1,0 +1,73 @@
+{
+ "help": "Dates opened on the website from the rates calendar (rates-private.html) although Booking.com or Airbnb has them closed. room, from (first night), to (day after the last night); closures = the closed periods on Booking.com this opening was made for. If Booking.com reopens part of such a period, the opening stops and the room follows Booking.com again. Booking.com and Airbnb are not changed.",
+ "opens": [
+  {
+   "room": "loft",
+   "from": "2027-05-01",
+   "to": "2027-06-02",
+   "closures": [
+    {
+     "room": "loft",
+     "from": "2027-05-01",
+     "to": "2027-06-02"
+    },
+    {
+     "room": "studio",
+     "from": "2027-05-01",
+     "to": "2027-06-02"
+    }
+   ]
+  },
+  {
+   "room": "studio",
+   "from": "2027-05-01",
+   "to": "2027-06-02",
+   "closures": [
+    {
+     "room": "studio",
+     "from": "2027-05-01",
+     "to": "2027-06-02"
+    },
+    {
+     "room": "loft",
+     "from": "2027-05-01",
+     "to": "2027-06-02"
+    }
+   ]
+  },
+  {
+   "room": "loft",
+   "from": "2027-09-20",
+   "to": "2028-06-18",
+   "closures": [
+    {
+     "room": "loft",
+     "from": "2027-09-20",
+     "to": "2028-06-18"
+    },
+    {
+     "room": "studio",
+     "from": "2027-09-20",
+     "to": "2028-06-18"
+    }
+   ]
+  },
+  {
+   "room": "studio",
+   "from": "2027-09-20",
+   "to": "2028-06-18",
+   "closures": [
+    {
+     "room": "studio",
+     "from": "2027-09-20",
+     "to": "2028-06-18"
+    },
+    {
+     "room": "loft",
+     "from": "2027-09-20",
+     "to": "2028-06-18"
+    }
+   ]
+  }
+ ]
+}

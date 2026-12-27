@@ -63,7 +63,7 @@ tr.hrow td.c{height:38px;font-size:12px}tr.hrow th.rn{color:#2e5b34;font-size:13
  <span><b style="color:#24461f">W</b> website price</span><span><b style="color:#003580">B</b> Booking.com rate</span><span><b style="color:#8a4b00">min</b> minimum nights (arrival day)</span>
  <span>Bank holidays: <i class="hol PT">PT</i> <i class="hol UK">UK</i> <i class="hol DE">DE</i> <i class="hol NL">NL</i> <i class="hol FR">FR</i></span>
 </div>
-<p class="help"><b>Prices</b> you set here change the website only. <b>Blocks</b>, unblocks and cancelled website bookings are sent to Booking.com and Airbnb. To cancel a website booking, select its nights and press Unblock. <b>Select:</b> click and drag across nights. Drag over selected nights to unselect them. On a phone, tap nights one by one. Shift-click selects a whole range. Then use the bar at the bottom.</p>
+<p class="help"><b>Prices</b> you set here change the website only. <b>Blocks</b>, unblocks and cancelled website bookings are sent to Booking.com and Airbnb. To cancel a website booking, select its nights and press Unblock. <b>Select:</b> click and drag across nights. Drag over selected nights to unselect them. On a phone, tap nights one by one. Shift-click selects a whole range. Then use the bar at the bottom. <b>Open on website only</b> opens nights that Booking.com has closed for a long period. Booking.com stays closed.</p>
 <div class="top"><button class="btn main" id="save" disabled>Save to website</button><span id="dirty"></span></div>
 <div id="tokbox"><p class="help">Paste your GitHub token once. It is kept only in this browser.</p><input id="tok" type="password" autocomplete="off"> <button class="btn main" id="tokgo">Save</button></div>
 <div id="cal"></div>
@@ -72,7 +72,7 @@ tr.hrow td.c{height:38px;font-size:12px}tr.hrow th.rn{color:#2e5b34;font-size:13
  <b id="selcount"></b>
  <span class="grp">Website price € <input type="number" id="ip" min="1" inputmode="numeric"><button class="btn" id="setp">Set</button><button class="btn" id="setb">Booking −10%</button></span>
  <span class="grp">Min nights <input type="number" id="im" min="1" inputmode="numeric"><button class="btn" id="setm">Set</button><button class="btn" id="setbm">Same as Booking</button></span>
- <span class="grp"><button class="btn grey" id="blk">Block</button><button class="btn" id="ublk">Unblock / cancel website booking</button></span>
+ <span class="grp"><button class="btn grey" id="blk">Block</button><button class="btn" id="ublk">Unblock / cancel website booking</button><button class="btn" id="opn">Open on website only</button></span>
  <span class="grp"><button class="btn" id="selfree">Keep only available</button><button class="btn" id="clr">Unselect all</button></span>
 </div></div>
 <div id="toast"></div>
@@ -97,14 +97,14 @@ async function unlock(){const tok=localStorage.getItem('okuGhToken');
 $('lockgo').onclick=()=>{const v=$('lockt').value.trim();if(!v){if(localStorage.getItem('okuGhToken')){$('lockmsg').textContent='Checking…';unlock()}return}localStorage.setItem('okuGhToken',v);$('lockt').value='';$('lockmsg').textContent='Checking…';unlock().then(()=>{if(document.body.classList.contains('locked'))$('lockmsg').textContent='That key did not work. Check it and try again.'})};
 $('lockt').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockgo').click()});
 unlock();
-function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json'),get('booked-dates.json'),get('data/feed-cache.json')]).then(([p,a,b,dbk,bkd,fc])=>{FC=fc||{};if(dbk)DB=dbk;if(bkd)BK=bkd;
+function start(){Promise.all([get('prices.json'),get('availability.json'),get('blocked-dates.json'),get('direct-bookings.json'),get('booked-dates.json'),get('data/feed-cache.json'),get('open-dates.json')]).then(([p,a,b,dbk,bkd,fc,op])=>{FC=fc||{};OP=(op&&op.opens)||[];if(dbk)DB=dbk;if(bkd)BK=bkd;
  PR=p;AV=a||{rooms:{},status:{}};BL=(b&&b.blocks)||[];
  for(const [k] of ROOMS){const r=PR.rooms[k];r.site=r.site||{};r.min_stay=r.min_stay||{};}PR.full_house=PR.full_house||{};PR.full_house.site=PR.full_house.site||{};PR.full_house.min_stay=PR.full_house.min_stay||{};BL.filter(b=>b.note==='Full house').forEach(b=>{for(let x=b.from;x<b.to;x=addD(x,1))FHN.add(x)});
  $('note').textContent='Website prices and minimum stays here are the master for okuforesthouse.com. Booking.com rates are shown for comparison (read '+(PR.booking_read||'')+') and are never changed from here. Bookings last synced '+(AV.updated?new Date(AV.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—')+'.';
  draw()})}
 function myBooking(room,k){return (DB.bookings||[]).find(b=>(b.room===room||LNK[room]===b.room)&&k>=b.checkin&&k<b.checkout)}
 const LNK={loft:'studio',studio:'loft'};
-let cancelled=0;
+let cancelled=0,OP=[];const justOpened=new Set();/* opened now; after a reload the synced calendar decides */
 function guestInfo(room,k){const b=(BK.bookings||[]).concat(DB.bookings||[]).find(b=>b.room===room&&k>=b.checkin&&k<b.checkout);if(!b||b.adults==null)return null;return b}
 const ROOMNAME=Object.fromEntries(ROOMS);
 function stays(){/* every real reservation: [room, from, to, source] */
@@ -124,7 +124,7 @@ function drawAll(){
  const D=doubles(),keys=Object.keys(D).sort((a,b)=>a.split('|')[1]<b.split('|')[1]?-1:1);
  const groups={};keys.forEach(x=>{const [r,k]=x.split('|'),who=[...D[x]].sort().join(' + ');const g=r+'|'+who;(groups[g]=groups[g]||[]).push(k)});
  let html='<p class="help">Each row is a room. Green cells show the website price, coloured cells show the number of guests, ⚠ marks a double booking. The top row is the whole house: ✓ means every room is free, a number means how many rooms are free, FH is a full-house booking. Select whole-house nights and press Block to book the full house (closes every room). Click and drag across nights and rooms to select them, then use the bar at the bottom. Double-click a cell to open that room.</p>'+(Object.keys(groups).length?`<div class="alert"><b>⚠ Double bookings found</b><ul>${Object.entries(groups).map(([g,ks])=>{const [r,who]=g.split('|');return `<li><b>${esc(ROOMNAME[r])}</b>, ${fmtR(ks)}: ${esc(who)}</li>`}).join('')}</ul></div>`:`<div class="ok">✓ No double bookings found.</div>`);
- const last=Object.keys(PR.rooms[ROOMS[0][0]].dates).sort().pop();
+ const last=[Object.keys(PR.rooms[ROOMS[0][0]].dates).sort().pop(),addD(today,400)].sort().pop();
  for(let m=new Date(new Date(today+'T12:00').getFullYear(),new Date(today+'T12:00').getMonth(),1,12);ds(m)<=last;m.setMonth(m.getMonth()+1)){
   const nd=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),days=[...Array(nd)].map((_,i)=>ds(new Date(m.getFullYear(),m.getMonth(),i+1,12)));
   html+=`<section class="month"><h2>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><div class="scroll"><table class="all"><thead><tr><th></th>${days.map(k=>{const d=new Date(k+'T12:00'),h=HOL[k]||[];return `<th class="${d.getDay()%6===0?'we':''}" title="${esc(h.map(x=>x[0]+': '+x[1]).join('\n'))}">${['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()]}<br>${d.getDate()}${h.length?'<br><i class="dot"></i>':''}</th>`}).join('')}</tr></thead><tbody>`;
@@ -144,6 +144,7 @@ function state(room,k){
  const st=(AV.status&&AV.status[room]||{})[k],src=(AV.source&&AV.source[room]||{})[k];
  if(st==='booked'){if(LNK[room]&&!guestInfo(room,k)&&guestInfo(LNK[room],k))return['booked','linked'];return['booked',src]}
  if(myBlocked(room,k))return['blocked','website'];
+ if(justOpened.has(room+'|'+k))return['free',''];
  if(st==='blocked'||(AV.rooms[room]||[]).some(r=>k>=r[0]&&k<r[1]))return src==='website'?['free','']:['blocked',src];
  return['free',''];
 }
@@ -152,7 +153,7 @@ function draw(){
  $('tabs').innerHTML=`<button aria-pressed="${cur==='all'}" data-room="all">All rooms</button>`+ROOMS.map(r=>`<button aria-pressed="${r[0]===cur}" data-room="${r[0]}">${r[1]}</button>`).join('');
  if(cur==='all')return drawAll();
  const R=PR.rooms[cur],keys=Object.keys(R.dates).concat(Object.keys(R.site)).sort();
- let first=new Date(today+'T12:00'),last=new Date(keys[keys.length-1]+'T12:00'),html='';
+ let first=new Date(today+'T12:00'),last=new Date([keys[keys.length-1],addD(today,400)].sort().pop()+'T12:00'),html='';
  for(let m=new Date(first.getFullYear(),first.getMonth(),1,12);m<=last;m.setMonth(m.getMonth()+1)){
   html+=`<section class="month"><h2>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}`;
   html+='<div class="day empty"></div>'.repeat((new Date(m.getFullYear(),m.getMonth(),1).getDay()+6)%7);
@@ -209,6 +210,17 @@ $('ublk').onclick=()=>{let n=0,ext=0,cx=new Set();const S={};for(const [room] of
  if(cx.size){DB.bookings=DB.bookings.filter(b=>!cx.has(b));cx.forEach(b=>{for(let x=b.checkin;x<b.checkout;x=addD(x,1)){for(const r of [b.room,LNK[b.room]])if(r&&AV.status[r]&&AV.status[r][x]==='booked'&&(AV.source[r]||{})[x]!=='booking'&&(AV.source[r]||{})[x]!=='airbnb'){delete AV.status[r][x]}}});cancelled+=cx.size}
  for(const [room] of ROOMS)rebuild(room,S[room]);sel.clear();draw();
  toast((n?'Unblocked '+n+' nights. ':'')+(cx.size?'Cancelled '+cx.size+' website booking'+(cx.size>1?'s':'')+'. ':'')+(ext?ext+' nights are booked or closed on Booking.com or Airbnb: change them there.':''),7000)};
+/* open nights that Booking.com or Airbnb has closed, on the website only. A short closed period may be a guest, so it stays closed */
+function closuresFor(room,k){const out=[];for(const x of [room,LNK[room]].filter(Boolean)){const c=(FC[x+'/booking']||[]).find(r=>k>=r[0]&&k<r[1]);
+  if(!c)continue;if((new Date(c[1]+'T12:00')-new Date(c[0]+'T12:00'))/864e5<27.5)return null;out.push({room:x,from:c[0],to:c[1]})}
+ return out}
+$('opn').onclick=()=>{let n=0,bk=0,mine=0,air=0;const runs=[];
+ pairs().filter(p=>p[0]!=='house').forEach(([r,k])=>{const st=state(r,k)[0];if(st==='free')return;if(st==='booked'){bk++;return}if(myBlocked(r,k)){mine++;return}
+  const cl=closuresFor(r,k);if(!cl){bk++;return}if(!cl.length){air++;return}
+  const id=JSON.stringify(cl),l=runs[runs.length-1];if(l&&l.o.room===r&&l.o.to===k&&l.id===id)l.o.to=addD(k,1);else runs.push({id,o:{room:r,from:k,to:addD(k,1),closures:cl}});
+  justOpened.add(r+'|'+k);mark(r,k);n++});
+ OP=OP.concat(runs.map(x=>x.o));sel.clear();draw();
+ toast((n?'Opened '+n+' nights on your website only. Set a price if they have none, then press Save to website. ':'')+(bk?bk+' nights stay closed: they are booked, or closed for a short time and may be a guest. ':'')+(air?air+' nights are closed on Airbnb: open them there. ':'')+(mine?mine+' nights are your own blocks: use Unblock.':''),9000)};
 $('selfree').onclick=()=>{pairs().forEach(([r,k])=>{if(r==='house'?houseState(k).st!=='free':state(r,k)[0]!=='free')sel.delete(r+'|'+k)});draw()};
 $('clr').onclick=()=>{sel.clear();draw()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){sel.clear();draw()}});
@@ -224,6 +236,7 @@ async function save(){const tok=localStorage.getItem('okuGhToken');if(!tok){$('t
  try{
   await gh('prices.json',tok,remote=>{remote=remote||PR;for(const [k] of ROOMS){remote.rooms[k].site=PR.rooms[k].site;remote.rooms[k].min_stay=PR.rooms[k].min_stay}remote.full_house=PR.full_house;return remote});
   await gh('blocked-dates.json',tok,remote=>{remote=remote||{help:'Dates closed from the rates calendar.'};remote.blocks=BL.filter(b=>b.to>today);return remote});
+  if(OP.length)await gh('open-dates.json',tok,remote=>{remote=remote||{help:'Dates opened on the website from the rates calendar.'};remote.opens=OP.filter(o=>o.to>today);return remote});
   if(cancelled)await gh('direct-bookings.json',tok,remote=>{remote=remote||DB;const keep=new Set(DB.bookings.map(b=>b.room+b.checkin+b.checkout));remote.bookings=(remote.bookings||[]).filter(b=>keep.has(b.room+b.checkin+b.checkout));return remote});
   cancelled=0;
   dirty.clear();draw();toast('Saved ✅ Prices change on the website only. Blocks and cancellations go to Booking.com and Airbnb through the calendar sync (they usually pick it up within a few hours).',9000)
