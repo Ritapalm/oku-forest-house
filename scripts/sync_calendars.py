@@ -3,7 +3,8 @@
 
 Reads the private iCal links (Booking.com, Airbnb) from the ICAL_FEEDS
 secret, merges them with direct-bookings.json and blocked-dates.json (dates closed
-from the rates calendar), and writes:
+from the rates calendar), leaves open the dates in open-dates.json (dates opened
+on the website although Booking.com has them closed), and writes:
 
   availability.json            booked nights per room, read by the website calendar
   cal/<room>-booking.ics       feed to import into Booking.com (direct + Airbnb stays)
@@ -31,6 +32,9 @@ ROOMS = {
 SOURCES = ("booking", "airbnb")
 # Special rule: studio and loft en-suite block each other
 LINKED = {"studio": "loft", "loft": "studio"}
+# Booking.com labels a real stay and a closed period the same way. No guest stay is
+# this long, so only longer periods may be opened on the website.
+MIN_CLOSURE_NIGHTS = 28
 CACHE = ROOT / "data" / "feed-cache.json"
 TODAY = dt.date.today()
 
@@ -80,6 +84,49 @@ def merge(ranges):
     return out
 
 
+def subtract(ranges, holes):
+    """Remove the nights in holes from ranges."""
+    out = [(r[0], r[1]) for r in ranges]
+    for hs, he, *_ in holes:
+        out = [p for s, e in out for p in ((s, min(e, hs)), (max(s, he), e)) if p[0] < p[1]]
+    return out
+
+
+def is_block(summary):
+    """True when a feed entry is a closure (or, on Booking.com, possibly a stay)."""
+    return any(w in summary.lower() for w in ("closed", "block", "not available", "unavailable", "closure"))
+
+
+def opened_nights(opens, room, feed_room, closed_now, stays):
+    """Nights where `room` is open on the website although `feed_room` is closed elsewhere.
+
+    An opening counts only while Booking.com still shows the whole closed period it was
+    made for. If part of that period reopens there, guests can book it, so a night that
+    closes again may be a real stay: the opening then stops and the room follows Booking.com.
+    """
+    out = []
+    for o in opens:
+        if o.get("room") != room:
+            continue
+        for c in o.get("closures", []):
+            if c.get("room") != feed_room:
+                continue
+            start, end = dt.date.fromisoformat(c["from"]), dt.date.fromisoformat(c["to"])
+            if (end - start).days < MIN_CLOSURE_NIGHTS or subtract([(max(start, TODAY), end)], closed_now):
+                continue
+            out.append((dt.date.fromisoformat(o["from"]), dt.date.fromisoformat(o["to"])))
+    return subtract(out, stays)
+
+
+def hide(ranges, opened):
+    """Take opened nights out of the closures in ranges; named stays are kept."""
+    keep = [r for r in ranges if not is_block(r[2] if len(r) > 2 else "")]
+    for r in ranges:
+        if r not in keep:
+            keep += [(s, e, r[2]) for s, e in subtract([r], opened)]
+    return keep
+
+
 def ics(room, events, label):
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oku forest house//calendar sync//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:oku {ROOMS[room]} ({label})"]
@@ -126,6 +173,25 @@ def main():
     for r in list(ROOMS):  # a block on our own calendar is a stay the other sites must not sell
         direct_by_room[r] = direct_by_room[r] + block_by_room[r]
 
+    open_file = ROOT / "open-dates.json"
+    opens = json.loads(open_file.read_text()).get("opens", []) if open_file.exists() else []
+    booked_file = ROOT / "booked-dates.json"
+    booked = json.loads(booked_file.read_text()).get("bookings", []) if booked_file.exists() else []
+    stays = {r: [(dt.date.fromisoformat(b["checkin"]), dt.date.fromisoformat(b["checkout"])) for b in booked if b.get("room") == r] for r in ROOMS}
+    # Booking.com leaves nights we send it out of its own feed. Nights sent for a stay, a
+    # block or Airbnb therefore don't count as reopened there. Closures passed on from the
+    # linked room are not counted, so that a real reopening is never missed.
+    sent = {}
+    for r in ROOMS:
+        pair = [r] + ([LINKED[r]] if r in LINKED else [])
+        sent[r] = [n for x in pair for n in direct_by_room[x] + got.get((x, "airbnb"), [])]
+
+    def seen(room, feed_room):
+        """The (booking, airbnb) feeds of feed_room, without the nights opened for room."""
+        b, a = got.get((feed_room, "booking"), []), got.get((feed_room, "airbnb"), [])
+        op = opened_nights(opens, room, feed_room, b + sent[feed_room], stays[feed_room])
+        return hide(b, op), hide(a, op)
+
     avail = {"updated": "", "rooms": {}, "status": {}, "source": {}}
     (ROOT / "cal").mkdir(exist_ok=True)
     for room in ROOMS:
@@ -135,24 +201,23 @@ def main():
         oab = got.get((other, "airbnb"), []) if other else []
         odr = direct_by_room[other] if other else []
         linked = obk + oab + odr
-        avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(bk + ab + dr + linked)]
+        # what the website shows; the feeds for Booking.com and Airbnb below keep every closure
+        web_bk, web_ab = seen(room, room)
+        web_linked = sum(seen(room, other), []) + odr if other else []
+        avail["rooms"][room] = [[f"{s}", f"{e}"] for s, e in merge(web_bk + web_ab + dr + web_linked)]
         st, src = {}, {}
-        for tag, rr in (("booking", bk), ("airbnb", ab), ("linked", linked)):
+        for tag, rr in (("booking", web_bk), ("airbnb", web_ab), ("linked", web_linked)):
             for r in rr:
                 d = r[0]
                 while d < r[1]:
                     src.setdefault(f"{d}", tag); d += dt.timedelta(days=1)
-        for r in bk + ab + linked:
+        for r in web_bk + web_ab + web_linked:
             summ = (r[2] if len(r) > 2 else "").lower()
-            kind = "blocked" if any(w in summ for w in ("closed","block","not available","unavailable","closure")) else "booked"
-            if summ.startswith("airbnb") and "not available" in summ:
-                kind = "blocked"
+            kind = "blocked" if is_block(summ) else "booked"
             d = r[0]
             while d < r[1]:
                 if st.get(f"{d}") != "booked": st[f"{d}"] = kind
                 d += dt.timedelta(days=1)
-        booked_file = ROOT / "booked-dates.json"
-        booked = json.loads(booked_file.read_text()).get("bookings", []) if booked_file.exists() else []
         for b in booked:
             if b.get("room") == room or LINKED.get(room) == b.get("room"):
                 d = dt.date.fromisoformat(b["checkin"])
@@ -174,7 +239,11 @@ def main():
                 d += dt.timedelta(days=1)
         avail["status"][room] = st
         avail["source"][room] = src
-        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab + linked), "for Booking.com"), newline="")
+        # Booking.com drops a night from its own feed once we send that night back to it.
+        # If it already closed this room itself, sending the linked room's Booking.com
+        # closure made both rooms open and close in turns, so leave those nights out.
+        to_booking = dr + ab + oab + odr + subtract(obk, bk)
+        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(to_booking), "for Booking.com"), newline="")
         (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk + linked), "for Airbnb"), newline="")
 
     old_file = ROOT / "availability.json"
