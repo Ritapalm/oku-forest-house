@@ -80,6 +80,14 @@ def merge(ranges):
     return out
 
 
+def subtract(ranges, holes):
+    """Remove the nights in holes from ranges."""
+    out = [(r[0], r[1]) for r in ranges]
+    for hs, he, *_ in holes:
+        out = [p for s, e in out for p in ((s, min(e, hs)), (max(s, he), e)) if p[0] < p[1]]
+    return out
+
+
 def ics(room, events, label):
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oku forest house//calendar sync//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:oku {ROOMS[room]} ({label})"]
@@ -174,7 +182,11 @@ def main():
                 d += dt.timedelta(days=1)
         avail["status"][room] = st
         avail["source"][room] = src
-        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(dr + ab + linked), "for Booking.com"), newline="")
+        # Booking.com drops a night from its own feed once we send that night back to it.
+        # If it already closed this room itself, sending the linked room's Booking.com
+        # closure made both rooms open and close in turns, so leave those nights out.
+        to_booking = dr + ab + oab + odr + subtract(obk, bk)
+        (ROOT / "cal" / f"{room}-booking.ics").write_text(ics(room, merge(to_booking), "for Booking.com"), newline="")
         (ROOT / "cal" / f"{room}-airbnb.ics").write_text(ics(room, merge(dr + bk + linked), "for Airbnb"), newline="")
 
     old_file = ROOT / "availability.json"
