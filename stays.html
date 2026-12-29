@@ -1218,26 +1218,30 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <style>
-/* Temporary gift-card pop-up — until 31 Dec 2026 */
-.oku-giftpop[hidden]{display:none!important}.oku-giftpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(560px,calc(100vw - 32px));background:#f6f0e4;color:#3b2b1f;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
-.oku-giftpop img{width:100%;height:100%;object-fit:cover;display:block}
-.oku-giftpop .gp-copy{padding:22px 24px}
-.oku-giftpop h2{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;margin:0 0 10px}
-.oku-giftpop p{font-size:17px;line-height:1.5;margin:0 0 18px}
-.oku-giftpop .gp-cta{display:inline-flex;min-height:50px;align-items:center;padding:12px 24px;border-radius:999px;background:#5b6b3f;color:#fff;font-weight:700;text-decoration:none}
-.oku-giftpop .gp-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(246,240,228,.95);font-size:22px;cursor:pointer}
-@media(max-width:640px){.oku-giftpop{top:76px;width:calc(100vw - 56px);grid-template-columns:1fr}.oku-giftpop img{height:120px}.oku-giftpop .gp-copy{padding:16px 18px}.oku-giftpop h2{font-size:22px}.oku-giftpop p{font-size:15px;margin-bottom:12px}.oku-giftpop .gp-cta{min-height:44px;padding:10px 20px}}
+/* Summer 2027 end-of-year promotion pop-up: shows until 6 Jan 2027, then hides itself */
+.oku-sumpop[hidden]{display:none!important}.oku-sumpop{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:80;width:min(740px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:#f6f0e4;color:#3b2b1f;border-radius:22px;box-shadow:0 24px 60px rgba(40,25,10,.35);display:grid;grid-template-columns:42% 58%}
+.oku-sumpop img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:60% 100%;display:block}
+.oku-sumpop .sp-copy{padding:30px 30px 28px}
+.oku-sumpop .sp-tag{font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a03a1e;margin:0 40px 10px 0}
+.oku-sumpop h2{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1;margin:0 0 14px}
+.oku-sumpop p{font-size:17px;line-height:1.45;margin:0 0 12px}
+.oku-sumpop .sp-small{font-size:14px;color:#6a5a47;margin:0 0 18px}
+.oku-sumpop .sp-cta{display:inline-flex;min-height:52px;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:12px 24px;border-radius:999px;background:#25d366;color:#12351f;font-weight:700;font-size:17px;text-decoration:none}
+.oku-sumpop .sp-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(246,240,228,.95);color:#3b2b1f;font-size:24px;cursor:pointer}
+@media(max-width:640px){.oku-sumpop{top:72px;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);grid-template-columns:1fr}.oku-sumpop img{height:150px}.oku-sumpop .sp-copy{padding:16px 18px 18px}.oku-sumpop .sp-tag{font-size:12px;margin:0 0 6px}.oku-sumpop h2{font-size:25px;margin-bottom:8px}.oku-sumpop p{font-size:16px;margin-bottom:8px}.oku-sumpop .sp-small{font-size:13px;margin-bottom:12px}.oku-sumpop .sp-cta{display:flex;min-height:48px;padding:10px 16px;font-size:16px}}
+@media(max-width:640px) and (max-height:700px){.oku-sumpop img{height:110px}}
 </style>
-<div class="oku-giftpop" id="okuGiftPop" role="dialog" aria-label="Gift cards" hidden>
-  <img src="img/hero-gift-couple2.jpg" alt="">
-  <div class="gp-copy"><h2>Gift cards that become memories</h2><p>Offer a gift of sunshine and forest peace.</p><a class="gp-cta" href="gift-cards.html">🎁 Show me options</a></div>
-  <button class="gp-x" type="button" aria-label="Close">×</button>
+<div class="oku-sumpop" id="okuSummerPop" role="dialog" aria-label="Summer 2027 promotion" hidden>
+  <img src="img/summer-pool.jpg" alt="The pool and garden at ōku Forest House in summer" width="800" height="800" loading="lazy">
+  <div class="sp-copy"><p class="sp-tag">Summer 2027 · End-of-year promotion</p><h2>Plan your Algarve summer now and pay less</h2><p>A large family room from <b>€100 per person</b> for 6 nights, or the whole house from <b>€108 per person</b> for 7 nights.</p><p class="sp-small">For bookings made by 6 January. Prices based on 4 people sharing the room or 14 sharing the house. New guests only, selected weeks.</p><a class="sp-cta" id="summer_popup" href="https://wa.me/351939057999?text=Hello%20Rita%2C%20I%20saw%20the%20summer%202027%20promotion%20on%20your%20website.%20Could%20you%20send%20me%20the%20rates%20and%20availability%3F%0ADates%3A%20%0ANumber%20of%20people%3A%20" target="_blank" rel="noopener">WhatsApp us for rates and availability</a></div>
+  <button class="sp-x" type="button" aria-label="Close">×</button>
 </div>
 <script>
-(function(){if(new Date()>=new Date(2027,0,1))return;try{if(sessionStorage.getItem('okuGiftPop2'))return}catch(e){}
-var p=document.getElementById('okuGiftPop');setTimeout(function(){p.hidden=false},600);
-function close(){p.hidden=true;try{sessionStorage.setItem('okuGiftPop2','1')}catch(e){}}
-p.querySelector('.gp-x').addEventListener('click',close);p.querySelector('.gp-cta').addEventListener('click',close);})();
+(function(){if(new Date()>=new Date(2027,0,7))return;try{if(sessionStorage.getItem('okuSummerPop'))return}catch(e){}
+var p=document.getElementById('okuSummerPop');setTimeout(function(){p.hidden=false},600);
+function close(){p.hidden=true;try{sessionStorage.setItem('okuSummerPop','1')}catch(e){}}
+p.querySelector('.sp-x').addEventListener('click',close);p.querySelector('.sp-cta').addEventListener('click',function(){setTimeout(close,0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close()});})();
 </script>
 <script>(()=>{/* menu: Stays dropdown */
 document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.ddb');b.addEventListener('click',e=>{e.stopPropagation();const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
