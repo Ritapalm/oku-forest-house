@@ -1,7 +1,7 @@
 {
  "family-ensuite/airbnb": [
   [
-   "2026-12-30",
+   "2026-12-31",
    "2027-01-02",
    "Airbnb (Not available)"
   ],
@@ -90,7 +90,7 @@
  ],
  "loft/booking": [
   [
-   "2027-01-01",
+   "2027-01-02",
    "2027-01-27",
    "CLOSED - Not available"
   ],
@@ -112,7 +112,7 @@
  ],
  "patio/booking": [
   [
-   "2027-01-01",
+   "2027-01-02",
    "2027-01-03",
    "CLOSED - Not available"
   ],
@@ -216,7 +216,7 @@
  ],
  "small-double/booking": [
   [
-   "2027-01-01",
+   "2027-01-02",
    "2027-01-03",
    "CLOSED - Not available"
   ],
@@ -248,7 +248,7 @@
  ],
  "studio/airbnb": [
   [
-   "2026-12-30",
+   "2026-12-31",
    "2027-01-02",
    "Airbnb (Not available)"
   ],
@@ -270,7 +270,7 @@
  ],
  "studio/booking": [
   [
-   "2027-01-01",
+   "2027-01-02",
    "2027-03-13",
    "CLOSED - Not available"
   ],
